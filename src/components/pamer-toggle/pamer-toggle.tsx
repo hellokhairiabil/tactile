@@ -87,7 +87,7 @@ export class PamerToggle {
             <span class="knob" />
           </span>
         </button>
-        <p role="status">{failed ? 'Gagal menyimpan. Dikembalikan ke semula.' : pending ? 'Menyimpan…' : ''}</p>
+        <p role="status">{failed ? 'Gagal menyimpan. Dikembalikan ke semula.' : ''}</p>
       </Host>
     );
   }

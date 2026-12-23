@@ -22,12 +22,17 @@ async function drag(page: Page, dx: number) {
   await page.mouse.up();
 }
 
-test('tap flips at once, shows saving, then settles', async ({ page }) => {
-  await email(page).click();
-  await expect(email(page)).toHaveAttribute('aria-checked', 'true');
-  await expect(status(page, 0)).toHaveText('Menyimpan…');
-  await expect(status(page, 0)).toHaveText('');
-  await expect(email(page)).toHaveAttribute('aria-checked', 'true');
+test('quick on and off flips at once, with no saving noise', async ({ page }) => {
+  for (const expected of ['true', 'false', 'true', 'false']) {
+    await email(page).click();
+    await expect(email(page)).toHaveAttribute('aria-checked', expected);
+    // read once, without retrying: a message that disappears later must still fail this
+    expect(await email(page).getAttribute('aria-busy')).toBe('true');
+    expect(await status(page, 0).textContent()).toBe('');
+    expect(await email(page).locator('.knob').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
+  }
+  await expect(email(page)).toHaveAttribute('aria-busy', 'false', { timeout: 4000 });
+  await expect(email(page)).toHaveAttribute('aria-checked', 'false');
 });
 
 test('goes back and says why when saving fails', async ({ page }) => {
@@ -46,14 +51,6 @@ test('drag decides the side, and does not count as an extra tap', async ({ page 
   await expect(email(page)).toHaveAttribute('aria-checked', 'false');
 });
 
-test('can be flipped back while still saving', async ({ page }) => {
-  await email(page).click();
-  await email(page).click();
-  await expect(email(page)).toHaveAttribute('aria-checked', 'false');
-  await expect(status(page, 0)).toHaveText('', { timeout: 4000 });
-  await expect(email(page)).toHaveAttribute('aria-checked', 'false');
-});
-
 test('keyboard works, also right after a drag', async ({ page }) => {
   await drag(page, 24);
   await email(page).focus();
@@ -63,14 +60,11 @@ test('keyboard works, also right after a drag', async ({ page }) => {
   await expect(email(page)).toHaveAttribute('aria-checked', 'true');
 });
 
-test('reduced motion stops the sliding and the spinner', async ({ page }) => {
+test('reduced motion stops the sliding', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await email(page).click();
-  const style = await email(page).locator('.knob').evaluate(el => {
-    const s = getComputedStyle(el);
-    return [s.transitionDuration, s.animationName];
-  });
-  expect(style).toEqual(['0s', 'none']);
+  const duration = await email(page).locator('.knob').evaluate(el => getComputedStyle(el).transitionDuration);
+  expect(duration).toBe('0s');
 });
 
 test('no accessibility violations', async ({ page }) => {

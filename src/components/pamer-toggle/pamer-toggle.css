@@ -68,19 +68,6 @@ button[data-dragging] .knob {
   transition-property: scale;
 }
 
-/* Saving: a ring turns inside the knob, without blocking another tap. */
-button[aria-busy='true'] .knob {
-  border: 3px solid #fff;
-  border-top-color: #767680;
-  animation: spin 800ms linear infinite;
-}
-
-@keyframes spin {
-  to {
-    rotate: 1turn;
-  }
-}
-
 p {
   min-height: 1.5em;
   margin: 0;
@@ -92,9 +79,5 @@ p {
   .knob,
   button[data-dragging] .knob {
     transition: none;
-  }
-
-  button[aria-busy='true'] .knob {
-    animation: none;
   }
 }
