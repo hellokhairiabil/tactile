@@ -5,3 +5,4 @@ loader/
 .stencil/
 test-results/
 src/components.d.ts
+.wrangler/
