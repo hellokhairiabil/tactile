@@ -1,0 +1,5 @@
+@font-face { font-family: 'Mubazir Demo'; src: url('/assets/mubazir.woff2') format('woff2'); }
+
+pamer-mubazir { display: block; }
+textarea { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #c9c9c4; border-radius: 14px; background: #fff; color: inherit; font: 1.05rem/2 'Mubazir Demo', sans-serif; font-feature-settings: 'calt' 1; resize: vertical; }
+textarea.off { font-feature-settings: 'calt' 0; }

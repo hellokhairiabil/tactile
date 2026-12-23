@@ -17,6 +17,11 @@ Eksperimen micro-interaction: toast (swipe, stack) dan toggle (drag, simpan opti
 - **Satu request dalam satu waktu**, supaya request lama yang lambat nggak menimpa pilihan terbaru.
 - **Nggak ada indikator menyimpan.** Sempat ada, tapi cuma bikin berisik. Konsekuensinya, di jaringan lambat user nggak tahu masih disimpan.
 
+### Font yang garisin kata mubazir
+- **Deteksinya di dalam font** (OpenType `calt`): "sangat … sekali", "agar supaya", "adalah merupakan".
+- **Cuma buat tampilan.** Aplikasi nggak tahu frasa mana yang kegaris, jadi jangan dipakai buat validasi.
+- Font-nya turunan Inter (OFL, lihat `src/assets/mubazir-OFL.txt`). Bangun ulang: `pip install -r scripts/mubazir-font/requirements.txt`, lalu `python scripts/mubazir-font/build.py <Inter-Regular.ttf>` dan `python scripts/mubazir-font/test.py`.
+
 ### Aksesibilitas
 Bisa dipakai dengan keyboard, mengikuti setting reduced motion, dan dicek otomatis dengan axe.
 
@@ -28,7 +33,7 @@ Screen reader asli dan Safari di iPhone.
 
 ## Menjalankan
 
-Dua web component (Stencil) dan satu halaman demo.
+Tiga web component (Stencil) dan satu halaman demo.
 
 ```bash
 npm install

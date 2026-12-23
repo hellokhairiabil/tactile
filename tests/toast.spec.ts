@@ -124,6 +124,8 @@ test('keyboard can focus, hold and close toasts, and focus lands somewhere usefu
   await page.keyboard.press('Tab'); // slow motion checkbox
   await page.keyboard.press('Tab'); // email switch
   await page.keyboard.press('Tab'); // pretend-failure checkbox
+  await page.keyboard.press('Tab'); // mubazir text
+  await page.keyboard.press('Tab'); // mubazir checkbox
   await page.keyboard.press('Tab'); // repo link
   await page.keyboard.press('Tab'); // newest toast
   await expect(toasts(page).first()).toBeFocused();
