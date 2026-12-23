@@ -19,6 +19,7 @@ const setDuration = (page: Page, ms: number) =>
   page.locator('pamer-toaster').evaluate((el, value) => ((el as any).duration = value), ms);
 
 async function settled(page: Page) {
+  await toasts(page).first().waitFor();
   await page.locator('pamer-toaster').evaluate(el =>
     Promise.all(el.shadowRoot!.getAnimations().map(a => a.finished)),
   );
