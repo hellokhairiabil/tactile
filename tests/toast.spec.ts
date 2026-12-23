@@ -1,0 +1,178 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+const toasts = (page: Page) => page.locator('pamer-toaster li');
+const trigger = (page: Page) => page.getByRole('button', { name: 'Munculkan toast' });
+let errors: string[] = [];
+
+test.beforeEach(async ({ page }) => {
+  errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => m.type() === 'error' && !m.text().includes('favicon') && !m.location().url.includes('favicon') && errors.push(m.text()));
+  await page.goto('/');
+  await page.locator('pamer-toaster.hydrated').waitFor({ state: 'attached' });
+});
+
+test.afterEach(() => expect(errors).toEqual([]));
+
+const setDuration = (page: Page, ms: number) =>
+  page.locator('pamer-toaster').evaluate((el, value) => ((el as any).duration = value), ms);
+
+async function settled(page: Page) {
+  await page.locator('pamer-toaster').evaluate(el =>
+    Promise.all(el.shadowRoot!.getAnimations().map(a => a.finished)),
+  );
+}
+
+async function drag(page: Page, dx: number, { rest = false } = {}) {
+  const box = (await toasts(page).first().boundingBox())!;
+  const x = box.x + 40;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + dx, y, { steps: 5 });
+  if (rest) await page.waitForTimeout(150);
+  await page.mouse.up();
+}
+
+test('trigger is visible without scrolling and one click shows a toast', async ({ page }) => {
+  await expect(trigger(page)).toBeInViewport({ ratio: 1 });
+  await trigger(page).click();
+  await expect(toasts(page)).toHaveCount(1);
+  await expect(page.getByRole('log')).toContainText('Perubahan disimpan');
+});
+
+test('ten fast clicks keep three toasts on screen', async ({ page }) => {
+  for (let i = 0; i < 10; i++) await trigger(page).click();
+  await expect(toasts(page)).toHaveCount(3);
+  await settled(page);
+  for (const toast of await toasts(page).all()) await expect(toast).toBeInViewport({ ratio: 1 });
+});
+
+for (const [name, dx] of [['right', 200], ['left', -200]] as const) {
+  test(`long swipe ${name} closes`, async ({ page }) => {
+    await trigger(page).click();
+    await settled(page);
+    await drag(page, dx, { rest: true });
+    await expect(toasts(page)).toHaveCount(0);
+  });
+}
+
+test('half swipe snaps back', async ({ page }) => {
+  await trigger(page).click();
+  await settled(page);
+  const before = (await toasts(page).boundingBox())!.x;
+  await drag(page, 60, { rest: true });
+  await settled(page);
+  await expect(toasts(page)).toHaveCount(1);
+  expect((await toasts(page).boundingBox())!.x).toBeCloseTo(before, 0);
+});
+
+test('can be swiped while still entering', async ({ page }) => {
+  await page.getByLabel('Slow motion (5×)').check();
+  await trigger(page).click();
+  await page.waitForTimeout(500);
+  expect(await toasts(page).evaluate(el => el.getAnimations().length)).toBeGreaterThan(0);
+  await drag(page, 220, { rest: true });
+  await expect(toasts(page)).toHaveCount(0);
+});
+
+test('leaves by itself, but waits while hovered', async ({ page }) => {
+  await setDuration(page, 600);
+  await trigger(page).click();
+  await settled(page);
+  await toasts(page).hover();
+  await page.waitForTimeout(1200);
+  await expect(toasts(page)).toHaveCount(1);
+  await page.mouse.move(0, 0);
+  await expect(toasts(page)).toHaveCount(0);
+});
+
+test('waits while the tab is hidden', async ({ page }) => {
+  const setHidden = (hidden: boolean) =>
+    page.evaluate(value => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => value });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, hidden);
+  await setDuration(page, 500);
+  await setHidden(true);
+  await trigger(page).click();
+  await page.waitForTimeout(1000);
+  await expect(toasts(page)).toHaveCount(1);
+  await setHidden(false);
+  await expect(toasts(page)).toHaveCount(0);
+});
+
+test('clicking a toast does not freeze its timer', async ({ page }) => {
+  await setDuration(page, 600);
+  await trigger(page).click();
+  await settled(page);
+  await toasts(page).click({ position: { x: 20, y: 20 } });
+  await page.mouse.move(0, 0);
+  await expect(toasts(page)).toHaveCount(0);
+});
+
+test('keyboard can focus, hold and close toasts, and focus lands somewhere useful', async ({ page }) => {
+  await setDuration(page, 800);
+  await trigger(page).focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  await expect(toasts(page)).toHaveCount(2);
+  await page.keyboard.press('Tab'); // slow motion checkbox
+  await page.keyboard.press('Tab'); // newest toast
+  await expect(toasts(page).first()).toBeFocused();
+  await page.waitForTimeout(1300);
+  await expect(toasts(page)).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  await expect(toasts(page)).toHaveCount(1);
+  await expect(toasts(page)).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(toasts(page)).toHaveCount(0);
+  await expect(trigger(page)).toBeFocused();
+});
+
+test('close button works', async ({ page }) => {
+  await trigger(page).click();
+  await page.getByRole('button', { name: 'Tutup: Perubahan disimpan' }).click();
+  await expect(toasts(page)).toHaveCount(0);
+});
+
+test('reduced motion has no sliding', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await trigger(page).click();
+  await trigger(page).click();
+  const moving = await page.locator('pamer-toaster').evaluate(el =>
+    el.shadowRoot!.getAnimations().map(a => (a as CSSTransition).transitionProperty ?? 'glide'),
+  );
+  expect(moving.filter(property => property !== 'opacity')).toEqual([]);
+});
+
+test('no accessibility violations with toasts open', async ({ page }) => {
+  await trigger(page).click();
+  await settled(page);
+  const result = await new AxeBuilder({ page }).analyze();
+  expect(result.violations).toEqual([]);
+});
+
+test.describe('touch screen', () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test('real finger swipe closes, and holding pauses the timer', async ({ page }) => {
+    await setDuration(page, 600);
+    await trigger(page).tap();
+    await settled(page);
+    const box = (await toasts(page).boundingBox())!;
+    const x = box.x + 30;
+    const y = box.y + box.height / 2;
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', atX?: number) =>
+      cdp.send('Input.dispatchTouchEvent', { type, touchPoints: atX === undefined ? [] : [{ x: atX, y }] });
+
+    await touch('touchStart', x);
+    await page.waitForTimeout(1000);
+    await expect(toasts(page)).toHaveCount(1); // held past its duration
+    for (let step = 1; step <= 6; step++) await touch('touchMove', x + step * 35);
+    await touch('touchEnd');
+    await expect(toasts(page)).toHaveCount(0);
+  });
+});

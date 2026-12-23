@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Toast yang enak dipegang</title>
+    <meta name="description" content="Eksperimen micro-interaction: toast yang bisa ditumpuk, di-swipe, dan diperlambat." />
+    <script type="module" src="/build/pamer.esm.js"></script>
+    <style>
+      :root { font-family: system-ui, sans-serif; color: #1c1c1f; background: #fafaf8; line-height: 1.5; }
+      body { margin: 0; }
+      main { max-width: 480px; margin: 0 auto; padding: 32px 20px 260px; }
+      h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 8px; }
+      h2 { font-size: 1rem; margin: 24px 0 4px; }
+      #show { width: 100%; min-height: 56px; border: 0; border-radius: 14px; background: #2450d6; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: scale 120ms ease-out; }
+      #show:active { scale: 0.97; }
+      label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+      input { width: 20px; height: 20px; }
+      :focus-visible { outline: 3px solid #2450d6; outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) { #show { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Toast yang enak dipegang</h1>
+      <p>Munculin, lalu geser ke samping. Tahan atau arahkan kursor biar waktunya berhenti.</p>
+      <button id="show" type="button">Munculkan toast</button>
+      <label><input id="slow" type="checkbox" /> Slow motion (5×)</label>
+
+      <h2>Kenapa flick kecil bisa menutup?</h2>
+      <p>Yang dibaca niatnya, bukan cuma jaraknya. Geser cepat dan pendek sama jelasnya dengan geser jauh.</p>
+      <h2>Kenapa animasinya bisa dipotong?</h2>
+      <p>Jarimu nggak perlu nunggu toast selesai masuk. Gerak masuk dan gerak geser jalan di jalur terpisah.</p>
+      <h2>Kenapa waktunya berhenti?</h2>
+      <p>Toast yang hilang saat sedang dibaca itu menyebalkan. Selama kamu pegang, lihat, atau pindah tab, hitungannya menunggu.</p>
+    </main>
+    <pamer-toaster></pamer-toaster>
+    <script>
+      const toaster = document.querySelector('pamer-toaster');
+      const show = document.querySelector('#show');
+      const messages = ['Perubahan disimpan', 'Link disalin', 'Undangan terkirim', 'File diarsipkan'];
+      let count = 0;
+      show.addEventListener('click', async () => {
+        await customElements.whenDefined('pamer-toaster');
+        toaster.show(messages[count++ % messages.length]);
+      });
+      toaster.addEventListener('pamerEmpty', () => show.focus());
+      document.querySelector('#slow').addEventListener('change', event => {
+        toaster.style.setProperty('--toast-speed', event.target.checked ? '5' : '1');
+      });
+    </script>
+  </body>
+</html>

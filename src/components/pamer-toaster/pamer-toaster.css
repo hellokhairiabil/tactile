@@ -1,0 +1,102 @@
+:host {
+  --speed: var(--toast-speed, 1);
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  width: min(360px, calc(100vw - 32px));
+}
+
+ol {
+  display: flex;
+  flex-direction: column-reverse; /* newest sits closest to the thumb */
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  --drag: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 12px;
+  background: #1c1c1f;
+  color: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  touch-action: pan-y; /* page still scrolls; sideways drag belongs to the toast */
+  user-select: none;
+  cursor: grab;
+  translate: var(--drag) 0;
+  transition:
+    translate calc(320ms * var(--speed)) cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    transform calc(320ms * var(--speed)) cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity calc(200ms * var(--speed)) ease-out;
+}
+
+/* Entrance uses transform, drag uses translate, so a swipe can start mid-entrance. */
+@starting-style {
+  li {
+    opacity: 0;
+    transform: translateY(100%) scale(0.96);
+  }
+}
+
+li[data-dragging] {
+  cursor: grabbing;
+  transition-property: transform, opacity;
+}
+
+li[data-leaving] {
+  pointer-events: none;
+  opacity: 0;
+  translate: calc(var(--exit, 1) * 110%) 0;
+  transition-timing-function: ease-in;
+}
+
+li:focus-visible,
+button:focus-visible {
+  outline: 3px solid #7aa7ff;
+  outline-offset: 2px;
+}
+
+button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  li {
+    transition-property: opacity;
+  }
+
+  @starting-style {
+    li {
+      transform: none;
+    }
+  }
+
+  li[data-leaving] {
+    translate: var(--drag) 0;
+  }
+}
