@@ -1,5 +1,5 @@
 :host {
-  --speed: var(--toast-speed, 1);
+  --speed: var(--motion-speed, 1);
   position: fixed;
   z-index: 10;
   left: 50%;

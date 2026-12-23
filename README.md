@@ -1,6 +1,6 @@
 # tactile
 
-Eksperimen toast notification: swipe, stack, dan slow motion.
+Eksperimen micro-interaction: toast (swipe, stack) dan toggle (drag, simpan optimistis), dengan slow motion.
 
 Satu web component (Stencil) dan satu halaman demo.
 

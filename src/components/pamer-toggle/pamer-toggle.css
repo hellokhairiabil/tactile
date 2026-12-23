@@ -1,0 +1,100 @@
+:host {
+  --speed: var(--motion-speed, 1);
+  display: block;
+}
+
+button {
+  --x: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: pointer;
+}
+
+button[aria-checked='true'] {
+  --x: 20px;
+}
+
+button:focus-visible {
+  outline: 3px solid #2450d6;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.track {
+  flex: none;
+  width: 52px;
+  height: 32px;
+  border-radius: 16px;
+  background: #767680;
+  transition: background-color calc(200ms * var(--speed)) ease-out;
+}
+
+button[aria-checked='true'] .track {
+  background: #2450d6;
+}
+
+.knob {
+  display: block;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  margin: 2px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  translate: var(--x) 0;
+  transition:
+    translate calc(260ms * var(--speed)) cubic-bezier(0.3, 1.4, 0.5, 1),
+    scale 120ms ease-out;
+}
+
+button:active .knob {
+  scale: 1.08;
+}
+
+button[data-dragging] .knob {
+  transition-property: scale;
+}
+
+/* Saving: a ring turns inside the knob, without blocking another tap. */
+button[aria-busy='true'] .knob {
+  border: 3px solid #fff;
+  border-top-color: #767680;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+p {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 14px;
+  color: #5c5c66;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knob,
+  button[data-dragging] .knob {
+    transition: none;
+  }
+
+  button[aria-busy='true'] .knob {
+    animation: none;
+  }
+}
