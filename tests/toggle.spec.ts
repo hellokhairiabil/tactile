@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const email = (page: Page) => page.getByRole('switch', { name: 'Notifikasi email' });
-const sync = (page: Page) => page.getByRole('switch', { name: 'Sinkronisasi (server gagal)' });
+const pretendFailure = (page: Page) => page.getByRole('checkbox', { name: 'Pura-pura server gagal' });
 const status = (page: Page, index: number) => page.locator('pamer-toggle').nth(index).getByRole('status');
 
 test.beforeEach(async ({ page }) => {
@@ -35,11 +35,19 @@ test('quick on and off flips at once, with no saving noise', async ({ page }) =>
   await expect(email(page)).toHaveAttribute('aria-checked', 'false');
 });
 
-test('goes back and says why when saving fails', async ({ page }) => {
-  await sync(page).click();
-  await expect(sync(page)).toHaveAttribute('aria-checked', 'true');
-  await expect(status(page, 1)).toContainText('Gagal menyimpan');
-  await expect(sync(page)).toHaveAttribute('aria-checked', 'false');
+test('saving works unless the visitor asks for a failure', async ({ page }) => {
+  await expect(pretendFailure(page)).not.toBeChecked();
+  await pretendFailure(page).check();
+  await email(page).click();
+  await expect(email(page)).toHaveAttribute('aria-checked', 'true');
+  await expect(status(page, 0)).toContainText('Gagal menyimpan');
+  await expect(email(page)).toHaveAttribute('aria-checked', 'false');
+
+  await pretendFailure(page).uncheck();
+  await email(page).click();
+  await expect(status(page, 0)).toHaveText('');
+  await expect(email(page)).toHaveAttribute('aria-busy', 'false', { timeout: 4000 });
+  await expect(email(page)).toHaveAttribute('aria-checked', 'true');
 });
 
 test('drag decides the side, and does not count as an extra tap', async ({ page }) => {

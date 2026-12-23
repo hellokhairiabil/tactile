@@ -43,7 +43,7 @@
       <h2>Toggle yang jujur</h2>
       <p>Langsung pindah begitu disentuh, lalu disimpan di belakang. Kalau gagal, balik sendiri. Bisa di-tap atau digeser.</p>
       <pamer-toggle id="email" label="Notifikasi email"></pamer-toggle>
-      <pamer-toggle id="sync" label="Sinkronisasi (server gagal)"></pamer-toggle>
+      <label><input type="checkbox" id="fail" /> Pura-pura server gagal</label>
 
       <p>Dibuat oleh Abil · <a href="https://github.com/hellokhairiabil/tactile">Lihat source code</a></p>
     </main>
@@ -57,10 +57,13 @@
         await customElements.whenDefined('pamer-toaster');
         toaster.show(messages[count++ % messages.length]);
       });
-      // Server bohongan: satu berhasil, satu selalu gagal.
+      // Server bohongan: gagal hanya kalau pengunjung minta.
       const wait = () => new Promise(resolve => setTimeout(resolve, 900));
-      document.querySelector('#email').save = wait;
-      document.querySelector('#sync').save = () => wait().then(() => Promise.reject(new Error('server')));
+      const fail = document.querySelector('#fail');
+      document.querySelector('#email').save = () => {
+        const shouldFail = fail.checked;
+        return wait().then(() => (shouldFail ? Promise.reject(new Error('server')) : undefined));
+      };
       toaster.addEventListener('pamerEmpty', () => show.focus());
       document.querySelector('#slow').addEventListener('change', event => {
         for (const el of [toaster, ...document.querySelectorAll('pamer-toggle')]) {
