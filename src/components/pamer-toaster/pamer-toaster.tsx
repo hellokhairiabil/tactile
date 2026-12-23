@@ -23,6 +23,9 @@ const GAP = 8; // between toasts when fanned out
 const PEEK = 10; // how much of each older toast shows when stacked
 const TAP_SLOP = 8;
 const VELOCITY_WINDOW_MS = 100; // a finger that rests this long before lifting is not a flick
+const HINT_SHIFT = 32;
+const HINT_DELAY_MS = 600; // after the entrance has finished
+const HINT_MS = 700;
 
 // A tap or click also focuses a toast; only keyboard focus should hold the timer.
 const isKeyboardFocus = (element: Element | null) => !!element?.matches(':focus-visible');
@@ -43,6 +46,8 @@ export class PamerToaster {
   @State() pinned = false; // fanned out by a tap, for screens without hover
   @State() leaving = new Set<number>();
   private drag?: Drag;
+  private hinted = false;
+  private hint?: Animation;
 
   connectedCallback() {
     document.addEventListener('visibilitychange', this.syncTimers);
@@ -63,6 +68,18 @@ export class PamerToaster {
     this.focused = isKeyboardFocus(this.el.shadowRoot!.activeElement);
     if (!this.toasts.length) this.pinned = false;
     this.syncTimers();
+    if (!this.hinted && this.toasts.length) this.peek(this.toastEl(this.toasts[0].id)!);
+  }
+
+  // Shows once that a toast can be moved sideways.
+  private peek(item: HTMLElement) {
+    this.hinted = true;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const speed = Number(getComputedStyle(this.el).getPropertyValue('--speed')) || 1;
+    this.hint = item.animate(
+      [{ translate: '0 0' }, { translate: `${HINT_SHIFT}px 0` }, { translate: '0 0' }],
+      { id: 'hint', delay: HINT_DELAY_MS * speed, duration: HINT_MS * speed, easing: 'ease-in-out' },
+    );
   }
 
   /** Show a new toast. Returns its id. */
@@ -70,6 +87,7 @@ export class PamerToaster {
   async show(message: string): Promise<number> {
     const id = this.nextId++;
     this.timers.set(id, new PausableTimer(this.duration, () => this.dismiss(id)));
+    this.hint?.cancel(); // a new toast covers the one that was hinting
     const next = [{ id, message }, ...this.toasts];
     this.toasts = next;
     this.syncTimers();
@@ -108,6 +126,7 @@ export class PamerToaster {
     const item = this.toastEl(id);
     if (!item || item.hasAttribute('data-leaving')) return;
     this.timers.get(id)?.stop();
+    this.hint?.cancel();
     item.style.setProperty('--exit', `${direction}`);
     item.setAttribute('data-leaving', '');
     this.leaving = new Set(this.leaving).add(id); // lets the others close the gap right away
@@ -138,9 +157,13 @@ export class PamerToaster {
     if (this.drag || event.button !== 0 || el.hasAttribute('data-leaving')) return;
     if ((event.target as Element).closest('button')) return;
     el.setPointerCapture(event.pointerId);
+    // Pick the toast up where it is, even halfway through the hint.
+    const offset = parseFloat(getComputedStyle(el).translate) || 0;
+    this.hint?.cancel();
     el.setAttribute('data-dragging', '');
+    el.style.setProperty('--drag', `${offset}px`);
     const { clientX, timeStamp, pointerId } = event;
-    this.drag = { id, pointerId, el, startX: clientX, dx: 0, lastX: clientX, lastTime: timeStamp, velocity: 0 };
+    this.drag = { id, pointerId, el, startX: clientX - offset, dx: offset, lastX: clientX, lastTime: timeStamp, velocity: 0 };
     this.syncTimers();
   }
 
