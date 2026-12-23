@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const toasts = (page: Page) => page.locator('pamer-toaster li');
-const trigger = (page: Page) => page.getByRole('button', { name: 'Munculkan toast' });
+const trigger = (page: Page) => page.getByRole('button', { name: 'Tampilkan toast' });
 let errors: string[] = [];
 
 test.beforeEach(async ({ page }) => {
@@ -70,7 +70,7 @@ test('half swipe snaps back', async ({ page }) => {
 });
 
 test('can be swiped while still entering', async ({ page }) => {
-  await page.getByLabel('Perlambat 5×').check();
+  await page.getByLabel('Slow motion (5×)').check();
   await trigger(page).click();
   await page.waitForTimeout(500);
   expect(await toasts(page).evaluate(el => el.getAnimations().length)).toBeGreaterThan(0);
@@ -194,7 +194,7 @@ test.describe('stack', () => {
   });
 
   test('the oldest fades out instead of vanishing', async ({ page }) => {
-    await page.getByLabel('Perlambat 5×').check();
+    await page.getByLabel('Slow motion (5×)').check();
     for (let i = 0; i < 4; i++) await trigger(page).click();
     await expect(page.locator('pamer-toaster li[data-leaving]')).toHaveCount(1);
     await expect(toasts(page)).toHaveCount(3);

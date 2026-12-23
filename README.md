@@ -1,6 +1,6 @@
 # tactile
 
-Toast yang enak dipegang.
+Eksperimen toast notification: swipe, stack, dan slow motion.
 
 Satu web component (Stencil) dan satu halaman demo.
 

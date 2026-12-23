@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Toast yang enak dipegang · tactile</title>
+    <title>tactile · eksperimen toast notification</title>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tactile.hello-khairiabil.workers.dev/" />
-    <meta property="og:title" content="Toast yang enak dipegang" />
-    <meta property="og:description" content="Eksperimen micro-interaction oleh Abil: geser, tumpuk, perlambat." />
+    <meta property="og:title" content="tactile: eksperimen toast notification" />
+    <meta property="og:description" content="Toast notification dengan swipe, stack, dan slow motion. Dibuat oleh Abil." />
     <meta property="og:image" content="https://tactile.hello-khairiabil.workers.dev/assets/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:," />
-    <meta name="description" content="Eksperimen micro-interaction oleh Abil: geser, tumpuk, perlambat." />
+    <meta name="description" content="Toast notification dengan swipe, stack, dan slow motion. Dibuat oleh Abil." />
     <script type="module" src="/build/pamer.esm.js"></script>
     <style>
       :root { font-family: system-ui, sans-serif; color: #1c1c1f; background: #fafaf8; line-height: 1.5; }
@@ -29,18 +29,18 @@
   </head>
   <body>
     <main>
-      <h1>Toast yang enak dipegang</h1>
-      <p>Munculkan beberapa, lalu geser salah satunya ke samping.</p>
-      <button id="show" type="button">Munculkan toast</button>
-      <label><input id="slow" type="checkbox" /> Perlambat 5×</label>
+      <h1>Eksperimen toast notification</h1>
+      <p>Tampilkan beberapa toast, lalu swipe untuk menutupnya.</p>
+      <button id="show" type="button">Tampilkan toast</button>
+      <label><input id="slow" type="checkbox" /> Slow motion (5×)</label>
 
-      <h2>Ditumpuk, biar layar tetap lega</h2>
-      <p>Pesan terbaru di depan. Ketuk atau arahkan kursor untuk membuka tumpukannya.</p>
-      <h2>Geser pendek pun cukup</h2>
-      <p>Yang dibaca niatmu, bukan cuma jaraknya. Geseran cepat sama jelasnya dengan geseran jauh.</p>
-      <h2>Waktu menunggu kamu</h2>
-      <p>Selama tumpukan terbuka, dipegang, atau tab disembunyikan, toast nggak akan hilang.</p>
-      <p>Dibuat oleh Abil · <a href="https://github.com/hellokhairiabil/tactile">Lihat kodenya</a></p>
+      <h2>Layar tetap lega</h2>
+      <p>Toast terbaru ada di depan. Tap atau hover untuk melihat semuanya.</p>
+      <h2>Swipe pendek juga bisa</h2>
+      <p>Tidak perlu digeser jauh. Swipe pendek yang cepat sudah cukup untuk menutup toast.</p>
+      <h2>Tidak hilang saat dibaca</h2>
+      <p>Timer berhenti selama stack terbuka, toast sedang ditahan, atau kamu pindah tab.</p>
+      <p>Dibuat oleh Abil · <a href="https://github.com/hellokhairiabil/tactile">Lihat source code</a></p>
     </main>
     <pamer-toaster></pamer-toaster>
     <script>
