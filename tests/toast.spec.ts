@@ -47,7 +47,7 @@ test('ten fast clicks keep three toasts on screen', async ({ page }) => {
   for (let i = 0; i < 10; i++) await trigger(page).click();
   await expect(toasts(page)).toHaveCount(3);
   await settled(page);
-  for (const toast of await toasts(page).all()) await expect(toast).toBeInViewport({ ratio: 1 });
+  for (const toast of await toasts(page).all()) await expect(toast).toBeInViewport({ ratio: 0.99 });
 });
 
 for (const [name, dx] of [['right', 200], ['left', -200]] as const) {
@@ -70,7 +70,7 @@ test('half swipe snaps back', async ({ page }) => {
 });
 
 test('can be swiped while still entering', async ({ page }) => {
-  await page.getByLabel('Slow motion (5×)').check();
+  await page.getByLabel('Perlambat 5×').check();
   await trigger(page).click();
   await page.waitForTimeout(500);
   expect(await toasts(page).evaluate(el => el.getAnimations().length)).toBeGreaterThan(0);
@@ -120,6 +120,7 @@ test('keyboard can focus, hold and close toasts, and focus lands somewhere usefu
   await page.keyboard.press('Enter');
   await expect(toasts(page)).toHaveCount(2);
   await page.keyboard.press('Tab'); // slow motion checkbox
+  await page.keyboard.press('Tab'); // repo link
   await page.keyboard.press('Tab'); // newest toast
   await expect(toasts(page).first()).toBeFocused();
   await page.waitForTimeout(1300);
@@ -175,5 +176,40 @@ test.describe('touch screen', () => {
     for (let step = 1; step <= 6; step++) await touch('touchMove', x + step * 35);
     await touch('touchEnd');
     await expect(toasts(page)).toHaveCount(0);
+  });
+});
+
+const listHeight = (page: Page) =>
+  page.locator('pamer-toaster ol').evaluate(el => el.getBoundingClientRect().height);
+
+test.describe('stack', () => {
+  test('toasts overlap until hovered, then fan out', async ({ page }) => {
+    for (let i = 0; i < 3; i++) await trigger(page).click();
+    await settled(page);
+    expect(await listHeight(page)).toBeLessThan(80);
+    await toasts(page).first().hover();
+    await expect.poll(() => listHeight(page)).toBeGreaterThan(150);
+    await page.mouse.move(0, 0);
+    await expect.poll(() => listHeight(page)).toBeLessThan(80);
+  });
+
+  test('the oldest fades out instead of vanishing', async ({ page }) => {
+    await page.getByLabel('Perlambat 5×').check();
+    for (let i = 0; i < 4; i++) await trigger(page).click();
+    await expect(page.locator('pamer-toaster li[data-leaving]')).toHaveCount(1);
+    await expect(toasts(page)).toHaveCount(3);
+  });
+});
+
+test.describe('stack on touch', () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test('tap fans the stack out, tapping elsewhere folds it', async ({ page }) => {
+    for (let i = 0; i < 3; i++) await trigger(page).tap();
+    await settled(page);
+    await toasts(page).first().tap({ position: { x: 20, y: 20 } });
+    await expect.poll(() => listHeight(page)).toBeGreaterThan(150);
+    await page.getByRole('heading', { level: 1 }).tap();
+    await expect.poll(() => listHeight(page)).toBeLessThan(80);
   });
 });

@@ -3,9 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Toast yang enak dipegang</title>
+    <title>Toast yang enak dipegang · tactile</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tactile.hello-khairiabil.workers.dev/" />
+    <meta property="og:title" content="Toast yang enak dipegang" />
+    <meta property="og:description" content="Eksperimen micro-interaction oleh Abil: geser, tumpuk, perlambat." />
+    <meta property="og:image" content="https://tactile.hello-khairiabil.workers.dev/assets/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:," />
-    <meta name="description" content="Eksperimen micro-interaction: toast yang bisa ditumpuk, di-swipe, dan diperlambat." />
+    <meta name="description" content="Eksperimen micro-interaction oleh Abil: geser, tumpuk, perlambat." />
     <script type="module" src="/build/pamer.esm.js"></script>
     <style>
       :root { font-family: system-ui, sans-serif; color: #1c1c1f; background: #fafaf8; line-height: 1.5; }
@@ -24,16 +30,17 @@
   <body>
     <main>
       <h1>Toast yang enak dipegang</h1>
-      <p>Munculin, lalu geser ke samping. Tahan atau arahkan kursor biar waktunya berhenti.</p>
+      <p>Munculkan beberapa, lalu geser salah satunya ke samping.</p>
       <button id="show" type="button">Munculkan toast</button>
-      <label><input id="slow" type="checkbox" /> Slow motion (5×)</label>
+      <label><input id="slow" type="checkbox" /> Perlambat 5×</label>
 
-      <h2>Kenapa flick kecil bisa menutup?</h2>
-      <p>Yang dibaca niatnya, bukan cuma jaraknya. Geser cepat dan pendek sama jelasnya dengan geser jauh.</p>
-      <h2>Kenapa animasinya bisa dipotong?</h2>
-      <p>Jarimu nggak perlu nunggu toast selesai masuk. Gerak masuk dan gerak geser jalan di jalur terpisah.</p>
-      <h2>Kenapa waktunya berhenti?</h2>
-      <p>Toast yang hilang saat sedang dibaca itu menyebalkan. Selama kamu pegang, lihat, atau pindah tab, hitungannya menunggu.</p>
+      <h2>Ditumpuk, biar layar tetap lega</h2>
+      <p>Pesan terbaru di depan. Ketuk atau arahkan kursor untuk membuka tumpukannya.</p>
+      <h2>Geser pendek pun cukup</h2>
+      <p>Yang dibaca niatmu, bukan cuma jaraknya. Geseran cepat sama jelasnya dengan geseran jauh.</p>
+      <h2>Waktu menunggu kamu</h2>
+      <p>Selama tumpukan terbuka, dipegang, atau tab disembunyikan, toast nggak akan hilang.</p>
+      <p>Dibuat oleh Abil · <a href="https://github.com/hellokhairiabil/tactile">Lihat kodenya</a></p>
     </main>
     <pamer-toaster></pamer-toaster>
     <script>

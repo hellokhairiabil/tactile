@@ -18,6 +18,10 @@ interface Drag {
 }
 
 const MAX_VISIBLE = 3;
+const HEIGHT = 48; // fixed, so slots can be computed without measuring
+const GAP = 8; // between toasts when fanned out
+const PEEK = 10; // how much of each older toast shows when stacked
+const TAP_SLOP = 8;
 const VELOCITY_WINDOW_MS = 100; // a finger that rests this long before lifting is not a flick
 
 // A tap or click also focuses a toast; only keyboard focus should hold the timer.
@@ -34,52 +38,30 @@ export class PamerToaster {
 
   private nextId = 1;
   private timers = new Map<number, PausableTimer>();
-  private hovering = false;
-  private focused = false;
+  @State() hovering = false;
+  @State() focused = false;
+  @State() pinned = false; // fanned out by a tap, for screens without hover
+  @State() leaving = new Set<number>();
   private drag?: Drag;
-  private tops = new Map<string, number>();
 
   connectedCallback() {
     document.addEventListener('visibilitychange', this.syncTimers);
+    document.addEventListener('pointerdown', this.onOutsidePointerDown);
   }
 
   disconnectedCallback() {
     document.removeEventListener('visibilitychange', this.syncTimers);
+    document.removeEventListener('pointerdown', this.onOutsidePointerDown);
     this.timers.forEach(timer => timer.stop());
     this.timers.clear();
   }
 
-  componentWillRender() {
-    this.tops.clear();
-    this.items().forEach(item => this.tops.set(item.dataset.id!, item.offsetTop));
-  }
-
-  private items() {
-    return Array.from(this.el.shadowRoot?.querySelectorAll<HTMLElement>('li') ?? []);
-  }
-
-  // Glide the remaining toasts to their new slot instead of letting them jump.
-  private glide() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const speed = Number(getComputedStyle(this.el).getPropertyValue('--toast-speed')) || 1;
-    this.items().forEach(item => {
-      const before = this.tops.get(item.dataset.id!);
-      const delta = before === undefined ? 0 : before - item.offsetTop;
-      if (!delta) return;
-      item.animate([{ transform: `translateY(${delta}px)` }, { transform: 'translateY(0)' }], {
-        duration: 320 * speed,
-        easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)',
-        composite: 'add',
-      });
-    });
-  }
-
   componentDidRender() {
-    this.glide();
     // A removed toast never sends pointerleave or focusout, so re-check after each render.
     const list = this.el.shadowRoot!.querySelector('ol')!;
     this.hovering = this.hovering && list.matches(':hover');
     this.focused = isKeyboardFocus(this.el.shadowRoot!.activeElement);
+    if (!this.toasts.length) this.pinned = false;
     this.syncTimers();
   }
 
@@ -89,9 +71,11 @@ export class PamerToaster {
     const id = this.nextId++;
     this.timers.set(id, new PausableTimer(this.duration, () => this.dismiss(id)));
     const next = [{ id, message }, ...this.toasts];
-    next.slice(MAX_VISIBLE).forEach(toast => this.forget(toast.id));
-    this.toasts = next.slice(0, MAX_VISIBLE);
+    this.toasts = next;
     this.syncTimers();
+    const overflow = next.filter(toast => !this.leaving.has(toast.id)).slice(MAX_VISIBLE);
+    // Direction 0: fade at the back of the stack instead of sliding sideways.
+    overflow.forEach(toast => this.dismiss(toast.id, 0));
     return id;
   }
 
@@ -102,8 +86,18 @@ export class PamerToaster {
   }
 
   private syncTimers = () => {
-    const paused = this.hovering || this.focused || !!this.drag || document.hidden;
+    const paused = this.expanded || !!this.drag || document.hidden;
     this.timers.forEach(timer => (paused ? timer.pause() : timer.resume()));
+  };
+
+  private get expanded() {
+    return this.hovering || this.focused || this.pinned;
+  }
+
+  private onOutsidePointerDown = (event: PointerEvent) => {
+    if (!this.pinned || event.composedPath().includes(this.el)) return;
+    this.pinned = false;
+    this.syncTimers();
   };
 
   private toastEl(id: number) {
@@ -116,15 +110,18 @@ export class PamerToaster {
     this.timers.get(id)?.stop();
     item.style.setProperty('--exit', `${direction}`);
     item.setAttribute('data-leaving', '');
+    this.leaving = new Set(this.leaving).add(id); // lets the others close the gap right away
     // Wait for whatever transition actually runs, including slow motion.
     await Promise.allSettled(item.getAnimations().map(animation => animation.finished));
     this.forget(id);
     this.toasts = this.toasts.filter(toast => toast.id !== id);
+    this.leaving = new Set([...this.leaving].filter(other => other !== id));
   }
 
   private dismissByKeyboard(id: number) {
-    const index = this.toasts.findIndex(toast => toast.id === id);
-    const neighbour = this.toasts[index + 1] ?? this.toasts[index - 1];
+    const open = this.toasts.filter(toast => !this.leaving.has(toast.id));
+    const index = open.findIndex(toast => toast.id === id);
+    const neighbour = open[index + 1] ?? open[index - 1];
     if (neighbour) this.toastEl(neighbour.id)?.focus();
     else this.el.dispatchEvent(new CustomEvent('pamerEmpty', { bubbles: true, composed: true }));
     this.dismiss(id);
@@ -170,6 +167,8 @@ export class PamerToaster {
       this.dismiss(drag.id, Math.sign(drag.dx));
     } else {
       drag.el.style.removeProperty('--drag');
+      const tapped = event.type === 'pointerup' && Math.abs(drag.dx) < TAP_SLOP;
+      if (tapped && event.pointerType !== 'mouse') this.pinned = true;
     }
     this.syncTimers();
   }
@@ -188,6 +187,11 @@ export class PamerToaster {
   }
 
   render() {
+    const open = this.toasts.filter(toast => !this.leaving.has(toast.id));
+    const shown = Math.min(open.length, MAX_VISIBLE);
+    const step = this.expanded ? HEIGHT + GAP : PEEK;
+    const height = shown ? HEIGHT + (shown - 1) * step : 0;
+    let slot = 0;
     return (
       <Host role="region" aria-label="Notifikasi">
         {/* Always in the DOM, so screen readers notice text added to it. */}
@@ -197,6 +201,8 @@ export class PamerToaster {
           ))}
         </div>
         <ol
+          style={{ height: `${height}px` }}
+          data-expanded={this.expanded ? '' : undefined}
           onPointerEnter={e => this.setHovering(e, true)}
           onPointerLeave={e => this.setHovering(e, false)}
           onFocusin={e => {
@@ -205,9 +211,19 @@ export class PamerToaster {
           }}
           onFocusout={e => this.onFocusOut(e)}
         >
-          {this.toasts.map(toast => (
+          {this.toasts.map((toast, order) => {
+            // A leaving toast keeps the slot it had; the ones behind it move up.
+            const index = this.leaving.has(toast.id) ? slot : slot++;
+            return (
             <li
               key={toast.id}
+              style={{
+                '--y': `${-index * step}px`,
+                '--scale': `${this.expanded ? 1 : 1 - index * 0.05}`,
+                'z-index': `${this.toasts.length - order}`,
+              }}
+              data-back={!this.expanded && index > 0 ? '' : undefined}
+              data-overflow={index >= MAX_VISIBLE ? '' : undefined}
               data-id={toast.id}
               tabindex="0"
               onKeyDown={e => this.onKeyDown(e, toast.id)}
@@ -225,7 +241,8 @@ export class PamerToaster {
                 ×
               </button>
             </li>
-          ))}
+            );
+          })}
         </ol>
       </Host>
     );
