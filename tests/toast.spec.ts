@@ -16,7 +16,9 @@ test.beforeEach(async ({ page }) => {
 test.afterEach(() => expect(errors).toEqual([]));
 
 const setDuration = (page: Page, ms: number) =>
-  page.locator('pamer-toaster').evaluate((el, value) => ((el as any).duration = value), ms);
+  page.locator('pamer-toaster').evaluate((el, value) => {
+    Object.assign(el, { duration: value, hintAfter: 0 }); // timer tests are not about the hint
+  }, ms);
 
 async function settled(page: Page) {
   await toasts(page).first().waitFor();
@@ -79,11 +81,11 @@ test('can be swiped while still entering', async ({ page }) => {
 });
 
 test('leaves by itself, but waits while hovered', async ({ page }) => {
-  await setDuration(page, 2500) /* longer than the peek */;
+  await setDuration(page, 600);
   await trigger(page).click();
   await settled(page);
   await toasts(page).hover();
-  await page.waitForTimeout(3000);
+  await page.waitForTimeout(1200);
   await expect(toasts(page)).toHaveCount(1);
   await page.mouse.move(0, 0);
   await expect(toasts(page)).toHaveCount(0);
@@ -105,7 +107,7 @@ test('waits while the tab is hidden', async ({ page }) => {
 });
 
 test('clicking a toast does not freeze its timer', async ({ page }) => {
-  await setDuration(page, 2500);
+  await setDuration(page, 600);
   await trigger(page).click();
   await settled(page);
   await toasts(page).click({ position: { x: 20, y: 20 } });
@@ -162,7 +164,7 @@ test.describe('touch screen', () => {
   test.use({ hasTouch: true, isMobile: true });
 
   test('real finger swipe closes, and holding pauses the timer', async ({ page }) => {
-    await setDuration(page, 2500);
+    await setDuration(page, 600);
     await trigger(page).tap();
     await settled(page);
     const box = (await toasts(page).boundingBox())!;
@@ -173,7 +175,7 @@ test.describe('touch screen', () => {
       cdp.send('Input.dispatchTouchEvent', { type, touchPoints: atX === undefined ? [] : [{ x: atX, y }] });
 
     await touch('touchStart', x);
-    await page.waitForTimeout(2800);
+    await page.waitForTimeout(1000);
     await expect(toasts(page)).toHaveCount(1); // held past its duration
     for (let step = 1; step <= 6; step++) await touch('touchMove', x + step * 35);
     await touch('touchEnd');
@@ -220,30 +222,46 @@ const hinting = (page: Page) =>
   toasts(page).first().evaluate(el => el.getAnimations().some(a => a.id === 'hint'));
 const left = async (page: Page) => (await toasts(page).first().boundingBox())!.x;
 
-test('the first toast peeks sideways once, then never again', async ({ page }) => {
+test('left alone, the toast peeks after a few seconds and only then closes', async ({ page }) => {
+  await page.locator('pamer-toaster').evaluate(el => ((el as any).duration = 2000));
   await trigger(page).click();
   await toasts(page).first().waitFor();
-  await expect.poll(() => hinting(page)).toBe(true);
-  const peakShift = await toasts(page).first().evaluate(el => {
-    const hint = el.getAnimations().find(a => a.id === 'hint')!;
-    const timing = hint.effect!.getTiming();
-    hint.pause();
-    hint.currentTime = timing.delay! + Number(timing.duration) / 2;
-    const shift = parseFloat(getComputedStyle(el).translate);
-    hint.play();
-    return shift;
-  });
-  expect(peakShift).toBeGreaterThan(20);
+  await page.waitForTimeout(2000);
+  expect(await hinting(page)).toBe(false); // not right away
+  await expect.poll(() => hinting(page), { timeout: 3000, intervals: [50] }).toBe(true);
+  await page.waitForTimeout(1200);
+  await expect(toasts(page)).toHaveCount(1); // time to react after the peek
+  await expect(toasts(page)).toHaveCount(0);
+});
+
+test('holding the pointer on the toast postpones the peek', async ({ page }) => {
+  await trigger(page).click();
+  await settled(page);
+  await toasts(page).hover();
+  await page.waitForTimeout(3600);
+  expect(await hinting(page)).toBe(false);
+  await page.mouse.move(0, 0);
+  await expect.poll(() => hinting(page), { timeout: 4000, intervals: [50] }).toBe(true);
+});
+
+test('a newer toast takes over the peek', async ({ page }) => {
+  await trigger(page).click();
+  await trigger(page).click();
+  await expect.poll(() => hinting(page), { timeout: 4500, intervals: [50] }).toBe(true);
+});
+
+test('no peek for someone who has already swiped', async ({ page }) => {
+  await trigger(page).click();
   await settled(page);
   await drag(page, 200, { rest: true });
   await expect(toasts(page)).toHaveCount(0);
   await trigger(page).click();
-  await toasts(page).first().waitFor();
+  await page.waitForTimeout(3600);
   expect(await hinting(page)).toBe(false);
 });
 
 test('grabbing the toast mid-peek does not make it jump', async ({ page }) => {
-  await setDuration(page, 60_000);
+  await page.locator('pamer-toaster').evaluate(el => ((el as any).duration = 60_000));
   await page.getByLabel('Slow motion (5×)').check();
   await trigger(page).click();
   await toasts(page).first().waitFor();
@@ -262,6 +280,6 @@ test('grabbing the toast mid-peek does not make it jump', async ({ page }) => {
 test('no peek with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await trigger(page).click();
-  await toasts(page).first().waitFor();
+  await page.waitForTimeout(3600);
   expect(await hinting(page)).toBe(false);
 });

@@ -24,7 +24,6 @@ const PEEK = 10; // how much of each older toast shows when stacked
 const TAP_SLOP = 8;
 const VELOCITY_WINDOW_MS = 100; // a finger that rests this long before lifting is not a flick
 const HINT_SHIFT = 32;
-const HINT_DELAY_MS = 600; // after the entrance has finished
 const HINT_MS = 700;
 
 // A tap or click also focuses a toast; only keyboard focus should hold the timer.
@@ -36,6 +35,9 @@ export class PamerToaster {
 
   /** How long a toast stays when nobody is touching it, in ms. */
   @Prop() duration = 4000;
+
+  /** Idle time before a toast peeks sideways to suggest swiping, in ms. 0 turns it off. */
+  @Prop() hintAfter = 3000;
 
   @State() toasts: Toast[] = [];
 
@@ -68,17 +70,33 @@ export class PamerToaster {
     this.focused = isKeyboardFocus(this.el.shadowRoot!.activeElement);
     if (!this.toasts.length) this.pinned = false;
     this.syncTimers();
-    if (!this.hinted && this.toasts.length) this.peek(this.toastEl(this.toasts[0].id)!);
+  }
+
+  // Until someone has swiped or seen the hint, a new toast waits a while, peeks, then gets its full time.
+  private startTimer(id: number) {
+    const close = () => this.dismiss(id);
+    const canHint = !this.hinted && this.hintAfter > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canHint) return this.arm(id, this.duration, close);
+    this.arm(id, this.hintAfter, () => {
+      // Covered by a newer toast: nothing to show, so just finish its normal time.
+      if (this.hinted || this.toasts[0].id !== id) return this.arm(id, Math.max(0, this.duration - this.hintAfter), close);
+      this.peek(this.toastEl(id)!);
+      this.arm(id, this.duration, close);
+    });
+  }
+
+  private arm(id: number, ms: number, onDone: () => void) {
+    this.timers.set(id, new PausableTimer(ms, onDone));
+    this.syncTimers();
   }
 
   // Shows once that a toast can be moved sideways.
   private peek(item: HTMLElement) {
     this.hinted = true;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const speed = Number(getComputedStyle(this.el).getPropertyValue('--speed')) || 1;
     this.hint = item.animate(
       [{ translate: '0 0' }, { translate: `${HINT_SHIFT}px 0` }, { translate: '0 0' }],
-      { id: 'hint', delay: HINT_DELAY_MS * speed, duration: HINT_MS * speed, easing: 'ease-in-out' },
+      { id: 'hint', duration: HINT_MS * speed, easing: 'ease-in-out' },
     );
   }
 
@@ -86,7 +104,7 @@ export class PamerToaster {
   @Method()
   async show(message: string): Promise<number> {
     const id = this.nextId++;
-    this.timers.set(id, new PausableTimer(this.duration, () => this.dismiss(id)));
+    this.startTimer(id);
     this.hint?.cancel(); // a new toast covers the one that was hinting
     const next = [{ id, message }, ...this.toasts];
     this.toasts = next;
@@ -187,6 +205,7 @@ export class PamerToaster {
     const rested = event.timeStamp - drag.lastTime > VELOCITY_WINDOW_MS;
     const velocity = rested ? 0 : drag.velocity;
     if (event.type === 'pointerup' && shouldDismiss(drag.dx, velocity, drag.el.offsetWidth)) {
+      this.hinted = true; // they know how to swipe
       this.dismiss(drag.id, Math.sign(drag.dx));
     } else {
       drag.el.style.removeProperty('--drag');
