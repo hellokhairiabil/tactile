@@ -48,7 +48,7 @@ export class PamerToaster {
   @State() pinned = false; // fanned out by a tap, for screens without hover
   @State() leaving = new Set<number>();
   private drag?: Drag;
-  private hinted = false;
+  private swiped = false;
   private hint?: Animation;
 
   connectedCallback() {
@@ -72,14 +72,14 @@ export class PamerToaster {
     this.syncTimers();
   }
 
-  // Until someone has swiped or seen the hint, a new toast waits a while, peeks, then gets its full time.
+  // Until the visitor has swiped once, a new toast waits a while, peeks, then gets its full time.
   private startTimer(id: number) {
     const close = () => this.dismiss(id);
-    const canHint = !this.hinted && this.hintAfter > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canHint = !this.swiped && this.hintAfter > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!canHint) return this.arm(id, this.duration, close);
     this.arm(id, this.hintAfter, () => {
       // Covered by a newer toast: nothing to show, so just finish its normal time.
-      if (this.hinted || this.toasts[0].id !== id) return this.arm(id, Math.max(0, this.duration - this.hintAfter), close);
+      if (this.swiped || this.toasts[0].id !== id) return this.arm(id, Math.max(0, this.duration - this.hintAfter), close);
       this.peek(this.toastEl(id)!);
       this.arm(id, this.duration, close);
     });
@@ -90,9 +90,8 @@ export class PamerToaster {
     this.syncTimers();
   }
 
-  // Shows once that a toast can be moved sideways.
+  // Suggests that a toast can be moved sideways.
   private peek(item: HTMLElement) {
-    this.hinted = true;
     const speed = Number(getComputedStyle(this.el).getPropertyValue('--speed')) || 1;
     this.hint = item.animate(
       [{ translate: '0 0' }, { translate: `${HINT_SHIFT}px 0` }, { translate: '0 0' }],
@@ -205,7 +204,7 @@ export class PamerToaster {
     const rested = event.timeStamp - drag.lastTime > VELOCITY_WINDOW_MS;
     const velocity = rested ? 0 : drag.velocity;
     if (event.type === 'pointerup' && shouldDismiss(drag.dx, velocity, drag.el.offsetWidth)) {
-      this.hinted = true; // they know how to swipe
+      this.swiped = true; // no more hints needed
       this.dismiss(drag.id, Math.sign(drag.dx));
     } else {
       drag.el.style.removeProperty('--drag');

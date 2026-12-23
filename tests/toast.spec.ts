@@ -283,3 +283,12 @@ test('no peek with reduced motion', async ({ page }) => {
   await page.waitForTimeout(3600);
   expect(await hinting(page)).toBe(false);
 });
+
+test('keeps peeking on later toasts until the visitor swipes', async ({ page }) => {
+  await page.locator('pamer-toaster').evaluate(el => ((el as any).duration = 1000));
+  for (let round = 0; round < 2; round++) {
+    await trigger(page).click();
+    await expect.poll(() => hinting(page), { timeout: 4500, intervals: [50] }).toBe(true);
+    await expect(toasts(page)).toHaveCount(0);
+  }
+});
