@@ -1,13 +1,10 @@
 # Changelog
 
-## 0.9.5
+## 0.9.4
 - Semua 23 komponen sekarang punya bagian Anatomi dan Aksesibilitas, ditambah Variasi, State, dan Ukuran kalau memang ada bedanya.
 - Dialog, Menu, Tooltip, dan Toast tampil terbuka di gambarnya, jadi bagian-bagiannya bisa dilihat tanpa dibuka dulu.
-
-## 0.9.4
-- Halaman Toggle, Icon Button, Icon, Dock, Input, Segmented, Checkbox, Slider, Stepper, dan Mubazir sekarang punya bagian Anatomi, State, dan Aksesibilitas, sama seperti Button.
 - Halaman yang dibuka tepat saat rilis nggak kosong lagi. Halamannya memuat ulang sendiri sampai file barunya siap.
-- Tab yang sudah terbuka sebelum rilis juga tetap jalan. Kalau butuh file yang sudah diganti, halamannya memuat ulang sekali.
+- Tab yang sudah terbuka sebelum rilis juga tetap jalan. Kalau butuh file yang sudah diganti, halamannya memuat ulang sendiri.
 - Scrollbar di sidebar nggak mencolok lagi.
 
 ## 0.9.3

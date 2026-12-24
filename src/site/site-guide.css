@@ -241,6 +241,7 @@ site-guide .matrix b {
 
 site-guide .matrix > div > div {
   flex: 6 1 17rem;
+  min-width: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column, 3.75rem)), 1fr));
   justify-items: center;

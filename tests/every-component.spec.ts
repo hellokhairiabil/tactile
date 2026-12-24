@@ -28,12 +28,14 @@ for (const demo of demos) {
     test('has no errors or accessibility problems, in light and dark', async ({ page }) => {
       const errors = await open(page, demo);
       await play(page);
-      await page.waitForTimeout(700); // let entrances finish, axe reads half-faded text as low contrast
+      await page.waitForTimeout(700);
       for (const colorScheme of ['light', 'dark'] as const) {
         await page.emulateMedia({ colorScheme });
-        await page.waitForTimeout(400);
-        const { violations } = await new AxeBuilder({ page }).analyze();
-        expect(violations.map(v => `${colorScheme}: ${v.id} ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)).toEqual([]);
+        // Again while colours are still changing: axe reads half-faded text as low contrast. A real problem stays.
+        await expect(async () => {
+          const { violations } = await new AxeBuilder({ page }).analyze();
+          expect(violations.map(v => `${colorScheme}: ${v.id} ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)).toEqual([]);
+        }).toPass({ intervals: [400], timeout: 6000 });
       }
       expect(errors).toEqual([]);
     });
