@@ -34,6 +34,7 @@ const api = ({ components }: JsonDocs) =>
 export const config: Config = {
   namespace: 'tactile',
   globalStyle: 'src/global/tactile.css',
+  globalScript: 'src/global/tactile.ts',
   env: { version: versionOf('package.json'), stencil: versionOf('node_modules/@stencil/core/package.json') },
   outputTargets: [
     { type: 'www', serviceWorker: null, copy: [{ src: 'assets' }, { src: '_headers' }] },

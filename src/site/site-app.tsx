@@ -49,9 +49,10 @@ export class SiteApp {
   }
 
   @Listen('popstate', { target: 'window' })
-  onPop() {
+  onPop(event: PopStateEvent) {
     const { scroll = 0, left } = history.state ?? {};
-    void this.go(slugFromUrl(), scroll, { left });
+    // After a swipe back on an iPhone the page has already slid into view, so it must not move again.
+    void this.go(slugFromUrl(), scroll, { left, grow: !event.hasUAVisualTransition });
   }
 
   @Listen('click')

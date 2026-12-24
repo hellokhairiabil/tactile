@@ -1,10 +1,12 @@
 import { AttachInternals, Component, Element, Event, type EventEmitter, h, Host, Prop } from '@stencil/core';
 import { prefersLessMotion, speedOf, tick } from '../../utils/motion';
+import { followPointer } from '../../utils/pointer';
 import { frameLoop, Spring } from '../../utils/spring';
 import { detentsOf, fractionOf, snap, withUnit } from './slider-logic';
 
 const MAX_TILT = 12; // degrees
 const TILT_PER_SPEED = 0.025; // degrees per px per second
+const DRAG_SLOP = 4; // px
 
 @Component({ tag: 'tac-slider', styleUrls: ['field.css', 'tac-slider.css'], shadow: { delegatesFocus: true }, formAssociated: true })
 export class TacSlider {
@@ -92,8 +94,32 @@ export class TacSlider {
     return this.held || moving;
   }
 
+  private onPress(event: PointerEvent) {
+    if (event.button !== 0 || this.disabled || this.held) return;
+    this.hold();
+    if (event.pointerType === 'touch') this.follow(event);
+  }
+
+  /**
+   * Safari on an iPhone only drags the thumb when the finger lands right on it. Here it may land anywhere on the
+   * track, so a finger is followed by hand, to the same values the browser would pick. A tap needs no help.
+   */
+  private follow(event: PointerEvent) {
+    const { left, width } = this.control!.getBoundingClientRect();
+    const thumb = this.control!.querySelector<HTMLElement>('.thumb')!.offsetWidth;
+    let sliding = false;
+    followPointer(event, {
+      move: (dx, _dy, { clientX }) => {
+        sliding ||= Math.abs(dx) > DRAG_SLOP;
+        if (!sliding) return;
+        const fraction = (clientX - left - thumb / 2) / (width - thumb);
+        this.change(snap(this.min + fraction * (this.max - this.min), this.min, this.max, this.step));
+      },
+      end() {},
+    });
+  }
+
   private hold() {
-    if (this.disabled) return;
     this.held = true;
     this.control?.removeAttribute('data-keys');
     this.control?.setAttribute('data-held', '');
@@ -107,8 +133,7 @@ export class TacSlider {
     this.control?.removeAttribute('data-held');
   }
 
-  private onInput() {
-    const value = Number(this.input!.value);
+  private change(value: number) {
     if (value === this.value) return;
     this.value = value;
     this.internals.setFormValue(String(value)); // before the event, whose listeners may read the form
@@ -139,8 +164,8 @@ export class TacSlider {
             disabled={this.disabled}
             aria-valuetext={text}
             ref={el => (this.input = el)}
-            onInput={() => this.onInput()}
-            onPointerDown={e => e.button === 0 && this.hold()}
+            onInput={() => this.change(Number(this.input!.value))}
+            onPointerDown={e => this.onPress(e)}
             onPointerUp={() => this.letGo()}
             onPointerCancel={() => this.letGo()}
             onKeyDown={() => this.control?.setAttribute('data-keys', '')}

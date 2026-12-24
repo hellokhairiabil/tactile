@@ -15,6 +15,11 @@
   border-radius: var(--tac-radius);
 }
 
+/* The same for Safari before 18.2. */
+.list::-webkit-scrollbar {
+  display: none;
+}
+
 .tab {
   position: relative;
   display: grid;
@@ -31,6 +36,7 @@
   white-space: nowrap;
   user-select: none;
   -webkit-user-select: none;
+  touch-action: manipulation;
   cursor: pointer;
 }
 

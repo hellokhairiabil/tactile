@@ -5,7 +5,7 @@
   --path: 1.25rem;
   --gutter: 0.875rem;
   --joint: 3px;
-  --tac-toaster-bottom: 5.75rem;
+  --tac-toaster-bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 5rem); /* just above the test tools */
   background: var(--tac-layer-1);
   scroll-padding-block: 1rem 7rem; /* keeps the focused control out from under the test tools */
   -webkit-text-size-adjust: 100%;
@@ -26,6 +26,7 @@ body {
   background: var(--tac-layer-1);
   color: var(--tac-ink);
   font: 1rem/1.55 var(--tac-font);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); /* where a phone on its side has its notch */
   overflow-x: clip;
 }
 
@@ -527,6 +528,8 @@ site-tools button {
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
     background-color var(--tac-fast) ease-out,
     scale var(--tac-fast) var(--tac-out);

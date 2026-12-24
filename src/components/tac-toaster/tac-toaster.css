@@ -44,6 +44,7 @@ li {
   box-shadow: var(--tac-shadow);
   touch-action: pan-y; /* page still scrolls; sideways drag belongs to the toast */
   user-select: none;
+  -webkit-user-select: none;
   cursor: grab;
   translate: var(--drag) 0;
   transition:

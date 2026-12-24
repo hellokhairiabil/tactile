@@ -13,6 +13,7 @@
   padding: 4px;
   touch-action: pan-y; /* the page still scrolls; sideways belongs to the dock */
   user-select: none;
+  -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
 

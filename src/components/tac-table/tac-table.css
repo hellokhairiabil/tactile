@@ -79,6 +79,7 @@ button {
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
+  -webkit-user-select: none;
   transition: scale var(--tac-fast) ease-out;
 }
 

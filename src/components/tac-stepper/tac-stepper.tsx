@@ -287,7 +287,8 @@ export class TacStepper {
             <input
               id="number"
               role="spinbutton"
-              inputMode="numeric"
+              // The number pad of an iPhone has no minus sign, and only the decimal one has a comma.
+              inputMode={this.min < 0 ? 'text' : Number.isInteger(this.step) ? 'numeric' : 'decimal'}
               autocomplete="off"
               disabled={this.disabled}
               aria-valuenow={String(this.shown)}

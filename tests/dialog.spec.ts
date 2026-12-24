@@ -55,10 +55,12 @@ test('can be closed while still coming in, and the page is free right away', asy
   await opener(page).click();
   await expect.poll(() => panel(page).evaluate(el => getComputedStyle(el).translate)).not.toContain('100%');
   const caught = await top(page);
+  const { height } = (await panel(page).boundingBox())!;
   await page.keyboard.press('Tab');
   await page.mouse.click(180, 20); // the backdrop
   await expect(page.locator('site-stage tac-dialog')).not.toHaveAttribute('open');
   expect(await top(page)).toBeGreaterThanOrEqual(caught - 60);
+  expect((await panel(page).boundingBox())!.height).toBeCloseTo(height, 0); // it leaves the way it was, not stretched
   expect(await page.evaluate(() => [document.documentElement.style.overflow, document.elementFromPoint(180, 20)?.closest('tac-dialog')])).toEqual(['', null]);
 });
 
