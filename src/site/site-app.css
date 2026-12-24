@@ -105,7 +105,25 @@ site-app > header a:last-child {
 }
 
 main {
+  position: relative;
   outline: none;
+}
+
+.view {
+  position: relative;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+/* Being prepared: laid out at its real size, so components can measure themselves, but out of sight. */
+.view.waiting {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  overflow: clip;
+  visibility: hidden;
 }
 
 .skip {
@@ -449,6 +467,7 @@ footer {
 
 /* The test tools stay within reach of a thumb. */
 site-tools {
+  view-transition-name: tools; /* stays above a stage that moves past */
   position: fixed;
   z-index: 5;
   left: 50%;
@@ -528,8 +547,17 @@ site-tools button:focus-visible {
 }
 
 ::view-transition-group(*) {
-  animation-duration: calc(320ms * var(--tac-speed));
+  animation-duration: calc(280ms * var(--tac-speed));
   animation-timing-function: var(--tac-out);
+}
+
+/* Both stages centre their component, so lining up the centres makes two pictures look like one. */
+::view-transition-old(stage),
+::view-transition-new(stage) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

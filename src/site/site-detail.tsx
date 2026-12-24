@@ -1,5 +1,5 @@
 import { Component, Element, h, Host, Prop, State } from '@stencil/core';
-import type { Api, ApiProp, Demo } from './demo';
+import { type Api, type ApiProp, type Demo, slugOf } from './demo';
 import { initialOf, type Knob, knobFor, parseValue, sampleOf, type Value } from './knobs';
 
 const ORIGIN = 'https://tactile.hello-khairiabil.workers.dev';
@@ -133,7 +133,7 @@ export class SiteDetail {
         <p class="lead">{demo.summary}</p>
 
         <div class={{ bench: true, roomy: !!demo.width, stacked: demo.width === 'full' }}>
-          <site-stage demo={demo} />
+          <site-stage demo={demo} data-slug={slugOf(demo)} />
           {knobs.length > 0 && (
             <form class="knobs" aria-label="Pengaturan" onSubmit={e => e.preventDefault()} translate="no">
               {knobs.map(knob => this.renderKnob(knob))}

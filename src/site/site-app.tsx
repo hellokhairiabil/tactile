@@ -1,4 +1,4 @@
-import { Component, Env, h, Host, Listen, State } from '@stencil/core';
+import { Component, Element, Env, h, Host, Listen, State } from '@stencil/core';
 import { prefersLessMotion } from '../utils/motion';
 import { type Demo, groups, slugOf } from './demo';
 import { demos } from './registry';
@@ -8,10 +8,27 @@ const byGroup = groups.map(group => ({ group, items: demos.filter(d => d.group =
 const ordered = byGroup.flatMap(({ items }) => items);
 const slugFromUrl = () => location.pathname.replaceAll('/', '');
 
+const demoOf = (slug: string) => demos.find(demo => slugOf(demo) === slug);
+
+const PATIENCE_MS = 400; // a page shows up after this, finished or not
+
+/** Resolves when the components in a view have rendered. */
+async function settled(view: HTMLElement) {
+  const ready = (selector: string) =>
+    Promise.all(Array.from(view.querySelectorAll<HTMLElement & { componentOnReady?(): Promise<unknown> }>(selector), el => el.componentOnReady?.()));
+  const all = ready('site-detail').then(() => ready('site-stage')).then(() => ready('site-stage *'));
+  await Promise.race([all, new Promise(resolve => setTimeout(resolve, PATIENCE_MS))]);
+}
+
 @Component({ tag: 'site-app', styleUrl: 'site-app.css', shadow: false })
 export class SiteApp {
-  @State() slug = slugFromUrl();
+  @Element() el!: HTMLElement;
 
+  @State() slug = slugFromUrl();
+  @State() waiting?: string; // the page being prepared
+  @State() homeSeen = false; // once opened, home stays around, so going back is instant and nothing resets
+
+  private turn = 0;
   private rendered?: () => void;
   private index!: HTMLTacDialogElement;
 
@@ -21,6 +38,7 @@ export class SiteApp {
       history.replaceState(null, '', '/'); // an old or mistyped link still shows everything there is
       this.slug = '';
     }
+    this.homeSeen = !this.slug;
     this.updateTitle();
   }
 
@@ -31,7 +49,7 @@ export class SiteApp {
 
   @Listen('popstate', { target: 'window' })
   onPop() {
-    this.go(slugFromUrl(), history.state?.scroll ?? 0);
+    void this.go(slugFromUrl(), history.state?.scroll ?? 0);
   }
 
   @Listen('click')
@@ -45,7 +63,7 @@ export class SiteApp {
     if (link.pathname === location.pathname) return scrollTo({ top: 0 });
     history.replaceState({ scroll: scrollY }, '');
     history.pushState(null, '', link.href);
-    this.go(slugFromUrl(), 0, { moveFocus: true, grow: !fromIndex });
+    void this.go(slugFromUrl(), 0, { moveFocus: true, grow: !fromIndex });
   }
 
   private skip = (event: MouseEvent) => {
@@ -55,34 +73,59 @@ export class SiteApp {
   };
 
   private get demo(): Demo | undefined {
-    return demos.find(demo => slugOf(demo) === this.slug);
+    return demoOf(this.slug);
   }
 
   private updateTitle() {
     document.title = this.demo ? `${this.demo.name} | tactile` : 'tactile, design system yang bisa dimainkan';
   }
 
-  // The stage of the opened component grows out of its place on the home page, and back.
-  private go(slug: string, scroll: number, { moveFocus = false, grow = true } = {}) {
-    const from = this.slug || slug;
-    const change = () =>
-      new Promise<void>(resolve => {
-        this.rendered = () => {
-          this.updateTitle();
-          scrollTo(0, scroll);
-          this.nameStage(this.slug || from);
-          if (moveFocus) document.querySelector<HTMLElement>('main')!.focus({ preventScroll: true });
-          resolve();
-        };
-        this.slug = slug;
-      });
-    if (!grow || !document.startViewTransition || prefersLessMotion()) return void change();
-    this.nameStage(this.slug || from);
-    document.startViewTransition(change).finished.finally(() => this.nameStage());
+  private viewOf(slug: string) {
+    return this.el.querySelector<HTMLElement>(`[data-view="${slug}"]`)!;
   }
 
-  private nameStage(slug?: string) {
-    document.querySelectorAll<HTMLElement>('[data-slug]').forEach(el => {
+  /**
+   * Prepares the next page out of sight, then swaps. The swap is done by hand: a view transition holds
+   * back the frames Stencil needs to render, so waiting for a render inside it would freeze the page.
+   */
+  private async go(slug: string, scroll: number, { moveFocus = false, grow = true } = {}) {
+    const turn = ++this.turn;
+    this.waiting = slug;
+    this.homeSeen ||= !slug;
+    await new Promise<void>(resolve => (this.rendered = resolve));
+    const next = this.viewOf(slug);
+    await settled(next);
+    if (turn !== this.turn) return; // someone was faster with another link
+
+    const shared = this.slug || slug; // the component both pages show
+    const old = this.viewOf(this.slug);
+    const swap = () => {
+      this.nameStage(old);
+      this.nameStage(next, shared);
+      old.hidden = true;
+      next.classList.remove('waiting');
+      scrollTo(0, scroll);
+      if (moveFocus) this.el.querySelector('main')!.focus({ preventScroll: true });
+    };
+    const finish = () => {
+      this.slug = slug;
+      this.waiting = undefined;
+      this.updateTitle();
+    };
+    if (!grow || slug === this.slug || !document.startViewTransition || prefersLessMotion()) {
+      if (slug !== this.slug) swap();
+      this.nameStage(next);
+      return finish();
+    }
+    this.nameStage(old, shared);
+    const transition = document.startViewTransition(swap);
+    void transition.updateCallbackDone.then(finish);
+    void transition.finished.finally(() => this.nameStage(next));
+  }
+
+  /** The stage of the opened component grows out of its place on the home page, and back. */
+  private nameStage(view: HTMLElement, slug?: string) {
+    view.querySelectorAll<HTMLElement>('[data-slug]').forEach(el => {
       el.style.viewTransitionName = el.dataset.slug === slug ? 'stage' : '';
     });
   }
@@ -140,11 +183,24 @@ export class SiteApp {
       <nav class="crumbs" aria-label="Kembali">
         <a href="/">Semua komponen</a>
       </nav>,
-      <site-detail demo={demo} key={demo.tag} data-slug={slugOf(demo)} />,
+      <site-detail demo={demo} />,
       <nav class="next" aria-label="Lanjut">
         <a href={`/${slugOf(next)}`}>Berikutnya: {next.name}</a>
       </nav>,
     ];
+  }
+
+  private renderViews() {
+    const slugs = new Set([...(this.homeSeen ? [''] : []), this.slug, ...(this.waiting === undefined ? [] : [this.waiting])]);
+    return [...slugs].map(slug => {
+      const demo = demoOf(slug);
+      const waiting = slug === this.waiting && slug !== this.slug;
+      return (
+        <div key={slug || 'home'} data-view={slug} class={{ view: true, waiting }} hidden={slug !== this.slug && !waiting}>
+          {demo ? this.renderDetail(demo) : this.renderHome()}
+        </div>
+      );
+    });
   }
 
   render() {
@@ -162,7 +218,7 @@ export class SiteApp {
           <a href={REPO}>GitHub</a>
         </header>
         <main id="isi" tabindex="-1">
-          {this.demo ? this.renderDetail(this.demo) : this.renderHome()}
+          {this.renderViews()}
           <footer>
             Dibuat oleh Abil dengan Stencil {Env.stencil}. <a href={REPO}>Lihat source code</a>
           </footer>

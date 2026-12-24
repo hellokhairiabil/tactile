@@ -21,6 +21,23 @@ test('opening a component and going back returns to the same place', async ({ pa
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(before, -1);
 });
 
+test('a page opens at once, both ways, even with slow motion on', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await page.locator('tac-toggle.hydrated').first().waitFor();
+  await page.getByRole('button', { name: 'Slow-mo' }).click();
+  const opens = async (act: () => Promise<unknown>, heading: string) => {
+    const start = Date.now();
+    await act();
+    await page.getByRole('heading', { level: 1, name: heading }).waitFor();
+    return Date.now() - start;
+  };
+  expect(await opens(() => page.getByRole('link', { name: 'Toggle' }).click(), 'Toggle')).toBeLessThan(1500);
+  expect(await opens(() => page.goBack(), 'Yang kuning bisa dimainkan.')).toBeLessThan(1500);
+  expect(errors).toEqual([]);
+});
+
 test('controls change the component and the code sample together', async ({ page }) => {
   await page.goto('/button');
   await page.locator('.knobs label', { hasText: 'danger' }).click();
