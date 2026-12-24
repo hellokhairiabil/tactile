@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.2
+Tampilan desktop.
+- Sekarang seperti website dokumentasi: menu semua komponen selalu ada di kiri.
+- Jalur kuningnya lewat di antara menu dan isi, dan bercabang ke halaman yang lagi dibuka.
+- Komponen dan pengaturannya tersusun ke bawah kalau teksnya besar, bukan cuma kalau layarnya sempit.
+- Ada panduan buat yang mau ikut bikin, di `CONTRIBUTING.md`.
+
 ## 0.9.1
 Semua 23 komponen dicek ulang. API-nya masih bisa berubah sampai 1.0.0. Sempat keluar sebagai 1.0.0, lalu nomornya diturunkan.
 - iPhone: Slider bisa digeser dari titik mana pun, teks nggak ikut terseleksi waktu tombol ditahan, tombol kelihatan tertekan, dan halaman nggak ketutup notch.

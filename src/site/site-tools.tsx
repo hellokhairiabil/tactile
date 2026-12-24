@@ -60,7 +60,7 @@ export class SiteTools {
 
   render() {
     const tools = [
-      { icon: 'list', label: 'Daftar', use: () => this.openIndex.emit() },
+      { icon: 'list', label: 'Daftar', index: true, use: () => this.openIndex.emit() },
       { icon: 'snail', label: 'Slow-mo', on: this.slow, use: this.toggleSlow },
       { icon: 'scan', label: 'Area tap', on: this.xray, use: this.toggleXray },
       { icon: 'a-large-small', label: this.text === 100 ? 'Teks' : `${this.text}%`, name: `Ukuran teks ${this.text}%`, use: this.nextText },
@@ -69,8 +69,8 @@ export class SiteTools {
     return (
       <Host role="region" aria-label="Alat uji">
         <div>
-          {tools.map(({ icon, label, name, on, use }) => (
-            <button type="button" aria-label={name} aria-pressed={on === undefined ? undefined : `${on}`} onClick={use}>
+          {tools.map(({ icon, label, name, on, index, use }) => (
+            <button type="button" class={{ 'opens-index': !!index }} aria-label={name} aria-pressed={on === undefined ? undefined : `${on}`} onClick={use}>
               <tac-icon name={icon} />
               <span>{label}</span>
             </button>

@@ -4,7 +4,7 @@ Design system kecil dari web component, dibuat dengan [Stencil](https://stencilj
 
 **Demo:** https://tactile.hello-khairiabil.workers.dev
 
-Namanya dari *tactile paving*, ubin kuning bertekstur di trotoar. Garis artinya jalan terus, titik artinya berhenti dulu. Jalur yang sama ada di sisi kiri halaman demonya.
+Namanya dari *tactile paving*, ubin kuning bertekstur di trotoar. Garis artinya jalan terus, titik artinya berhenti dulu. Jalur yang sama menuntun halaman demonya.
 
 ## Prinsip
 
@@ -71,6 +71,10 @@ npm run test:webkit
 Tes browser butuh Chromium: `npx playwright install chromium`, atau set `CHROMIUM_PATH`.
 
 Coba di HP (satu Wi-Fi): `npm run dev -- --address 0.0.0.0`, lalu buka `http://<IP laptop>:3333`.
+
+## Mau ikut bikin?
+
+Boleh. Caranya ada di [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lisensi pihak lain
 

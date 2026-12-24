@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test('the first component can be played without scrolling', async ({ page }) => {
@@ -145,4 +146,26 @@ test('a tap while the page is still loading is not lost', async ({ page }) => {
   });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Button' })).toBeVisible();
+});
+
+test.describe('on a wide screen', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('the menu is always there, marks the page and needs no index', async ({ page }) => {
+    await page.goto('/');
+    const menu = page.getByRole('navigation', { name: 'Komponen' });
+    await expect(menu.locator('[aria-current=page]')).toHaveText('Semua komponen');
+    await expect(page.getByRole('button', { name: 'Daftar' })).toBeHidden();
+    for (const name of ['Slider', 'Table']) {
+      await menu.getByRole('link', { name, exact: true }).click();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+      await expect(menu.locator('[aria-current=page]')).toHaveText(name);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map(({ id }) => id)).toEqual([]);
+
+    await page.evaluate(() => (document.documentElement.style.fontSize = '200%')); // the component keeps its room
+    await expect.poll(async () => (await page.locator('.view:not([hidden]) .bench site-stage').boundingBox())!.width).toBeGreaterThan(700);
+  });
 });

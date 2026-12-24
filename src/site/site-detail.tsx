@@ -156,7 +156,9 @@ export class SiteDetail {
         <p class="lead">{demo.summary}</p>
 
         <div class={{ bench: true, roomy: demo.width === 'wide' }}>
-          <site-stage demo={demo} data-slug={slugOf(demo)} />
+          <div class="place">
+            <site-stage demo={demo} data-slug={slugOf(demo)} />
+          </div>
           {knobs.length > 0 && (
             <form class="knobs" aria-label="Pengaturan" onSubmit={e => e.preventDefault()} translate="no">
               {knobs.map(knob => this.renderKnob(knob))}

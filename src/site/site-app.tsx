@@ -46,6 +46,10 @@ export class SiteApp {
     this.updateTitle();
   }
 
+  componentDidLoad() {
+    this.el.querySelector('.menu [aria-current]')?.scrollIntoView({ block: 'nearest' });
+  }
+
   componentDidRender() {
     this.onRender.splice(0).forEach(resolve => resolve());
   }
@@ -177,6 +181,27 @@ export class SiteApp {
     ];
   }
 
+  /** On a wide screen, every component is one click away. The marker moves on the click, not when the page is ready. */
+  private renderMenu() {
+    const here = this.waiting ?? this.slug;
+    const link = (slug: string, name: string) => (
+      <li>
+        <a href={`/${slug}`} aria-current={slug === here ? 'page' : undefined}>
+          {name}
+        </a>
+      </li>
+    );
+    return (
+      <nav class="menu" aria-label="Komponen">
+        <ul>{link('', 'Semua komponen')}</ul>
+        {byGroup.map(({ group, items }) => [
+          <p id={`menu-${group}`}>{group}</p>,
+          <ul aria-labelledby={`menu-${group}`}>{items.map(demo => link(slugOf(demo), demo.name))}</ul>,
+        ])}
+      </nav>
+    );
+  }
+
   private renderIndex() {
     return (
       <tac-dialog heading="Semua komponen" ref={el => (this.index = el!)}>
@@ -233,14 +258,17 @@ export class SiteApp {
         <a class="skip" href="#isi" onClick={this.skip}>
           Langsung ke isi
         </a>
-        <header>
-          <a class="brand" href="/">
-            <i aria-hidden="true" />
-            tactile
-          </a>
-          <span>{Env.version}</span>
-          <a href={REPO}>GitHub</a>
-        </header>
+        <div class="side">
+          <header>
+            <a class="brand" href="/">
+              <i aria-hidden="true" />
+              tactile
+            </a>
+            <span>{Env.version}</span>
+            <a href={REPO}>GitHub</a>
+          </header>
+          {this.renderMenu()}
+        </div>
         <main id="isi" tabindex="-1">
           {this.renderViews()}
           <footer>
