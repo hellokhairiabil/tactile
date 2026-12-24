@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.window {
+  overflow: clip;
+  border-radius: var(--tac-radius-l);
+}
+
+/* As many whole slides as fit well, and always a piece of the next one. */
+.view {
+  --columns: 1;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+@container (width >= 38em) {
+  .view {
+    --columns: 2;
+  }
+}
+
+@container (width >= 62em) {
+  .view {
+    --columns: 3;
+  }
+}
+
+/* Ours for a moment. The browser would snap at once and stop every movement. */
+.view[data-moving] {
+  scroll-snap-type: none;
+  touch-action: pan-y;
+}
+
+.view:focus-visible {
+  outline-offset: -3px;
+}
+
+::slotted(*) {
+  position: relative;
+  flex: 0 0 calc((100% - var(--rest) - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  min-width: 0;
+  margin: 0;
+  overflow: clip;
+  border-radius: var(--tac-radius-l);
+  background: var(--tac-layer-2);
+  scroll-snap-align: start;
+}
+
+::slotted(*)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tac-ink) 10%, transparent);
+  pointer-events: none;
+}
+
+.track {
+  --track: min(100cqw, 18rem);
+  width: var(--track);
+  height: 0.75rem;
+  margin: 1.5rem auto 0.625rem;
+  border-radius: var(--tac-radius-s);
+  background: var(--tac-layer-3);
+  box-shadow: inset 0 0 0 1px var(--tac-outline);
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 3.5rem;
+  height: 1.75rem;
+  border: 2px solid var(--tac-on-yellow);
+  border-radius: 0.875rem;
+  background: var(--tac-yellow);
+  translate: 0 -50%;
+  cursor: grab;
+  transition: scale var(--tac-mid) var(--tac-out);
+}
+
+.track[data-held] .handle {
+  scale: 1.06 1.12;
+}
+
+.track[data-held],
+.track[data-held] .handle {
+  cursor: grabbing;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .view {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .view[data-held] {
+    cursor: grabbing;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handle {
+    transition: none;
+  }
+
+  .track[data-held] .handle {
+    scale: 1;
+  }
+}
