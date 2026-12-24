@@ -17,6 +17,7 @@ test.beforeEach(async ({ page }) => {
 
 test('grows under the mouse, neighbours make room, and all goes back', async ({ page }) => {
   const rest = await boxes(page);
+  const stage = (await page.locator('site-stage').boundingBox())!;
   const { x, y } = await centre(page, 2);
   await page.mouse.move(x, y);
   await expect.poll(async () => (await boxes(page))[2].width).toBeGreaterThan(60);
@@ -25,8 +26,8 @@ test('grows under the mouse, neighbours make room, and all goes back', async ({ 
     const row = await boxes(page);
     row.slice(1).forEach((box, i) => expect(box.left).toBeGreaterThan(row[i].right - 0.5));
     row.forEach((box, i) => expect(box.bottom - rest[i].bottom).toBeLessThan(4)); // grows upwards, never through the bar
-    expect(row[0].left).toBeGreaterThan(20); // stays on the slab
-    expect(row.at(-1)!.right).toBeLessThan(360);
+    expect(row[0].left).toBeGreaterThan(stage.x);
+    expect(row.at(-1)!.right).toBeLessThan(stage.x + stage.width);
   }
   await page.mouse.click(x, y);
   await page.mouse.click(x + 60, y); // moves the focus from one item to the next
@@ -55,14 +56,13 @@ test.describe('with a finger', () => {
   const active = (page: Page) => items(page).evaluateAll(all => all.filter(item => (item as HTMLTacIconButtonElement).pressed).map(item => item.getAttribute('label')));
 
   test('slide along, read the label, let go to choose', async ({ page }) => {
-    const [from, to] = [await centre(page, 0), await centre(page, 3)];
+    const [from, to, next] = [await centre(page, 0), await centre(page, 3), await centre(page, 4)]; // read at rest, the way a hand remembers them
     const touch = await finger(page);
     await touch('touchStart', from);
     for (let step = 1; step <= 6; step++) await touch('touchMove', { x: from.x + ((to.x - from.x) * step) / 6, y: from.y });
     await expect(tip(page)).toHaveText('Tiket');
     await touch('touchEnd');
     await expect.poll(() => active(page)).toEqual(['Tiket']);
-    const next = await centre(page, 4);
     await touch('touchStart', next); // a plain tap works just as well, also right after a slide
     await touch('touchEnd');
     await expect.poll(() => active(page)).toEqual(['Pesan']);
