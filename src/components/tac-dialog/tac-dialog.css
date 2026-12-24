@@ -12,13 +12,14 @@ dialog {
   max-width: none;
   height: 100%;
   max-height: none;
+  align-items: center; /* not on [open], or it jumps to a corner before it leaves */
+  justify-content: center;
   margin: 0;
   padding: 1rem;
   border: 0;
   background: none;
   color: var(--tac-ink);
-  overflow: hidden;
-  overscroll-behavior: contain;
+  overflow: clip; /* hidden could still scroll to the focused button, which undid the way in of the sheet */
   transition:
     display var(--leave),
     overlay var(--leave);
@@ -27,8 +28,6 @@ dialog {
 
 dialog[open] {
   display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 dialog:not([open]) {
@@ -73,7 +72,7 @@ dialog[open] .scrim {
 dialog[open] .panel {
   opacity: 1;
   scale: 1;
-  transition-duration: var(--enter);
+  transition-duration: calc(var(--tac-fast) * 0.8), var(--enter); /* solid early, or the page shines through while it grows */
 }
 
 @starting-style {
@@ -132,11 +131,8 @@ h2 {
   dialog {
     --leave: var(--tac-slow);
     --enter: calc(var(--tac-slow) * 1.4);
-    padding: 2.5rem 0 0;
-  }
-
-  dialog[open] {
     align-items: flex-end;
+    padding: 2.5rem 0 0;
   }
 
   .panel {
@@ -155,6 +151,7 @@ h2 {
 
   dialog[open] .panel {
     translate: 0 0;
+    transition-duration: var(--enter);
   }
 
   @starting-style {

@@ -23,7 +23,7 @@ async function drag(page: Page, dy: number, { rest = 150, release = true } = {})
   const y = box.y + box.height / 2;
   await page.mouse.move(x, y);
   await page.mouse.down();
-  await page.mouse.move(x, y + dy, { steps: 5 });
+  await page.mouse.move(x, y + dy, { steps: rest ? 5 : 2 }); // few big steps stay a flick on a busy machine too
   await page.waitForTimeout(rest);
   if (release) await page.mouse.up();
 }
@@ -50,11 +50,23 @@ test('the backdrop follows the finger, and pulling up is resisted', async ({ pag
   await page.mouse.up();
 });
 
+test('leaves from where it stands, without jumping first', async ({ page }) => {
+  const home = await openSheet(page);
+  const { height } = (await panel(page).boundingBox())!;
+  await page.evaluate(() => document.documentElement.style.setProperty('--tac-speed', '10'));
+  await page.getByRole('button', { name: 'Batal' }).click();
+  await expect(page.locator('site-stage tac-dialog')).not.toHaveAttribute('open');
+  const leaving = (await panel(page).boundingBox())!;
+  expect(leaving.height).toBeCloseTo(height, 0);
+  expect(leaving.y).toBeGreaterThanOrEqual(home - 1);
+});
+
 test('can be closed while still coming in, and the page is free right away', async ({ page }) => {
   await page.evaluate(() => document.documentElement.style.setProperty('--tac-speed', '10'));
   await opener(page).click();
   await expect.poll(() => panel(page).evaluate(el => getComputedStyle(el).translate)).not.toContain('100%');
-  const caught = await top(page);
+  const { y: caught, height } = (await panel(page).boundingBox())!;
+  expect(caught).toBeGreaterThan(page.viewportSize()!.height - height + 20); // on its way, not in place already
   await page.keyboard.press('Tab');
   await page.mouse.click(180, 20); // the backdrop
   await expect(page.locator('site-stage tac-dialog')).not.toHaveAttribute('open');
