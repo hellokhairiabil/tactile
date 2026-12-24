@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+Layout.
+- Carousel: slide berikutnya mengintip di tepi. Di HP memakai scroll bawaan, di desktop bisa dilempar pakai mouse.
+- Fold: enam foto terkumpul jadi satu tumpukan, semuanya dari satu angka.
+- Accordion: header yang kamu tap tetap di tempatnya, walaupun jawaban di atasnya menutup.
+- Tabs: tanda kuningnya melar ke tab berikutnya, isinya ikut waktu di-swipe.
+- Enam ilustrasi satu trotoar Jakarta dari pagi sampai malam, dengan satu kucing oranye.
+
 ## 0.8.0
 Icon.
 - Icon: empat cara bergerak, yaitu morph, swap, draw, dan swing. Semuanya bisa berbalik di tengah jalan.
