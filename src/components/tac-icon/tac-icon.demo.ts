@@ -12,7 +12,7 @@ const way = (icon: string, motion: string, when: string) => `<div data-demo>
 const style = [
   '.icon-ways { display: flex; flex-wrap: wrap; gap: 1.5rem 1rem; text-align: center; }',
   '.icon-ways > div { flex: 1 1 max(7.5rem, min(40%, (33rem - 100%) * 999)); }',
-  '.icon-ways tac-icon { font-size: 2rem; }',
+  '.icon-ways tac-icon { font-size: 1.8rem; }',
   '.icon-ways p { max-width: 8.5em; margin: 0.75rem auto 0; font-size: 0.875rem; line-height: 1.4; color: var(--tac-ink-2); text-wrap: balance; }',
   '.icon-ways b { display: block; font-size: 1rem; color: var(--tac-ink); }',
 ].join(' ');

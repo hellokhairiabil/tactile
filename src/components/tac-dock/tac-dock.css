@@ -1,0 +1,73 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+/* 10px corners inside, 4px of padding and the 2px around each button: 16px corners outside. */
+.bar {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 4px;
+  touch-action: pan-y; /* the page still scrolls; sideways belongs to the dock */
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--tac-radius-l);
+  background: var(--tac-layer-3);
+  box-shadow: var(--tac-shadow);
+}
+
+/* Items stand on the bar and grow upwards. */
+::slotted(*) {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 44px;
+  min-height: 44px;
+  transform-origin: 50% 100%;
+  --tac-icon-button-hover: transparent; /* growing says enough */
+}
+
+.tip {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--tac-radius-s);
+  background: var(--tac-inverse);
+  color: var(--tac-on-inverse);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.95;
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--tac-fast) ease-out,
+    scale var(--tac-fast) ease-out;
+}
+
+.tip[data-shown] {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::slotted([data-aimed]) {
+    border-radius: var(--tac-radius);
+    background: color-mix(in srgb, var(--tac-ink) 10%, transparent);
+  }
+
+  .tip {
+    transition-property: opacity;
+    scale: 1;
+  }
+}

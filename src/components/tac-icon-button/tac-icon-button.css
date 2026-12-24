@@ -81,7 +81,7 @@ button[aria-pressed='true'] .face::before {
   }
 
   button:hover:enabled .face {
-    background: color-mix(in srgb, var(--tac-ink) 8%, transparent);
+    background: var(--tac-icon-button-hover, color-mix(in srgb, var(--tac-ink) 8%, transparent));
   }
 }
 
