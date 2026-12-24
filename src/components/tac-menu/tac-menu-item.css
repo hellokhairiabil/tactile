@@ -1,0 +1,75 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: max(2.75rem, 44px);
+  padding: 0.5rem 0.875rem 0.5rem 0.75rem;
+  border-radius: var(--tac-radius);
+  font-weight: 550;
+  line-height: 1.3;
+  cursor: pointer;
+  user-select: none;
+  /* !important: the item sits in the page, whose focus ring would otherwise follow the mouse too. */
+  outline: none !important;
+  overflow-wrap: anywhere;
+}
+
+tac-icon {
+  flex: none;
+}
+
+:host([danger]) {
+  color: var(--tac-danger);
+}
+
+/* Focus is the one highlight: the keyboard, the mouse and a sliding finger all move it. */
+:host(:focus) {
+  background: var(--tac-yellow);
+  color: var(--tac-on-yellow);
+}
+
+:host([danger]:focus) {
+  background: var(--tac-danger);
+  color: var(--tac-layer-3);
+}
+
+:host([data-keys]:focus) {
+  outline: 3px solid var(--tac-ink) !important;
+  outline-offset: -3px !important;
+}
+
+:host([disabled]) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:host([disabled]:focus) {
+  background: var(--tac-line);
+  color: var(--tac-ink);
+}
+
+:host(:active:not([disabled])) {
+  scale: 0.98;
+}
+
+/* One blink, so you see what you picked before the menu goes. */
+:host([data-chosen]) {
+  animation: blink var(--tac-fast) steps(1, end);
+}
+
+@keyframes blink {
+  40% {
+    background: transparent;
+    color: var(--tac-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([data-chosen]) {
+    animation: none;
+  }
+
+  :host(:active:not([disabled])) {
+    scale: 1;
+  }
+}

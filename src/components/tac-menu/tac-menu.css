@@ -1,0 +1,56 @@
+:host {
+  display: inline-block;
+}
+
+.trigger {
+  display: block;
+}
+
+/* A finger that slides from the trigger into the menu must not scroll the page. */
+::slotted([slot='trigger']) {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.menu {
+  position: fixed;
+  inset: auto;
+  width: max-content;
+  min-width: min(12rem, calc(100vw - 1rem));
+  max-width: calc(100vw - 1rem);
+  margin: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: var(--tac-radius-l); /* item radius plus the padding */
+  background: var(--tac-layer-3);
+  color: var(--tac-ink);
+  box-shadow: var(--tac-shadow);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none; /* a container. The items show where you are */
+  opacity: 0;
+  scale: 0.95;
+  pointer-events: none;
+  transition:
+    opacity var(--tac-fast) ease-out,
+    scale var(--tac-fast) var(--tac-out);
+}
+
+.menu[data-open] {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+  transition-duration: calc(var(--tac-fast) * 1.5);
+}
+
+.menu[data-instant] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    scale: 1;
+    transition-property: opacity;
+  }
+}
