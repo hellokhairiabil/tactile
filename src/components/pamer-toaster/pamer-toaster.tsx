@@ -68,7 +68,8 @@ export class PamerToaster {
     const list = this.el.shadowRoot!.querySelector('ol')!;
     this.hovering = this.hovering && list.matches(':hover');
     this.focused = isKeyboardFocus(this.el.shadowRoot!.activeElement);
-    if (!this.toasts.length) this.pinned = false;
+    // Only a stack can be held open: a lone toast keeps counting down after a tap.
+    if (this.toasts.filter(toast => !this.leaving.has(toast.id)).length < 2) this.pinned = false;
     this.syncTimers();
   }
 

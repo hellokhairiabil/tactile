@@ -347,3 +347,28 @@ test('everything tappable is at least 44px tall', async ({ page }) => {
   ];
   for (const target of targets) expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });
+
+test.describe('tap without a stack', () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test('tapping a lone toast does not freeze it: it still peeks and closes', async ({ page }) => {
+    await page.locator('pamer-toaster').evaluate(el => ((el as any).duration = 1500));
+    await trigger(page).tap();
+    await settled(page);
+    await toasts(page).tap({ position: { x: 20, y: 20 } });
+    await expect.poll(() => hinting(page), { timeout: 4500, intervals: [50] }).toBe(true);
+    await expect(toasts(page)).toHaveCount(0);
+  });
+
+  test('an opened stack lets go once only one toast is left', async ({ page }) => {
+    await page.locator('pamer-toaster').evaluate(el => Object.assign(el, { duration: 2000, hintAfter: 0 }));
+    await trigger(page).tap();
+    await trigger(page).tap();
+    await expect(toasts(page)).toHaveCount(2); // the second one renders a moment later
+    await settled(page);
+    await toasts(page).first().tap({ position: { x: 20, y: 20 } });
+    await expect.poll(() => listHeight(page)).toBeGreaterThan(80);
+    await toasts(page).first().getByRole('button').tap();
+    await expect(toasts(page)).toHaveCount(0);
+  });
+});
