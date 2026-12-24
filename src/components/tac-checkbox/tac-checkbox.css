@@ -1,0 +1,97 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--tac-ink);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+:host([disabled]) {
+  opacity: 0.5;
+}
+
+label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: max(2.75rem, 44px);
+  padding-block: 0.625rem;
+  line-height: 1.5;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:host([disabled]) label {
+  cursor: not-allowed;
+}
+
+input {
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  opacity: 0;
+}
+
+/* Centred on the first line of the text, however long it gets. */
+.box {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--tac-outline);
+  border-radius: var(--tac-radius-s);
+  background: var(--tac-layer-3);
+  transition:
+    background-color var(--tac-fast) ease-out,
+    border-color var(--tac-fast) ease-out,
+    scale var(--tac-fast) ease-out;
+}
+
+.box.on {
+  border-color: var(--tac-on-ring);
+  background: var(--tac-on);
+}
+
+label:active .box {
+  scale: 0.92;
+}
+
+input:focus-visible + .box {
+  outline: 3px solid var(--tac-ink);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+path {
+  fill: none;
+  stroke: var(--tac-yellow);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    transition-property: background-color, border-color;
+  }
+
+  label:active .box {
+    scale: 1;
+  }
+}

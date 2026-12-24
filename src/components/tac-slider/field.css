@@ -1,0 +1,28 @@
+/* What all form fields share. */
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--tac-ink);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+:host([disabled]) {
+  opacity: 0.5;
+}
+
+.label {
+  display: block;
+  margin: 0;
+  padding: 0 0 0.375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.label:empty {
+  display: none;
+}
