@@ -62,6 +62,23 @@ export namespace Components {
          */
         "name": string;
     }
+    interface TacMubazir {
+        /**
+          * Judul kotak teks.
+          * @default 'Tulisan'
+         */
+        "label": string;
+        /**
+          * Menggarisi frasa yang mubazir.
+          * @default true
+         */
+        "marked": boolean;
+        /**
+          * Isi kotak teks.
+          * @default ''
+         */
+        "value": string;
+    }
     interface TacToaster {
         /**
           * Berapa lama toast tampil kalau tidak disentuh, dalam ms.
@@ -161,6 +178,12 @@ declare global {
         prototype: HTMLTacIconElement;
         new (): HTMLTacIconElement;
     };
+    interface HTMLTacMubazirElement extends Components.TacMubazir, HTMLStencilElement {
+    }
+    var HTMLTacMubazirElement: {
+        prototype: HTMLTacMubazirElement;
+        new (): HTMLTacMubazirElement;
+    };
     interface HTMLTacToasterElementEventMap {
         "tacEmpty": void;
     }
@@ -202,6 +225,7 @@ declare global {
         "site-tools": HTMLSiteToolsElement;
         "tac-button": HTMLTacButtonElement;
         "tac-icon": HTMLTacIconElement;
+        "tac-mubazir": HTMLTacMubazirElement;
         "tac-toaster": HTMLTacToasterElement;
         "tac-toggle": HTMLTacToggleElement;
     }
@@ -271,6 +295,23 @@ declare namespace LocalJSX {
          */
         "name": string;
     }
+    interface TacMubazir {
+        /**
+          * Judul kotak teks.
+          * @default 'Tulisan'
+         */
+        "label"?: string;
+        /**
+          * Menggarisi frasa yang mubazir.
+          * @default true
+         */
+        "marked"?: boolean;
+        /**
+          * Isi kotak teks.
+          * @default ''
+         */
+        "value"?: string;
+    }
     interface TacToaster {
         /**
           * Berapa lama toast tampil kalau tidak disentuh, dalam ms.
@@ -338,6 +379,11 @@ declare namespace LocalJSX {
         "name": string;
         "label": string;
     }
+    interface TacMubazirAttributes {
+        "label": string;
+        "value": string;
+        "marked": boolean;
+    }
     interface TacToasterAttributes {
         "duration": number;
         "hintAfter": number;
@@ -356,6 +402,7 @@ declare namespace LocalJSX {
         "site-tools": SiteTools;
         "tac-button": Omit<TacButton, keyof TacButtonAttributes> & { [K in keyof TacButton & keyof TacButtonAttributes]?: TacButton[K] } & { [K in keyof TacButton & keyof TacButtonAttributes as `attr:${K}`]?: TacButtonAttributes[K] } & { [K in keyof TacButton & keyof TacButtonAttributes as `prop:${K}`]?: TacButton[K] };
         "tac-icon": Omit<TacIcon, keyof TacIconAttributes> & { [K in keyof TacIcon & keyof TacIconAttributes]?: TacIcon[K] } & { [K in keyof TacIcon & keyof TacIconAttributes as `attr:${K}`]?: TacIconAttributes[K] } & { [K in keyof TacIcon & keyof TacIconAttributes as `prop:${K}`]?: TacIcon[K] } & OneOf<"name", TacIcon["name"], TacIconAttributes["name"]>;
+        "tac-mubazir": Omit<TacMubazir, keyof TacMubazirAttributes> & { [K in keyof TacMubazir & keyof TacMubazirAttributes]?: TacMubazir[K] } & { [K in keyof TacMubazir & keyof TacMubazirAttributes as `attr:${K}`]?: TacMubazirAttributes[K] } & { [K in keyof TacMubazir & keyof TacMubazirAttributes as `prop:${K}`]?: TacMubazir[K] };
         "tac-toaster": Omit<TacToaster, keyof TacToasterAttributes> & { [K in keyof TacToaster & keyof TacToasterAttributes]?: TacToaster[K] } & { [K in keyof TacToaster & keyof TacToasterAttributes as `attr:${K}`]?: TacToasterAttributes[K] } & { [K in keyof TacToaster & keyof TacToasterAttributes as `prop:${K}`]?: TacToaster[K] };
         "tac-toggle": Omit<TacToggle, keyof TacToggleAttributes> & { [K in keyof TacToggle & keyof TacToggleAttributes]?: TacToggle[K] } & { [K in keyof TacToggle & keyof TacToggleAttributes as `attr:${K}`]?: TacToggleAttributes[K] } & { [K in keyof TacToggle & keyof TacToggleAttributes as `prop:${K}`]?: TacToggle[K] };
     }
@@ -376,6 +423,7 @@ declare module "@stencil/core" {
             "site-tools": LocalJSX.IntrinsicElements["site-tools"] & JSXBase.HTMLAttributes<HTMLSiteToolsElement>;
             "tac-button": LocalJSX.IntrinsicElements["tac-button"] & JSXBase.HTMLAttributes<HTMLTacButtonElement>;
             "tac-icon": LocalJSX.IntrinsicElements["tac-icon"] & JSXBase.HTMLAttributes<HTMLTacIconElement>;
+            "tac-mubazir": LocalJSX.IntrinsicElements["tac-mubazir"] & JSXBase.HTMLAttributes<HTMLTacMubazirElement>;
             "tac-toaster": LocalJSX.IntrinsicElements["tac-toaster"] & JSXBase.HTMLAttributes<HTMLTacToasterElement>;
             "tac-toggle": LocalJSX.IntrinsicElements["tac-toggle"] & JSXBase.HTMLAttributes<HTMLTacToggleElement>;
         }

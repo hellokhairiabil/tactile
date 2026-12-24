@@ -5,6 +5,12 @@
   font-display: swap;
 }
 
+/* Only for tac-mubazir. Fonts can't be declared inside a shadow root, and it loads only when used. */
+@font-face {
+  font-family: 'Mubazir';
+  src: url('../assets/fonts/mubazir.woff2') format('woff2');
+}
+
 /* Colours are named after what they do. Yellow means one thing: you can touch this. */
 :root {
   color-scheme: light;

@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 7.5rem;
+  field-sizing: content; /* grows with the text where supported */
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid var(--tac-outline);
+  border-radius: var(--tac-radius-s);
+  background: var(--tac-layer-3);
+  color: var(--tac-ink);
+  font: 1.0625rem/1.9 'Mubazir', var(--tac-font);
+  font-feature-settings: 'calt' 0;
+  resize: vertical;
+}
+
+:host([marked]) textarea {
+  font-feature-settings: 'calt' 1;
+}

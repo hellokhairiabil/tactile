@@ -54,4 +54,4 @@ Coba di HP (satu Wi-Fi): `npm run dev -- --address 0.0.0.0`, lalu buka `http://<
 
 ## Lisensi pihak lain
 
-Icon dari [Lucide](https://lucide.dev) (ISC). Font [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) (OFL). Prinsip interaksinya banyak belajar dari [Emil Kowalski](https://github.com/emilkowalski/skills), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), dan [Jakub Krehel](https://github.com/jakubkrehel/make-interfaces-feel-better).
+Icon dari [Lucide](https://lucide.dev) (ISC). Font [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) (OFL), termasuk turunannya untuk komponen Mubazir ([cara buatnya](scripts/mubazir-font/build.py)). Prinsip interaksinya banyak belajar dari [Emil Kowalski](https://github.com/emilkowalski/skills), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), dan [Jakub Krehel](https://github.com/jakubkrehel/make-interfaces-feel-better).
