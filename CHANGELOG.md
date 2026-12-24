@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.0
+Semua 23 komponen dicek ulang sebelum API-nya dianggap tetap.
+- iPhone: Slider bisa digeser dari titik mana pun, teks nggak ikut terseleksi waktu tombol ditahan, tombol kelihatan tertekan, dan halaman nggak ketutup notch.
+- Keyboard dan screen reader: fokus balik ke link terakhir waktu kembali, perubahan penting dibacakan, dan semua status kelihatan di mode high contrast.
+- Tampilan: baris di halaman utama rata dan penuh, gerakan yang sejenis terasa sama, dan dialog nggak loncat lagi waktu ditutup.
+- Dock: tap tepat setelah menggeser nggak hilang lagi.
+- Copywriting ditulis ulang, dan klaimnya dicocokkan sama kodenya.
+- Contoh kode semua komponen bisa ditempel di halaman kosong, lengkap dengan gambarnya.
+- Halaman yang cuma pakai `tac-button` turun dari 81KB jadi 43KB.
+- API disamakan: `min` di `tac-grid` jadi `column-width`, `danger` di `tac-menu-item` jadi `variant="danger"`, `tacSort` di `tac-table` jadi `tacChange`, `aria-label` di `tac-dock` jadi `label`, dan `tacEmpty` di `tac-toaster` dihapus.
+
 ## 0.9.0
 Layout.
 - Carousel: slide berikutnya mengintip di tepi. Di HP memakai scroll bawaan, di desktop bisa dilempar pakai mouse.

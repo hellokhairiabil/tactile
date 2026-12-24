@@ -62,7 +62,9 @@ test.describe('with a finger', () => {
     await expect(tip(page)).toHaveText('Tiket');
     await touch('touchEnd');
     await expect.poll(() => active(page)).toEqual(['Tiket']);
-    await items(page).nth(4).tap(); // a plain tap works just as well
+    const next = await centre(page, 4);
+    await touch('touchStart', next); // a plain tap works just as well, also right after a slide
+    await touch('touchEnd');
     await expect.poll(() => active(page)).toEqual(['Pesan']);
   });
 

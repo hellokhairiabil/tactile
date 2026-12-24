@@ -14,7 +14,7 @@ const THROWN = 19; // a little bounce, because someone threw it
 /**
  * @slot - Foto-fotonya, berupa elemen `img`. Foto pertama ada di paling atas tumpukan.
  */
-@Component({ tag: 'tac-fold', styleUrls: ['../tac-carousel/handle.css', 'tac-fold.css'], shadow: { delegatesFocus: true } })
+@Component({ tag: 'tac-fold', styleUrls: ['../../styles/handle.css', 'tac-fold.css'], shadow: { delegatesFocus: true } })
 export class TacFold {
   @Element() el!: HTMLElement;
 

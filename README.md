@@ -14,6 +14,17 @@ Namanya dari *tactile paving*, ubin kuning bertekstur di trotoar. Garis artinya 
 
 Panel di bawah halaman demo dipakai untuk membuktikannya: slow motion 5×, area tap yang biasanya nggak kelihatan, ukuran teks, dan mode gelap.
 
+## Isinya
+
+23 komponen:
+
+- **Kontrol:** Button, Toggle, Icon Button
+- **Icon:** Icon, Dock
+- **Layout:** Carousel, Accordion, Tabs, Fold
+- **Overlay:** Toast, Dialog, Menu, Tooltip
+- **Data:** Grid, Skeleton, Notification, Table
+- **Form:** Input, Segmented, Checkbox, Slider, Stepper, Mubazir
+
 ## Pakai di halaman kamu
 
 ```html
@@ -22,6 +33,14 @@ Panel di bawah halaman demo dipakai untuk membuktikannya: slow motion 5×, area 
 
 <tac-button>Simpan</tac-button>
 ```
+
+Aturannya sama di semua komponen:
+
+- Teksnya lewat `label` (nama kontrol) atau `heading` (judul).
+- Perubahan dikirim lewat `tacChange`, cuma kalau yang mengubah orangnya, bukan kode. Isi `event.detail` adalah nilai barunya.
+- Event-nya ikut naik (bubble), jadi cek `event.target` kalau ada komponen di dalam komponen.
+- Index mulai dari 0.
+- Teks bawaan dan format angkanya bahasa Indonesia.
 
 Cocok buat coba-coba. Isinya selalu ikut versi terbaru, jadi jangan dipakai di production. Warna dan ukuran bisa diganti lewat CSS variable di [`tactile.css`](src/global/tactile.css).
 
@@ -38,7 +57,7 @@ Cocok buat coba-coba. Isinya selalu ikut versi terbaru, jadi jangan dipakai di p
 
 ## Belum dicek
 
-Screen reader asli dan Safari di iPhone.
+Screen reader asli dan iPhone asli. Mesin Safari (WebKit) sudah ikut dites di setiap push.
 
 ## Menjalankan
 
@@ -46,6 +65,7 @@ Screen reader asli dan Safari di iPhone.
 npm install
 npm run dev    # coba di browser
 npm test       # unit test + tes browser (Chromium)
+npm run test:webkit
 ```
 
 Tes browser butuh Chromium: `npx playwright install chromium`, atau set `CHROMIUM_PATH`.

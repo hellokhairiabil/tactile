@@ -4,7 +4,7 @@ import { digitsOf, eraseThroughSeparator, formatRupiah } from './rupiah';
 
 @Component({
   tag: 'tac-input',
-  styleUrls: ['../tac-slider/field.css', 'tac-input.css'],
+  styleUrls: ['../../styles/field.css', 'tac-input.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

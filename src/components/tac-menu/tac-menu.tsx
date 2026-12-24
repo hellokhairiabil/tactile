@@ -1,7 +1,7 @@
 import { Component, Element, Event, type EventEmitter, h, Host, Prop, Watch } from '@stencil/core';
 import { speedOf, tick } from '../../utils/motion';
 import { followPointer } from '../../utils/pointer';
-import { controlOf, dismiss, mount, placeBeside, reveal } from '../tac-tooltip/top-layer';
+import { controlOf, dismiss, mount, placeBeside, reveal } from '../../utils/top-layer';
 import { matchTyped } from './menu-logic';
 
 const SLOP = 6;

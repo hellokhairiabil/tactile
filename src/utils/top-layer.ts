@@ -1,5 +1,5 @@
 // What the tooltip and the menu share: a popover="manual" panel next to an anchor, with a reversible exit.
-import { place, type Align, type Side } from '../../utils/place';
+import { place, type Align, type Side } from './place';
 
 /** Puts a shown panel next to its anchor and aims its transform-origin at it. */
 export function placeBeside(panel: HTMLElement, anchor: Element, options: { side: Side; align?: Align }): void {

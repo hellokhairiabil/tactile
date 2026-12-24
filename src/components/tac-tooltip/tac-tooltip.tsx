@@ -1,6 +1,6 @@
 import { Component, Element, h, Host, Prop, Watch } from '@stencil/core';
 import { speedOf, tick } from '../../utils/motion';
-import { controlOf, dismiss, mount, placeBeside, reveal } from './top-layer';
+import { controlOf, dismiss, mount, placeBeside, reveal } from '../../utils/top-layer';
 
 const WARM_MS = 300;
 const LONG_PRESS_MS = 500;

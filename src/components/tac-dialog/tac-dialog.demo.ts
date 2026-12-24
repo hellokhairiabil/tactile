@@ -5,7 +5,7 @@ export const demo: Demo = {
   name: 'Dialog',
   group: 'Overlay',
   width: 'small',
-  summary: 'Di layar lebar jadi dialog, di HP jadi bottom sheet yang bisa digeser.',
+  summary: 'Di HP jadi bottom sheet yang bisa digeser.',
   html: `<tac-button variant="secondary">Hapus catatan</tac-button>
 <tac-dialog heading="Hapus catatan ini?">
   <p>Catatan “Belanja mingguan di pasar” akan hilang dari semua perangkatmu.</p>

@@ -3,7 +3,7 @@ import { prefersLessMotion, speedOf, tick } from '../../utils/motion';
 import { frameLoop, Spring } from '../../utils/spring';
 import { fit, layOut, type Slot } from './dock-logic';
 
-const TAP_SLOP = 8; // px a finger may move and still be tapping
+const ECHO_MS = 500; // how long after a touch the browser may still send its own click
 const REACH = 56; // px above or below the bar where a sliding finger still counts
 const MARGIN = 8; // px the grown bar keeps from the sides of the component
 const STANDS_AT = 0.85; // where items grow from, matches the CSS
@@ -44,8 +44,8 @@ export class TacDock {
   private tip!: HTMLElement;
   private items: HTMLElement[] = [];
   private slots: (Slot & { height: number })[] = [];
-  private finger?: { id: number; startX: number };
-  private slid = false;
+  private finger?: number; // its pointer id
+  private choseAt = -Infinity;
   private walking = false; // the keyboard is pointing, not a hand
 
   private readonly pointer = new Spring(0, 0, 1600, 70); // stiff, so the wave stays with the hand
@@ -121,7 +121,7 @@ export class TacDock {
 
   private aim(item?: HTMLElement) {
     if (item === this.aimed) return;
-    if (this.finger && this.aimed && item) tick(); // you can feel the items go by
+    if (this.finger !== undefined && this.aimed && item) tick(); // you can feel the items go by
     this.aimed?.removeAttribute('data-aimed');
     item?.setAttribute('data-aimed', '');
     const appears = !this.aimed;
@@ -144,10 +144,8 @@ export class TacDock {
   }
 
   private onPointerDown(event: PointerEvent) {
-    if (this.finger) return; // one finger at a time
-    this.slid = false;
-    if (event.pointerType === 'mouse') return;
-    this.finger = { id: event.pointerId, startX: event.clientX };
+    if (this.finger !== undefined || event.pointerType === 'mouse') return; // one finger at a time
+    this.finger = event.pointerId;
     this.pointAt(event.clientX - this.el.getBoundingClientRect().left);
   }
 
@@ -155,25 +153,26 @@ export class TacDock {
     this.walking = false;
     const { left, top, bottom } = this.el.getBoundingClientRect();
     if (event.pointerType === 'mouse') return this.pointAt(event.clientX - left);
-    if (event.pointerId !== this.finger?.id) return;
-    this.slid ||= Math.abs(event.clientX - this.finger.startX) > TAP_SLOP;
+    if (event.pointerId !== this.finger) return;
     if (event.clientY > top - REACH && event.clientY < bottom + REACH) this.pointAt(event.clientX - left);
     else this.rest();
   }
 
   private onPointerUp(event: PointerEvent) {
-    if (event.pointerId !== this.finger?.id) return;
+    if (event.pointerId !== this.finger) return;
     const { aimed } = this;
     this.finger = undefined;
     this.rest();
-    // The browser only clicks for a tap. A slide ends on another item than it began, so that one is ours.
-    if (event.type === 'pointerup' && this.slid) aimed?.click();
+    if (event.type !== 'pointerup') return;
+    // Not left to the browser: it clicks where a slide began, and not at all for a tap right after one.
+    this.choseAt = event.timeStamp;
+    aimed?.click();
   }
 
   @Listen('click', { capture: true })
   onClick(event: MouseEvent) {
-    // A very short slide can still count as a tap for the browser, on the item where it began.
-    if (!this.slid || !event.isTrusted || !event.detail) return;
+    // Its own click for the same touch comes on top of ours.
+    if (event.timeStamp - this.choseAt > ECHO_MS || !event.isTrusted || !event.detail) return;
     event.preventDefault();
     event.stopImmediatePropagation();
   }

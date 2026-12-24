@@ -10,7 +10,7 @@ const KEYS = ['x', 'y', 'width', 'height'] as const;
 
 @Component({
   tag: 'tac-segmented',
-  styleUrls: ['../tac-slider/field.css', 'tac-segmented.css'],
+  styleUrls: ['../../styles/field.css', 'tac-segmented.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

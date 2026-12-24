@@ -14,7 +14,7 @@ const THROWN = 24; // a little bounce, because someone threw it
 /**
  * @slot - Slide-nya. Setiap elemen di dalamnya jadi satu slide.
  */
-@Component({ tag: 'tac-carousel', styleUrls: ['handle.css', 'tac-carousel.css'], shadow: true })
+@Component({ tag: 'tac-carousel', styleUrls: ['../../styles/handle.css', 'tac-carousel.css'], shadow: true })
 export class TacCarousel {
   @Element() el!: HTMLElement;
 

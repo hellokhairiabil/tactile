@@ -8,7 +8,7 @@ const MAX_TILT = 12; // degrees
 const TILT_PER_SPEED = 0.025; // degrees per px per second
 const DRAG_SLOP = 4; // px
 
-@Component({ tag: 'tac-slider', styleUrls: ['field.css', 'tac-slider.css'], shadow: { delegatesFocus: true }, formAssociated: true })
+@Component({ tag: 'tac-slider', styleUrls: ['../../styles/field.css', 'tac-slider.css'], shadow: { delegatesFocus: true }, formAssociated: true })
 export class TacSlider {
   @Element() el!: HTMLElement;
 

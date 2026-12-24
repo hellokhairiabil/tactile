@@ -6,7 +6,7 @@ import { frameLoop, Spring } from '../../utils/spring';
 const DASH = [6, 12, 12, 12, 18, 12];
 const CHECK = [5.5, 12.5, 10, 17, 18.5, 7.5];
 
-@Component({ tag: 'tac-checkbox', styleUrls: ['../tac-slider/field.css', 'tac-checkbox.css'], shadow: { delegatesFocus: true }, formAssociated: true })
+@Component({ tag: 'tac-checkbox', styleUrls: ['../../styles/field.css', 'tac-checkbox.css'], shadow: { delegatesFocus: true }, formAssociated: true })
 export class TacCheckbox {
   @Element() el!: HTMLElement;
 

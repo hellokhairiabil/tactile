@@ -19,7 +19,7 @@ interface Column extends Reel {
 
 @Component({
   tag: 'tac-stepper',
-  styleUrls: ['../tac-slider/field.css', 'tac-stepper.css'],
+  styleUrls: ['../../styles/field.css', 'tac-stepper.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
