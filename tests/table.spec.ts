@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './stage';
 
 const names = (page: import('@playwright/test').Page) => page.locator('site-stage tac-table tbody th').allTextContents();
 const header = (page: import('@playwright/test').Page, name: string) => page.locator('site-stage tac-table').getByRole('button', { name });

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './stage';
 
 test('the handle narrows the box by keyboard and by drag, and items glide only when the columns change', async ({ page }) => {
   await page.goto('/grid');

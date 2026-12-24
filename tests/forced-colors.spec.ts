@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './stage';
 
 test('in high contrast you still see what is on and what is chosen', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });

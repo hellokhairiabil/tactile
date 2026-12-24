@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './stage';
 
 const items = (page: Page) => page.locator('tac-dock tac-icon-button');
 const tip = (page: Page) => page.locator('tac-dock .tip');

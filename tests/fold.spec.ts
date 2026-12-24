@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './stage';
 
 const spread = (page: Page) => page.getByRole('switch', { name: 'Sebar foto' });
 const photo = (page: Page, index: number) => page.locator('tac-fold img').nth(index);

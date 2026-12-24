@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './stage';
 
 const key = (page: Page, name: string) => page.locator('site-stage').getByRole('button', { name });
 const drawings = (page: Page, nth: number) => page.locator('site-stage tac-icon').nth(nth).locator('svg');

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './stage';
 import { demos } from '../src/site/registry';
 
 // The components the way a stranger uses them: plain HTML on an empty page, without the playground around them.

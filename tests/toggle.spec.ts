@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './stage';
 
 const email = (page: Page) => page.getByRole('switch', { name: 'Notifikasi email' });
 const pretendFailure = (page: Page) => page.getByRole('checkbox', { name: 'Pura-pura server gagal' });

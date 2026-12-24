@@ -1,4 +1,4 @@
-import { expect, type Locator, test } from '@playwright/test';
+import { expect, type Locator, test } from './stage';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/segmented');

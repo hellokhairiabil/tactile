@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './stage';
 
 test('tapping the message marks it read once, and focus stays for the keyboard', async ({ page }) => {
   await page.goto('/notification');

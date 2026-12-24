@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './stage';
 
 const opener = (page: Page) => page.getByRole('button', { name: 'Hapus catatan' });
 const dialog = (page: Page) => page.getByRole('dialog', { name: 'Hapus catatan ini?' });

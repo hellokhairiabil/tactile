@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './stage';
 
 const toasts = (page: Page) => page.locator('tac-toaster li');
 const trigger = (page: Page) => page.getByRole('button', { name: 'Tampilkan toast' });

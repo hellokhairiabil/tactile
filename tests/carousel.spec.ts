@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './stage';
 
 const view = (page: Page) => page.locator('tac-carousel .view');
 const position = (page: Page) => page.getByRole('slider', { name: 'Posisi slide' });

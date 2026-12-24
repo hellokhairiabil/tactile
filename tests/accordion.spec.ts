@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './stage';
 
 const header = (page: Page, name: string) => page.getByRole('button', { name });
 const item = (page: Page, index: number) => page.locator('tac-accordion-item').nth(index);

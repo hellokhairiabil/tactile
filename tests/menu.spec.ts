@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './stage';
 
 const trigger = (page: Page) => page.getByRole('button', { name: 'Aksi' });
 const menu = (page: Page) => page.locator('site-stage tac-menu .menu');
