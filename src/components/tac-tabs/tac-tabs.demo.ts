@@ -1,5 +1,5 @@
 import type { Demo } from '../../site/demo';
-import { drawScenes, scenes } from '../tac-carousel/scenes';
+import { files, scenes } from '../tac-carousel/scenes';
 
 const picture = (file: string) => `<img src="${file}" alt="${scenes.find(scene => scene.file === file)!.alt}" />`;
 
@@ -27,7 +27,7 @@ export const demo: Demo = {
   </tac-tab>
 </tac-tabs>
 <style data-demo>tac-tabs { margin-bottom: auto } tac-tab img { display: block; width: 100%; aspect-ratio: 2; object-fit: cover; object-position: 50% 40%; margin-bottom: 0.75rem; border-radius: var(--tac-radius-s); outline: 1px solid color-mix(in srgb, var(--tac-ink) 10%, transparent); outline-offset: -1px } tac-tab p { margin: 0; text-wrap: pretty } tac-tab p + p { margin-top: 0.75em }</style>`,
-  setup: drawScenes,
+  files,
   notes: [
     {
       title: 'Tandanya melar, bukan cuma geser',

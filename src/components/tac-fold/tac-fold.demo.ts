@@ -1,5 +1,5 @@
 import type { Demo } from '../../site/demo';
-import { drawScenes, scenes } from '../tac-carousel/scenes';
+import { files, scenes } from '../tac-carousel/scenes';
 
 const IN_SAMPLE = 3; // the code sample needs no more to make its point
 const latestFirst = [...scenes].reverse();
@@ -14,7 +14,7 @@ export const demo: Demo = {
   html: `<tac-fold folded>
 ${latestFirst.map(({ file, alt }, i) => `  <img${i < IN_SAMPLE ? '' : ' data-demo'} src="${file}" alt="${alt}" />`).join('\n')}
 </tac-fold>`,
-  setup: drawScenes,
+  files,
   notes: [
     {
       title: 'Satu angka untuk semuanya',

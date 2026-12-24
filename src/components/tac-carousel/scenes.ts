@@ -199,12 +199,5 @@ export const scenes: Scene[] = [
   },
 ];
 
-/**
- * Puts the drawings in place of the file names in a demo. The code sample keeps the short names, and because this runs
- * before the browser gets to load anything, nothing is requested.
- */
-export function drawScenes(stage: ParentNode): void {
-  for (const { file, svg: drawing } of scenes) {
-    stage.querySelectorAll<HTMLImageElement>(`img[src="${file}"]`).forEach(img => (img.src = `data:image/svg+xml,${encodeURIComponent(drawing)}`));
-  }
-}
+/** The drawings by file name, for the stage. The code sample keeps the short names. */
+export const files = Object.fromEntries(scenes.map(({ file, svg: drawing }) => [file, `data:image/svg+xml,${encodeURIComponent(drawing)}`]));

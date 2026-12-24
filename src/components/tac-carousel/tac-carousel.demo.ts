@@ -1,5 +1,5 @@
 import type { Demo } from '../../site/demo';
-import { drawScenes, type Scene, scenes } from './scenes';
+import { files, type Scene, scenes } from './scenes';
 
 const IN_SAMPLE = 2; // the code sample needs no more to make its point
 
@@ -25,7 +25,7 @@ ${scenes
   .join('\n')}
 </tac-carousel>
 <style data-demo>tac-carousel img { display: block; width: 100%; aspect-ratio: 4 / 3 } tac-carousel p { margin: 0; padding: 0.75rem 1rem 0.875rem; line-height: 1.4 } tac-carousel b { margin-right: 0.375rem; font-variant-numeric: tabular-nums }</style>`,
-  setup: drawScenes,
+  files,
   notes: [
     {
       title: 'Potongan kartu jadi petunjuk',
