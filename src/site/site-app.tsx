@@ -12,7 +12,7 @@ const slugFromUrl = () => location.pathname.replaceAll('/', '');
 
 const demoOf = (slug: string) => demos.find(demo => slugOf(demo) === slug);
 
-const PATIENCE_MS = 400; // a page shows up after this, finished or not
+const PATIENCE_MS = 400; // a page shows up after this, finished or not, animated or not
 
 /** Resolves when the components in a view have rendered. */
 async function settled(view: HTMLElement) {
@@ -103,6 +103,7 @@ export class SiteApp {
     const old = this.viewOf(this.slug)!;
     const swap = () => {
       this.nameStage(old);
+      if (turn !== this.turn) return; // went back in the frame before this one
       this.nameStage(next, shared);
       old.hidden = true;
       next.hidden = false;
@@ -111,6 +112,7 @@ export class SiteApp {
       if (moveFocus) this.el.querySelector('main')!.focus({ preventScroll: true });
     };
     const finish = () => {
+      if (turn !== this.turn) return;
       this.slug = slug;
       this.waiting = undefined;
       this.updateTitle();
@@ -122,8 +124,9 @@ export class SiteApp {
     }
     this.nameStage(old, shared);
     const transition = document.startViewTransition(swap);
-    transition.ready.catch(() => {}); // skipped when the next tap comes first, which is fine
-    void transition.updateCallbackDone.then(finish);
+    const late = setTimeout(() => transition.skipTransition(), PATIENCE_MS); // skipping still swaps
+    transition.ready.catch(() => {}); // skipped, also when the next tap comes first
+    void transition.updateCallbackDone.finally(() => clearTimeout(late)).then(finish);
     void transition.finished.finally(() => this.nameStage(next));
   }
 

@@ -33,8 +33,9 @@ test('a page opens at once, both ways, even with slow motion on', async ({ page 
     await page.getByRole('heading', { level: 1, name: heading }).waitFor();
     return Date.now() - start;
   };
-  expect(await opens(() => page.getByRole('link', { name: 'Toggle' }).click(), 'Toggle')).toBeLessThan(1500);
-  expect(await opens(() => page.goBack(), 'Yang kuning bisa dimainkan.')).toBeLessThan(1500);
+  // Generous, for a busy test machine. Waiting inside the transition takes over four seconds.
+  expect(await opens(() => page.getByRole('link', { name: 'Toggle' }).click(), 'Toggle')).toBeLessThan(3000);
+  expect(await opens(() => page.goBack(), 'Yang kuning bisa dimainkan.')).toBeLessThan(3000);
   expect(errors).toEqual([]);
 });
 
@@ -94,6 +95,20 @@ test('the index opens any component from anywhere', async ({ page }) => {
   await expect(page).toHaveURL('/toggle');
   await expect(index).toBeHidden();
   await expect(page.getByRole('heading', { level: 1, name: 'Toggle' })).toBeVisible();
+});
+
+test('going back while a page is still opening ends on the right page', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('tac-toggle.hydrated').first().waitFor();
+  for (const wait of [0, 5, 10, 20, 40]) {
+    await page.evaluate(async ms => {
+      document.querySelector<HTMLElement>('.about a[href="/toggle"]')!.click();
+      await new Promise(resolve => setTimeout(resolve, ms));
+      history.back();
+      await new Promise(resolve => setTimeout(resolve, 400));
+    }, wait);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Yang kuning bisa dimainkan.');
+  }
 });
 
 test('a tap while the page is still loading is not lost', async ({ page }) => {

@@ -7,6 +7,7 @@ Icon.
 - Dock: item di sekitar pointer ikut membesar. Di HP, geser jari, baca label, lepas buat memilih.
 - Semua komponen sekarang diuji juga di WebKit, mesin yang dipakai Safari.
 - Kartu Menu nggak meluber lagi di layar sempit.
+- Kembali waktu halaman baru setengah terbuka nggak bikin isi dan alamatnya beda lagi.
 
 ## 0.7.1
 - Halaman komponen terbuka seketika. Sejak 0.4.0, pindah halaman bisa beku sekitar 4 detik karena animasinya menahan render.
