@@ -19,7 +19,7 @@ export class TacSlider {
   /** Nilai paling besar. */
   @Prop() max = 100;
 
-  /** Jarak antar nilai. Kalau cuma ada 12 langkah atau kurang, muncul titik-titik detent. */
+  /** Jarak antar nilai. Kalau cuma ada 12 langkah atau kurang, muncul titik di setiap langkah. */
   @Prop() step = 1;
 
   /**
@@ -38,7 +38,7 @@ export class TacSlider {
   /** Slider tidak bisa dipakai. */
   @Prop({ reflect: true }) disabled = false;
 
-  /** Dikirim selama digeser atau diubah lewat keyboard. */
+  /** Dikirim setiap user mengubah nilainya, juga selagi masih digeser. */
   @Event() tacChange!: EventEmitter<number>;
 
   @AttachInternals() internals!: ElementInternals;

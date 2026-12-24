@@ -11,43 +11,43 @@ import { digitsOf, eraseThroughSeparator, formatRupiah } from './rupiah';
 export class TacInput {
   @Element() el!: HTMLElement;
 
-  /** Teks di atas isian. */
+  /** Teks di atas field. */
   @Prop() label = '';
 
   /** Isinya. Dengan `format="rupiah"`, angka polosnya saja. */
   @Prop({ mutable: true, reflect: true }) value = '';
 
-  /** Jenis isian. */
+  /** Jenis field. */
   @Prop() type: 'text' | 'email' | 'password' | 'search' = 'text';
 
-  /** Contoh isian yang muncul selagi kosong. */
+  /** Contoh isi yang muncul selagi kosong. */
   @Prop() placeholder = '';
 
-  /** Penjelasan di bawah isian. */
+  /** Penjelasan di bawah field. */
   @Prop() hint = '';
 
-  /** Pesan error dari luar, misalnya dari server. Menggantikan pesan bawaan. */
+  /** Pesan error dari luar, misalnya dari server. Menggantikan pesan default. */
   @Prop() error = '';
 
   /** Wajib diisi. */
   @Prop({ reflect: true }) required = false;
 
-  /** Format angka selagi diketik. */
+  /** `rupiah` menambahkan titik ribuan selagi diketik. */
   @Prop() format: 'none' | 'rupiah' = 'none';
 
   /** Nama field saat dikirim lewat form. */
   @Prop({ reflect: true }) name?: string;
 
-  /** Isian tidak bisa dipakai. */
+  /** Field tidak bisa dipakai. */
   @Prop({ reflect: true }) disabled = false;
 
-  /** Tampilkan tombol untuk mengosongkan isian. */
+  /** Tampilkan tombol untuk mengosongkan field. */
   @Prop() clearable = false;
 
-  /** Petunjuk isi otomatis untuk browser. Kalau kosong, mengikuti `type`. */
+  /** Nilai `autocomplete` untuk browser. Kalau kosong, mengikuti `type`. */
   @Prop() autocomplete?: string;
 
-  /** Dikirim setiap isinya kamu ubah. */
+  /** Dikirim setiap user mengubah isinya. */
   @Event() tacChange!: EventEmitter<string>;
 
   @AttachInternals() internals!: ElementInternals;

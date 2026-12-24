@@ -5,13 +5,13 @@ let count = 0;
 // The lines are drawn by the font: its `calt` rules swap in underlined letters. See scripts/mubazir-font.
 @Component({ tag: 'tac-mubazir', styleUrl: 'tac-mubazir.css', shadow: { delegatesFocus: true } })
 export class TacMubazir {
-  /** Judul kotak teks. */
+  /** Label di atas kotak teks. */
   @Prop() label = 'Tulisan';
 
   /** Isi kotak teks. */
   @Prop({ mutable: true }) value = '';
 
-  /** Menggarisi frasa yang mubazir. */
+  /** Kata mubazir digarisi. */
   @Prop({ mutable: true, reflect: true }) marked = true;
 
   private readonly id = `mubazir-${++count}`;

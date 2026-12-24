@@ -5,7 +5,7 @@ export const demo: Demo = {
   name: 'Input',
   group: 'Form',
   fill: true,
-  summary: 'Menunggu kamu selesai mengetik sebelum menegur.',
+  summary: 'Error baru muncul setelah kamu selesai mengisi.',
   html: `<form style="display: grid; gap: 1rem">
   <tac-input label="Harga sepeda lipat" name="harga" format="rupiah" value="750000" hint="Pembeli masih bisa menawar." required clearable></tac-input>
   <tac-input label="Email kamu" name="email" type="email" placeholder="nama@contoh.id…" required></tac-input>
@@ -34,16 +34,16 @@ export const demo: Demo = {
   },
   notes: [
     {
-      title: 'Tidak merah saat masih mengetik',
-      text: 'Error baru muncul setelah kamu pindah dari isian, dan hilang begitu isinya benar. Saat tombol kirim ditekan, fokus langsung ke isian pertama yang bermasalah.',
+      title: 'Tidak merah saat mengetik',
+      text: 'Error muncul setelah kamu pindah dari field itu, dan hilang begitu isinya benar. Saat form dikirim, fokus langsung ke field pertama yang salah.',
     },
     {
       title: 'Kursor tidak loncat',
-      text: 'Titik ribuan muncul selagi mengetik dan kursor tetap di antara angka yang sama. Backspace di sebelah titik menghapus angkanya, bukan titiknya.',
+      text: 'Titik ribuan muncul selagi kamu mengetik, dan kursornya tetap di antara angka yang sama. Backspace di sebelah titik menghapus angkanya, bukan titiknya.',
     },
     {
-      title: 'Paste apa adanya',
-      text: 'Tempel "Rp 1.500.000,00" dan yang tersimpan 1500000. Form menerima angka polos, titiknya cuma untuk dibaca.',
+      title: 'Tempel angka apa adanya',
+      text: 'Tempel “Rp 1.500.000,00”, dan form menerima 1500000. Titik dan Rp cuma untuk dibaca.',
     },
   ],
 };

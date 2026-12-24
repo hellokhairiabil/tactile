@@ -25,10 +25,10 @@ export class TacCheckbox {
   /** Nilai yang dikirim form saat dicentang. */
   @Prop() value = 'on';
 
-  /** Kotak tidak bisa dipakai. */
+  /** Checkbox tidak bisa dipakai. */
   @Prop({ reflect: true }) disabled = false;
 
-  /** Dikirim saat kamu mencentang atau melepas centang. */
+  /** Dikirim saat user mencentang atau menghapus centang. Isinya `true` kalau dicentang. */
   @Event() tacChange!: EventEmitter<boolean>;
 
   @AttachInternals() internals!: ElementInternals;

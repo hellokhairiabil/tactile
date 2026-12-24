@@ -11,7 +11,7 @@ test('complains only after the field is left, and stops once fixed', async ({ pa
   await expect(email).not.toHaveAttribute('aria-invalid');
   await email.blur();
   await expect(email).toHaveAttribute('aria-invalid', 'true');
-  await expect(email).toHaveAccessibleDescription(/belum lengkap/);
+  await expect(email).toHaveAccessibleDescription(/belum benar/);
   await email.pressSequentially('contoh.id');
   await expect(email).not.toHaveAttribute('aria-invalid');
 });
