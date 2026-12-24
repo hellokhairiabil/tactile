@@ -24,6 +24,9 @@ export const demo: Demo = {
     const button = parcel.querySelector('tac-button')!;
     button.addEventListener('click', () => {
       parcel.unread = false;
+      // A disabled button drops the focus, so the row takes it. That needs a blur first: its own button counts as the row.
+      button.blur();
+      parcel.focus();
       button.textContent = 'Tercatat';
       button.disabled = true;
     });

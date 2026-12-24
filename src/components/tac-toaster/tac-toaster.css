@@ -91,9 +91,11 @@ li[data-leaving] {
   transition-timing-function: var(--tac-out);
 }
 
+/* Inside the toast, because around it yellow would lie on a light page. */
 li:focus-visible,
 button:focus-visible {
   outline-color: var(--tac-yellow);
+  outline-offset: -4px;
 }
 
 /* The yellow part is what you grab. */

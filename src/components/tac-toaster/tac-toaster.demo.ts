@@ -14,7 +14,6 @@ export const demo: Demo = {
     const toaster = stage.querySelector('tac-toaster')!;
     let count = 0;
     button.addEventListener('click', () => toaster.show(messages[count++ % messages.length]));
-    toaster.addEventListener('tacEmpty', () => button.focus());
   },
   notes: [
     { title: 'Layar tetap lega', text: 'Toast terbaru ada di depan. Tap atau hover untuk melihat semuanya.' },

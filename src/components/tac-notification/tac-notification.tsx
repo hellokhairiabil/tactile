@@ -6,7 +6,7 @@ import { tick } from '../../utils/motion';
  * @slot icon - Icon di depan, opsional.
  * @slot actions - Tombol untuk menindaklanjuti, opsional.
  */
-@Component({ tag: 'tac-notification', styleUrl: 'tac-notification.css', shadow: true })
+@Component({ tag: 'tac-notification', styleUrl: 'tac-notification.css', shadow: { delegatesFocus: true } })
 export class TacNotification {
   /** Judul notifikasi. */
   @Prop() heading = '';
