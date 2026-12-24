@@ -1,4 +1,4 @@
-import { Component, Element, Env, h, Host, Listen, State } from '@stencil/core';
+import { Component, Element, Env, h, Host, Listen, setErrorHandler, State } from '@stencil/core';
 import { prefersLessMotion } from '../utils/motion';
 import { type Demo, groups, slugOf } from './demo';
 import { demos } from './registry';
@@ -13,6 +13,12 @@ const ordered = byGroup.flatMap(({ items }) => items);
 const slugFromUrl = () => location.pathname.replaceAll('/', '');
 
 const demoOf = (slug: string) => demos.find(demo => slugOf(demo) === slug);
+
+// Components load when they are first needed, and by then a release can have replaced their files. See index.html.
+setErrorHandler((error: Error, el) => {
+  console.error(error, el);
+  if (/import(ed|ing)/i.test(error.message)) (window as { loadAgain?(): void }).loadAgain?.();
+});
 
 const PATIENCE_MS = 400; // a page shows up after this, finished or not, animated or not
 

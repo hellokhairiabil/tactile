@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 test('the first component can be played without scrolling', async ({ page }) => {
   await page.goto('/');
@@ -167,5 +167,33 @@ test.describe('on a wide screen', () => {
 
     await page.evaluate(() => (document.documentElement.style.fontSize = '200%')); // the component keeps its room
     await expect.poll(async () => (await page.locator('.view:not([hidden]) .bench site-stage').boundingBox())!.width).toBeGreaterThan(700);
+  });
+});
+
+test.describe('during a release', () => {
+  // The way the real server answers for a file it doesn't have.
+  const release = async (page: Page) => {
+    let done = false;
+    await page.route('**/build/**', route => (done ? route.continue() : route.fulfill({ contentType: 'text/html', body: '<!doctype html>' })));
+    return { finish: () => (done = true), missed: page.waitForRequest('**/build/**') };
+  };
+
+  test('a page that opens empty loads itself again', async ({ page }) => {
+    const { finish, missed } = await release(page);
+    await page.goto('/toggle');
+    await missed;
+    finish();
+    await expect(page.getByRole('switch').first()).toBeVisible();
+  });
+
+  test('a page that was already open gets the new files', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/toggle');
+    await page.locator('site-stage tac-toggle.hydrated').first().waitFor();
+    const { finish, missed } = await release(page);
+    await page.getByRole('link', { name: 'Table' }).click();
+    await missed;
+    finish();
+    await expect(page.getByRole('table').first()).toBeVisible();
   });
 });

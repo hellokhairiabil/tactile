@@ -568,6 +568,7 @@ site-tools button:focus-visible {
     overflow: hidden auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--tac-outline) 45%, transparent) transparent;
     border-right: var(--joint) solid var(--tac-ground);
   }
 

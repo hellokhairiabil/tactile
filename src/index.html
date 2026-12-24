@@ -14,6 +14,22 @@
     <meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1a1d1e" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <script>
+      // Right after a release the files of a page can be missing: the new ones are not on every server yet, or a page that
+      // was already open asks for the old ones. Loading it again helps, so it does that by itself, ten times at most.
+      let again = 0;
+      function loadAgain() {
+        if (again) return;
+        try {
+          const tries = Number(sessionStorage.getItem('tries')) + 1;
+          if (tries > 10) return;
+          sessionStorage.setItem('tries', tries);
+          again = setTimeout(() => location.reload(), 1000 * tries);
+        } catch {}
+      }
+      addEventListener('error', ({ target }) => (target.src || target.href)?.includes?.('/build/') && loadAgain(), true);
+      setTimeout(() => again || sessionStorage.removeItem('tries'), 15000); // all is well
+    </script>
     <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/build/tactile.css" />
     <script>
