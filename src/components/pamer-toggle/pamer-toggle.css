@@ -71,7 +71,7 @@ button[data-dragging] .knob {
 p {
   min-height: 1.5em;
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #5c5c66;
 }
 

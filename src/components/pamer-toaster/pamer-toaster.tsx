@@ -18,9 +18,9 @@ interface Drag {
 }
 
 const MAX_VISIBLE = 3;
-const HEIGHT = 48; // fixed, so slots can be computed without measuring
-const GAP = 8; // between toasts when fanned out
-const PEEK = 10; // how much of each older toast shows when stacked
+// CSS lengths, so the stack follows the text size without measuring anything.
+const FANNED_STEP = '(var(--toast-height) + 8px)'; // one toast plus the gap
+const STACKED_STEP = '10px'; // how much of each older toast shows
 const TAP_SLOP = 8;
 const VELOCITY_WINDOW_MS = 100; // a finger that rests this long before lifting is not a flick
 const HINT_SHIFT = 32;
@@ -241,8 +241,8 @@ export class PamerToaster {
   render() {
     const open = this.toasts.filter(toast => !this.leaving.has(toast.id));
     const shown = Math.min(open.length, MAX_VISIBLE);
-    const step = this.expanded ? HEIGHT + GAP : PEEK;
-    const height = shown ? HEIGHT + (shown - 1) * step : 0;
+    const step = this.expanded ? FANNED_STEP : STACKED_STEP;
+    const height = shown ? `calc(var(--toast-height) + ${shown - 1} * ${step})` : '0px';
     let slot = 0;
     return (
       <Host role="region" aria-label="Notifikasi">
@@ -253,7 +253,7 @@ export class PamerToaster {
           ))}
         </div>
         <ol
-          style={{ height: `${height}px` }}
+          style={{ height }}
           data-expanded={this.expanded ? '' : undefined}
           onPointerEnter={e => this.setHovering(e, true)}
           onPointerLeave={e => this.setHovering(e, false)}
@@ -270,7 +270,7 @@ export class PamerToaster {
             <li
               key={toast.id}
               style={{
-                '--y': `${-index * step}px`,
+                '--y': `calc(${-index} * ${step})`,
                 '--scale': `${this.expanded ? 1 : 1 - index * 0.05}`,
                 'z-index': `${this.toasts.length - order}`,
               }}

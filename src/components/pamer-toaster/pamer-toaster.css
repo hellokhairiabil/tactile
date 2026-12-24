@@ -1,11 +1,12 @@
 :host {
   --speed: var(--motion-speed, 1);
+  --toast-height: 3rem; /* two lines of text at any font size */
   position: fixed;
   z-index: 10;
   left: 50%;
   bottom: max(16px, env(safe-area-inset-bottom));
   translate: -50% 0;
-  width: min(300px, calc(100vw - 48px));
+  width: min(18.75rem, calc(100vw - 48px));
 }
 
 ol {
@@ -22,9 +23,9 @@ li {
   left: 0;
   right: 0;
   box-sizing: border-box;
-  height: 48px;
+  height: var(--toast-height);
   transform: translateY(var(--y, 0px)) scale(var(--scale, 1));
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.3;
   display: flex;
   align-items: center;
@@ -97,7 +98,7 @@ button {
   border-radius: 8px;
   background: transparent;
   color: inherit;
-  font-size: 20px;
+  font-size: 1.25rem;
   cursor: pointer;
 }
 

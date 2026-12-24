@@ -312,3 +312,38 @@ for (const kind of ['closing it', 'adding another'] as const) {
     expect(Math.abs(moved)).toBeLessThan(10);
   });
 }
+
+test('follows the browser font size without clipping the message', async ({ page }) => {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Page.enable');
+  await cdp.send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 32 } });
+  await page.reload();
+  await page.locator('pamer-toaster.hydrated').waitFor({ state: 'attached' });
+  await trigger(page).click();
+  await settled(page);
+  const toast = await toasts(page).evaluate(li => {
+    const text = li.querySelector('span')!;
+    return {
+      font: getComputedStyle(li).fontSize,
+      clipped: text.scrollHeight > text.clientHeight || text.offsetHeight > li.clientHeight,
+    };
+  });
+  expect(toast).toEqual({ font: '28px', clipped: false });
+  const status = page.locator('pamer-toggle').getByRole('status');
+  expect(await status.evaluate(el => getComputedStyle(el).fontSize)).toBe('28px');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
+
+test('everything tappable is at least 44px tall', async ({ page }) => {
+  await trigger(page).click();
+  await settled(page);
+  const targets = [
+    trigger(page),
+    page.locator('label').first(),
+    page.locator('label').last(),
+    page.getByRole('switch'),
+    page.getByRole('button', { name: /^Tutup/ }),
+    page.getByRole('link', { name: 'Lihat source code' }),
+  ];
+  for (const target of targets) expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});

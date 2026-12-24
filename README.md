@@ -18,7 +18,7 @@ Eksperimen micro-interaction: toast (swipe, stack) dan toggle (drag, simpan opti
 - **Nggak ada indikator menyimpan.** Sempat ada, tapi cuma bikin berisik. Konsekuensinya, di jaringan lambat user nggak tahu masih disimpan.
 
 ### Aksesibilitas
-Bisa dipakai dengan keyboard, mengikuti setting reduced motion, dan dicek otomatis dengan axe.
+Bisa dipakai dengan keyboard, mengikuti setting reduced motion dan ukuran font browser, dan dicek otomatis dengan axe.
 
 ## Yang berubah setelah dicoba orang
 - Toggle yang selalu gagal dikira bug. Sekarang gagal cuma terjadi kalau dicentang "Pura-pura server gagal".
