@@ -1,14 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const view = (page: Page) => page.locator('tac-carousel .view');
-const position = (page: Page) => page.getByRole('slider', { name: 'Posisi gambar' });
+const position = (page: Page) => page.getByRole('slider', { name: 'Posisi slide' });
 const slide = (page: Page, number: number) => page.getByRole('group', { name: `${number} dari 6` });
 const atRest = (page: Page) => expect(view(page)).not.toHaveAttribute('data-moving');
 const scrolled = (page: Page) => view(page).evaluate(el => el.scrollLeft);
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/carousel');
-  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Gambar 1 dari 6');
+  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Slide 1 dari 6');
   await view(page).scrollIntoViewIfNeeded();
 });
 
@@ -24,10 +24,10 @@ async function flick(page: Page, dx: number) {
 test('a short quick flick moves one slide, and is never a click', async ({ page }) => {
   await page.locator('tac-carousel').evaluate(el => el.addEventListener('click', () => (el.dataset.clicks = `${Number(el.dataset.clicks ?? 0) + 1}`)));
   await flick(page, -40);
-  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Gambar 2 dari 6');
+  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Slide 2 dari 6');
   await atRest(page);
   await flick(page, 40);
-  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Gambar 1 dari 6');
+  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Slide 1 dari 6');
   await atRest(page);
   await expect(page.locator('tac-carousel')).not.toHaveAttribute('data-clicks');
   await slide(page, 1).click();
@@ -39,11 +39,11 @@ test('the next slide peeks in on the right, and at the end the previous one on t
   expect(window.x + window.width - (await slide(page, 2).boundingBox())!.x).toBeCloseTo(28, 0);
   await position(page).focus();
   await page.keyboard.press('End');
-  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Gambar 6 dari 6');
+  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Slide 6 dari 6');
   const previous = (await slide(page, 5).boundingBox())!;
   expect(previous.x + previous.width - window.x).toBeCloseTo(28, 0);
   await page.keyboard.press('ArrowLeft');
-  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Gambar 5 dari 6');
+  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Slide 5 dari 6');
 });
 
 test('the handle follows the scroll position, and can be dragged through all slides', async ({ page }) => {
@@ -62,7 +62,7 @@ test('the handle follows the scroll position, and can be dragged through all sli
   await page.mouse.down();
   await page.mouse.move(track.x + track.width, box.y + 10, { steps: 6 });
   await page.mouse.up();
-  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Gambar 6 dari 6');
+  await expect(position(page)).toHaveAttribute('aria-valuetext', 'Slide 6 dari 6');
 });
 
 test('catching it on the way stops it right there', async ({ page }) => {

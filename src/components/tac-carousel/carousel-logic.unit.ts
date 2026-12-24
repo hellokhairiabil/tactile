@@ -36,6 +36,6 @@ it('finds the nearest stop', () => {
 });
 
 it('tells which slides are in view', () => {
-  expect(positionText(1, 6, 6)).toBe('Gambar 2 dari 6');
-  expect(positionText(4, 5, 6)).toBe('Gambar 5 sampai 6 dari 6');
+  expect(positionText(1, 6, 6)).toBe('Slide 2 dari 6');
+  expect(positionText(4, 5, 6)).toBe('Slide 5 sampai 6 dari 6');
 });

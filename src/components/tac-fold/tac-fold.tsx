@@ -22,14 +22,14 @@ export class TacFold {
   @Prop({ mutable: true, reflect: true }) folded = false;
 
   /**
-   * Miringnya foto di dalam tumpukan. Isi 0 untuk tumpukan yang lurus.
+   * Kemiringan foto di dalam tumpukan. Isi 0 supaya lurus.
    * @min 0
    * @max 12
    * @unit °
    */
   @Prop() tilt = 7;
 
-  /** Dikirim setelah dilipat atau dibuka lewat pegangan, tap, atau keyboard. Isinya `true` kalau terlipat. */
+  /** Dikirim saat user mengumpulkan atau menyebar fotonya. Isinya `true` kalau terkumpul. */
   @Event() tacChange!: EventEmitter<boolean>;
 
   @State() private count = 0;

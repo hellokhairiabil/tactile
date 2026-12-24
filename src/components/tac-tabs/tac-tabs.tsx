@@ -33,17 +33,17 @@ interface Panel {
 export class TacTabs {
   @Element() el!: HTMLElement;
 
-  /** Nama kumpulan tab-nya, dibacakan oleh screen reader. */
+  /** Nama kumpulan tab untuk screen reader. */
   @Prop() label = '';
 
   /**
-   * Tab yang sedang terbuka, mulai dari 0.
+   * Index tab yang terbuka, mulai dari 0.
    * @min 0
    * @max 3
    */
   @Prop({ mutable: true, reflect: true }) selected = 0;
 
-  /** Dikirim saat tab lain dipilih lewat tap, swipe, atau keyboard. Isinya urutan tab itu, mulai dari 0. */
+  /** Dikirim saat user pindah tab lewat tap, swipe, atau keyboard. Isinya index tab itu, mulai dari 0. */
   @Event() tacChange!: EventEmitter<number>;
 
   @State() private headings: string[] = [];

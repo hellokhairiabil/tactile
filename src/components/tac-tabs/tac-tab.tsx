@@ -1,11 +1,11 @@
 import { Component, h, Host, Prop } from '@stencil/core';
 
 /**
- * @slot - Isi panelnya.
+ * @slot - Isi tab-nya.
  */
 @Component({ tag: 'tac-tab', styles: ':host { display: block; }', shadow: true })
 export class TacTab {
-  /** Teks di tab-nya. */
+  /** Judul tab. */
   @Prop({ reflect: true }) heading = '';
 
   render() {

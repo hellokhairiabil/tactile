@@ -10,7 +10,7 @@ export const demo: Demo = {
   group: 'Layout',
   fill: true,
   width: 'wide',
-  summary: 'Foto terkumpul jadi satu tumpukan, lalu menyebar lagi ke tempatnya.',
+  summary: 'Geser pegangannya untuk menyebar foto, atau mengumpulkannya lagi.',
   html: `<tac-fold folded>
 ${latestFirst.map(({ file, alt }, i) => `  <img${i < IN_SAMPLE ? '' : ' data-demo'} src="${file}" alt="${alt}" />`).join('\n')}
 </tac-fold>`,
@@ -18,19 +18,19 @@ ${latestFirst.map(({ file, alt }, i) => `  <img${i < IN_SAMPLE ? '' : ' data-dem
   notes: [
     {
       title: 'Satu angka untuk semuanya',
-      text: 'Posisi, ukuran, kemiringan, sudut, dan tinggi komponen dihitung CSS dari satu variabel yang bergerak antara 0 dan 1. Karena sumbernya satu, tidak ada yang tertinggal.',
+      text: 'Posisi, ukuran, dan kemiringan setiap foto dihitung dari satu variabel CSS yang bergerak dari 0 ke 1. Jadi semuanya selalu berpindah bersamaan.',
     },
     {
-      title: 'Bisa berhenti di tengah',
-      text: 'Tarik pegangannya pelan-pelan dan setiap foto ikut persis. Saat dilepas, posisi dan kecepatan jarimu menentukan arahnya.',
+      title: 'Foto mengikuti pegangan',
+      text: 'Geser pelan-pelan, dan semua foto bergerak sejauh pegangannya. Saat dilepas, posisi dan kecepatan terakhir yang menentukan foto menyebar atau terkumpul.',
     },
     {
-      title: 'Berubah pikiran itu biasa',
-      text: 'Tap lagi sebelum selesai dan semua foto berbalik dari tempatnya sekarang, tanpa lompat dan tanpa menunggu animasinya habis.',
+      title: 'Bisa dibalik kapan saja',
+      text: 'Tap lagi sebelum animasinya selesai, dan semua foto berbalik dari posisi terakhir.',
     },
     {
-      title: 'Memantul cuma kalau dilempar',
-      text: 'Tap biasa berhenti dengan tenang. Pantulan kecil baru muncul kalau pegangannya kamu lempar, karena baru saat itu ada tenaga yang diteruskan.',
+      title: 'Memantul cuma setelah swipe',
+      text: 'Kalau di-tap, foto berhenti tanpa pantulan. Pantulan kecil baru muncul setelah swipe cepat, karena ada kecepatan yang diteruskan.',
     },
   ],
 };

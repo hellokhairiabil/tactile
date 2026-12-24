@@ -27,5 +27,5 @@ export function landing(stops: number[], position: number, velocity: number): nu
 export function positionText(index: number, stops: number, count: number): string {
   const visible = count - stops + 1;
   const range = visible > 1 ? `${index + 1} sampai ${index + visible}` : `${index + 1}`;
-  return `Gambar ${range} dari ${count}`;
+  return `Slide ${range} dari ${count}`;
 }

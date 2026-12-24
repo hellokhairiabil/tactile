@@ -8,20 +8,20 @@ import { tick } from '../../utils/motion';
 export class TacAccordionItem {
   @Element() el!: HTMLElement;
 
-  /** Teks yang selalu terlihat, sekaligus tombol untuk membuka isinya. */
+  /** Judul item, sekaligus tombol untuk membuka isinya. */
   @Prop() heading = '';
 
   /** Isinya sedang terbuka. */
   @Prop({ mutable: true, reflect: true }) open = false;
 
   /**
-   * Tingkat heading-nya, supaya cocok dengan susunan heading di halaman kamu.
+   * Level heading untuk judulnya, supaya cocok dengan struktur halaman kamu.
    * @min 2
    * @max 6
    */
   @Prop() level = 3;
 
-  /** Dikirim saat item dibuka atau ditutup lewat tombolnya. Isinya `true` kalau terbuka. */
+  /** Dikirim saat user membuka atau menutup item, termasuk lewat Ctrl+F. Isinya `true` kalau terbuka. */
   @Event() tacChange!: EventEmitter<boolean>;
 
   private fold!: HTMLElement;
