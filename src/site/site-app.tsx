@@ -1,4 +1,5 @@
 import { Component, Env, h, Host, Listen, State } from '@stencil/core';
+import { prefersLessMotion } from '../utils/motion';
 import { type Demo, groups, slugOf } from './demo';
 import { demos } from './registry';
 
@@ -12,6 +13,7 @@ export class SiteApp {
   @State() slug = slugFromUrl();
 
   private rendered?: () => void;
+  private index!: HTMLTacDialogElement;
 
   componentWillLoad() {
     history.scrollRestoration = 'manual';
@@ -38,10 +40,12 @@ export class SiteApp {
     if (!link || link.origin !== location.origin || link.target) return;
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    const fromIndex = this.index.contains(link);
+    void this.index.close();
     if (link.pathname === location.pathname) return scrollTo({ top: 0 });
     history.replaceState({ scroll: scrollY }, '');
     history.pushState(null, '', link.href);
-    this.go(slugFromUrl(), 0, true);
+    this.go(slugFromUrl(), 0, { moveFocus: true, grow: !fromIndex });
   }
 
   private skip = (event: MouseEvent) => {
@@ -59,7 +63,7 @@ export class SiteApp {
   }
 
   // The stage of the opened component grows out of its place on the home page, and back.
-  private go(slug: string, scroll: number, moveFocus = false) {
+  private go(slug: string, scroll: number, { moveFocus = false, grow = true } = {}) {
     const from = this.slug || slug;
     const change = () =>
       new Promise<void>(resolve => {
@@ -72,7 +76,7 @@ export class SiteApp {
         };
         this.slug = slug;
       });
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return void change();
+    if (!grow || !document.startViewTransition || prefersLessMotion()) return void change();
     this.nameStage(this.slug || from);
     document.startViewTransition(change).finished.finally(() => this.nameStage());
   }
@@ -110,6 +114,25 @@ export class SiteApp {
     ];
   }
 
+  private renderIndex() {
+    return (
+      <tac-dialog heading="Semua komponen" ref={el => (this.index = el!)}>
+        <nav class="index" aria-label="Semua komponen">
+          {byGroup.map(({ group, items }) => (
+            <div key={group}>
+              <h3>{group}</h3>
+              {items.map(demo => (
+                <a href={`/${slugOf(demo)}`} aria-current={demo === this.demo ? 'page' : undefined}>
+                  {demo.name}
+                </a>
+              ))}
+            </div>
+          ))}
+        </nav>
+      </tac-dialog>
+    );
+  }
+
   private renderDetail(demo: Demo) {
     const at = ordered.indexOf(demo);
     const next = ordered[(at + 1) % ordered.length];
@@ -144,7 +167,8 @@ export class SiteApp {
             Dibuat oleh Abil dengan Stencil {Env.stencil}. <a href={REPO}>Lihat source code</a>
           </footer>
         </main>
-        <site-tools />
+        <site-tools onOpenIndex={() => void this.index.show()} />
+        {this.renderIndex()}
       </Host>
     );
   }

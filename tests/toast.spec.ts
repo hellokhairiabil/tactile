@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const toasts = (page: Page) => page.locator('tac-toaster li');
 const trigger = (page: Page) => page.getByRole('button', { name: 'Tampilkan toast' });
-const slowMotion = (page: Page) => page.getByRole('button', { name: 'Slow motion' }).click();
+const slowMotion = (page: Page) => page.getByRole('button', { name: 'Slow-mo' }).click();
 let errors: string[] = [];
 
 test.beforeEach(async ({ page }) => {

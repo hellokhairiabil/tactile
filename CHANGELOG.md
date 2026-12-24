@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0
+Overlay.
+- Tooltip: yang pertama menunggu, tetangganya langsung muncul. Di HP, tahan tombolnya.
+- Menu: tekan, geser ke pilihan, lepas. Nggak terkurung z-index atau overflow di sekitarnya.
+- Dialog: di layar lebar di tengah, di HP jadi bottom sheet yang bisa ditarik.
+- Playground: tombol Daftar buat loncat ke komponen mana pun.
+
 ## 0.5.0
 Data.
 - Table: header menempel saat di-scroll, baris meluncur ke urutan baru, dan menumpuk sendiri kalau sempit atau teksnya besar.

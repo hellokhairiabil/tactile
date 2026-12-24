@@ -509,6 +509,42 @@ footer {
   color: var(--tac-ink-2);
 }
 
+.index {
+  display: grid;
+  gap: 0.875rem;
+  padding-bottom: 1.25rem;
+}
+
+.index > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.index h3 {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border-radius: var(--tac-radius-s);
+  background: var(--tac-layer-1);
+  color: var(--tac-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.index a[aria-current] {
+  background: var(--tac-yellow);
+  color: var(--tac-on-yellow);
+}
+
 /* The test tools stay within reach of a thumb. */
 site-tools {
   position: fixed;

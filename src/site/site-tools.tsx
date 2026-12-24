@@ -1,4 +1,4 @@
-import { Component, h, Host, State } from '@stencil/core';
+import { Component, Event, type EventEmitter, h, Host, State } from '@stencil/core';
 
 const TEXT_SIZES = [100, 150, 200];
 const root = document.documentElement;
@@ -14,6 +14,8 @@ const remember = (key: string, value: string) => {
 /** Always at hand: ways to put every component on the page to the test. */
 @Component({ tag: 'site-tools', shadow: false })
 export class SiteTools {
+  @Event() openIndex!: EventEmitter<void>;
+
   @State() slow = false;
   @State() xray = false;
   @State() text = TEXT_SIZES[0];
@@ -50,16 +52,17 @@ export class SiteTools {
 
   render() {
     const tools = [
-      { icon: 'snail', label: 'Slow motion', on: this.slow, use: this.toggleSlow },
+      { icon: 'list', label: 'Daftar', use: () => this.openIndex.emit() },
+      { icon: 'snail', label: 'Slow-mo', on: this.slow, use: this.toggleSlow },
       { icon: 'scan', label: 'Area tap', on: this.xray, use: this.toggleXray },
-      { icon: 'a-large-small', label: `Teks ${this.text}%`, on: undefined, use: this.nextText },
-      { icon: this.dark ? 'sun' : 'moon', label: this.dark ? 'Terang' : 'Gelap', on: undefined, use: this.toggleDark },
+      { icon: 'a-large-small', label: this.text === 100 ? 'Teks' : `${this.text}%`, name: `Ukuran teks ${this.text}%`, use: this.nextText },
+      { icon: this.dark ? 'sun' : 'moon', label: this.dark ? 'Terang' : 'Gelap', use: this.toggleDark },
     ];
     return (
       <Host role="region" aria-label="Alat uji">
         <div>
-          {tools.map(({ icon, label, on, use }) => (
-            <button type="button" aria-pressed={on === undefined ? undefined : `${on}`} onClick={use}>
+          {tools.map(({ icon, label, name, on, use }) => (
+            <button type="button" aria-label={name} aria-pressed={on === undefined ? undefined : `${on}`} onClick={use}>
               <tac-icon name={icon} />
               <span>{label}</span>
             </button>

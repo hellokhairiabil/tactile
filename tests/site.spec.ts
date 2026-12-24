@@ -41,9 +41,9 @@ test('playing with the component moves its controls too', async ({ page }) => {
 test('the test tools reach every component', async ({ page }) => {
   await page.goto('/button');
   const root = page.locator('html');
-  await page.getByRole('button', { name: 'Slow motion' }).click();
+  await page.getByRole('button', { name: 'Slow-mo' }).click();
   await expect(page.locator('site-stage tac-button .face')).toHaveCSS('transition-duration', /^1\.1s/);
-  await page.getByRole('button', { name: 'Teks 100%' }).click();
+  await page.getByRole('button', { name: 'Ukuran teks 100%' }).click();
   await expect(root).toHaveCSS('font-size', '24px');
   await page.getByRole('button', { name: 'Gelap' }).click();
   await expect(root).toHaveAttribute('data-theme', 'dark');
@@ -65,4 +65,16 @@ test('an unknown address shows all components', async ({ page }) => {
   await page.goto('/tidak-ada');
   await expect(page).toHaveURL('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Yang kuning');
+});
+
+test('the index opens any component from anywhere', async ({ page }) => {
+  await page.goto('/button');
+  await page.getByRole('button', { name: 'Daftar' }).click();
+  await expect(page.getByRole('dialog', { name: 'Semua komponen' })).toBeVisible();
+  const index = page.locator('.index');
+  await expect(index.getByRole('link', { name: 'Button' })).toHaveAttribute('aria-current', 'page');
+  await index.getByRole('link', { name: 'Toggle' }).click();
+  await expect(page).toHaveURL('/toggle');
+  await expect(index).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1, name: 'Toggle' })).toBeVisible();
 });

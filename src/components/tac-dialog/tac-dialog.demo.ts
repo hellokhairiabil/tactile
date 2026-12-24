@@ -7,7 +7,7 @@ export const demo: Demo = {
   summary: 'Dialog di layar lebar, bottom sheet yang bisa ditarik di HP.',
   html: `<tac-button variant="secondary">Hapus catatan</tac-button>
 <tac-dialog heading="Hapus catatan ini?">
-  <p>Catatan "Belanja mingguan di pasar" hilang dari semua perangkatmu.</p>
+  <p>Catatan “Belanja mingguan di pasar” hilang dari semua perangkatmu.</p>
   <tac-button slot="actions" variant="secondary">Batal</tac-button>
   <tac-button slot="actions" variant="danger">Hapus</tac-button>
 </tac-dialog>
