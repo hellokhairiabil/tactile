@@ -99,12 +99,23 @@ export class PamerToaster {
     );
   }
 
+  // Hands a peeking toast back to CSS exactly where it is, so the next movement starts there.
+  private stopHint(item: HTMLElement) {
+    const effect = this.hint?.effect as KeyframeEffect | null | undefined;
+    if (effect?.target !== item || this.hint!.playState === 'finished') return;
+    const offset = parseFloat(getComputedStyle(item).translate) || 0;
+    item.setAttribute('data-dragging', ''); // holds that position without a transition
+    item.style.setProperty('--drag', `${offset}px`);
+    this.hint!.cancel();
+    item.getBoundingClientRect(); // apply now, before the next change
+    item.removeAttribute('data-dragging');
+  }
+
   /** Show a new toast. Returns its id. */
   @Method()
   async show(message: string): Promise<number> {
     const id = this.nextId++;
     this.startTimer(id);
-    this.hint?.cancel(); // a new toast covers the one that was hinting
     const next = [{ id, message }, ...this.toasts];
     this.toasts = next;
     this.syncTimers();
@@ -143,7 +154,7 @@ export class PamerToaster {
     const item = this.toastEl(id);
     if (!item || item.hasAttribute('data-leaving')) return;
     this.timers.get(id)?.stop();
-    this.hint?.cancel();
+    this.stopHint(item);
     item.style.setProperty('--exit', `${direction}`);
     item.setAttribute('data-leaving', '');
     this.leaving = new Set(this.leaving).add(id); // lets the others close the gap right away
@@ -176,7 +187,7 @@ export class PamerToaster {
     el.setPointerCapture(event.pointerId);
     // Pick the toast up where it is, even halfway through the hint.
     const offset = parseFloat(getComputedStyle(el).translate) || 0;
-    this.hint?.cancel();
+    this.stopHint(el);
     el.setAttribute('data-dragging', '');
     el.style.setProperty('--drag', `${offset}px`);
     const { clientX, timeStamp, pointerId } = event;

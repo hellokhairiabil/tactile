@@ -292,3 +292,23 @@ test('keeps peeking on later toasts until the visitor swipes', async ({ page }) 
     await expect(toasts(page)).toHaveCount(0);
   }
 });
+
+for (const kind of ['closing it', 'adding another'] as const) {
+  test(`${kind} mid-peek does not make the toast jump`, async ({ page }) => {
+    await page.locator('pamer-toaster').evaluate(el => Object.assign(el, { duration: 60_000, hintAfter: 2000 }));
+    await page.getByLabel('Slow motion (5×)').check();
+    await trigger(page).click();
+    await toasts(page).first().waitFor();
+    await page.waitForTimeout(1800); // entrance is over, peek not yet started
+    const resting = await left(page);
+    await expect.poll(async () => (await left(page)) - resting, { timeout: 8000, intervals: [50] }).toBeGreaterThan(20);
+    const moved = await toasts(page).first().evaluate(async (li, kind) => {
+      const before = li.getBoundingClientRect().left;
+      if (kind === 'closing it') li.querySelector('button')!.click();
+      else (document.querySelector('#show') as HTMLElement).click();
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      return li.getBoundingClientRect().left - before;
+    }, kind);
+    expect(Math.abs(moved)).toBeLessThan(10);
+  });
+}
