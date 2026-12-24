@@ -30,6 +30,14 @@ test('controls change the component and the code sample together', async ({ page
   await expect(page.locator('site-stage tac-button')).toHaveAttribute('variant', 'danger');
 });
 
+test('playing with the component moves its controls too', async ({ page }) => {
+  await page.goto('/toggle');
+  const control = page.getByRole('checkbox', { name: 'checked' });
+  await expect(control).not.toBeChecked();
+  await page.locator('site-stage').getByRole('switch').click();
+  await expect(control).toBeChecked();
+});
+
 test('the test tools reach every component', async ({ page }) => {
   await page.goto('/button');
   const root = page.locator('html');
@@ -46,8 +54,8 @@ test('the test tools reach every component', async ({ page }) => {
 test('the copied code works in an empty page somewhere else', async ({ page, baseURL }) => {
   await page.goto('/button');
   const code = (await page.getByLabel('Contoh kode').textContent())!;
-  // localhost and 127.0.0.1 are two different sites to a browser, and this file doesn't exist, so the page is empty.
-  await page.goto(`${baseURL!.replace('127.0.0.1', 'localhost')}/kosong.html`);
+  // To a browser, localhost and 127.0.0.1 are two different sites.
+  await page.goto(`${baseURL!.replace('127.0.0.1', 'localhost')}/__empty`);
   await page.setContent(code.replaceAll(/https:\/\/tactile[^/]+/g, baseURL!));
   await expect(page.getByRole('button', { name: 'Simpan' })).toBeVisible();
   await expect(page.locator('tac-button .face')).toHaveCSS('background-color', 'rgb(255, 194, 26)');

@@ -1,6 +1,6 @@
 import { Component, Element, h, Host, Prop, State } from '@stencil/core';
 import type { Api, Demo } from './demo';
-import { type Knob, knobFor, sampleOf, type Value } from './knobs';
+import { initialOf, type Knob, knobFor, parseValue, sampleOf, type Value } from './knobs';
 
 const ORIGIN = 'https://tactile.hello-khairiabil.workers.dev';
 const INSTALL = `<link rel="stylesheet" href="${ORIGIN}/build/tactile.css" />
@@ -15,9 +15,6 @@ const loadApis = (): Promise<Record<string, Api>> =>
     return response.json();
   }));
 
-const parse = (text: string, like: Value): Value =>
-  typeof like === 'number' ? Number(text) || 0 : typeof like === 'boolean' ? text === 'true' : text;
-
 @Component({ tag: 'site-detail', shadow: false })
 export class SiteDetail {
   @Element() el!: HTMLElement;
@@ -30,20 +27,27 @@ export class SiteDetail {
   private initial: Record<string, Value> = {};
   private target?: Target;
   private copyTimer = 0;
+  private follow = new MutationObserver(() => {
+    const now = Object.fromEntries(Object.keys(this.initial).map(name => [name, this.target![name] ?? '']));
+    if (Object.keys(now).some(name => now[name] !== this.values[name])) this.values = now;
+  });
 
   async componentDidLoad() {
     const api = (await loadApis())[this.demo.tag];
     this.target = this.el.querySelector<Target>(`site-stage ${this.demo.tag}`) ?? undefined;
     await this.target?.componentOnReady?.();
-    this.initial = Object.fromEntries(api.props.flatMap(p => (knobFor(p) ? [[p.name, this.target?.[p.name] ?? '']] : [])));
+    const knobs = api.props.filter(prop => knobFor(prop));
+    this.initial = Object.fromEntries(knobs.map(prop => [prop.name, initialOf(prop, this.demo.html, this.demo.tag)]));
     this.values = { ...this.initial };
     this.api = api;
-    for (const [name, text] of new URLSearchParams(location.search)) {
-      if (name in this.initial) this.set(name, parse(text, this.initial[name]));
-    }
+    const query = new URLSearchParams(location.search);
+    for (const prop of knobs) if (query.has(prop.name)) this.set(prop.name, parseValue(query.get(prop.name)!, prop));
+    // Playing with the component itself moves its controls too.
+    this.follow.observe(this.target!, { attributes: true });
   }
 
   disconnectedCallback() {
+    this.follow.disconnect();
     clearTimeout(this.copyTimer);
   }
 

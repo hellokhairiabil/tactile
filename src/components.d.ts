@@ -6,7 +6,9 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { Demo } from "./site/demo";
+import { Column, Row } from "./components/tac-table/table-logic";
 export { Demo } from "./site/demo";
+export { Column, Row } from "./components/tac-table/table-logic";
 export namespace Components {
     interface SiteApp {
     }
@@ -51,6 +53,25 @@ export namespace Components {
          */
         "variant": 'primary' | 'secondary' | 'ghost' | 'danger';
     }
+    interface TacGrid {
+        /**
+          * Jarak antar item.
+          * @min 0
+          * @max 32
+          * @unit px
+          * @default 12
+         */
+        "gap": number;
+        /**
+          * Lebar minimal satu kolom.
+          * @min 6
+          * @max 24
+          * @step 1
+          * @unit em
+          * @default 10
+         */
+        "min": number;
+    }
     interface TacIcon {
         /**
           * Teks untuk screen reader. Kosongkan kalau icon-nya cuma hiasan.
@@ -78,6 +99,59 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    interface TacNotification {
+        /**
+          * Judul notifikasi.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * Waktunya, apa adanya, misalnya `10.42` atau `Kemarin`.
+          * @default ''
+         */
+        "time": string;
+        /**
+          * Belum dibaca.
+          * @default false
+         */
+        "unread": boolean;
+    }
+    interface TacSkeleton {
+        /**
+          * Jumlah baris placeholder. Samakan dengan isinya supaya layout tidak bergeser.
+          * @min 1
+          * @max 6
+          * @default 3
+         */
+        "lines": number;
+        /**
+          * Isinya masih dimuat.
+          * @default false
+         */
+        "loading": boolean;
+    }
+    interface TacTable {
+        /**
+          * Judul tabel yang terlihat.
+          * @default ''
+         */
+        "caption": string;
+        /**
+          * Kolom: `key`, `label`, dan opsional `align`, `sortable`, `format`. Diisi lewat JavaScript. Kolom pertama jadi judul baris.
+          * @default []
+         */
+        "columns": Column[];
+        /**
+          * Isi tabel, satu object per baris. Diisi lewat JavaScript.
+          * @default []
+         */
+        "rows": Row[];
+        /**
+          * Urutan sekarang: `harga` naik, `-harga` turun, kosong berarti urutan asli.
+          * @default ''
+         */
+        "sort": string;
     }
     interface TacToaster {
         /**
@@ -127,6 +201,14 @@ export namespace Components {
         "save"?: (value: boolean) => Promise<void>;
     }
 }
+export interface TacNotificationCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacNotificationElement;
+}
+export interface TacTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacTableElement;
+}
 export interface TacToasterCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLTacToasterElement;
@@ -172,6 +254,12 @@ declare global {
         prototype: HTMLTacButtonElement;
         new (): HTMLTacButtonElement;
     };
+    interface HTMLTacGridElement extends Components.TacGrid, HTMLStencilElement {
+    }
+    var HTMLTacGridElement: {
+        prototype: HTMLTacGridElement;
+        new (): HTMLTacGridElement;
+    };
     interface HTMLTacIconElement extends Components.TacIcon, HTMLStencilElement {
     }
     var HTMLTacIconElement: {
@@ -183,6 +271,46 @@ declare global {
     var HTMLTacMubazirElement: {
         prototype: HTMLTacMubazirElement;
         new (): HTMLTacMubazirElement;
+    };
+    interface HTMLTacNotificationElementEventMap {
+        "tacChange": boolean;
+    }
+    interface HTMLTacNotificationElement extends Components.TacNotification, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacNotificationElementEventMap>(type: K, listener: (this: HTMLTacNotificationElement, ev: TacNotificationCustomEvent<HTMLTacNotificationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacNotificationElementEventMap>(type: K, listener: (this: HTMLTacNotificationElement, ev: TacNotificationCustomEvent<HTMLTacNotificationElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacNotificationElement: {
+        prototype: HTMLTacNotificationElement;
+        new (): HTMLTacNotificationElement;
+    };
+    interface HTMLTacSkeletonElement extends Components.TacSkeleton, HTMLStencilElement {
+    }
+    var HTMLTacSkeletonElement: {
+        prototype: HTMLTacSkeletonElement;
+        new (): HTMLTacSkeletonElement;
+    };
+    interface HTMLTacTableElementEventMap {
+        "tacSort": string;
+    }
+    interface HTMLTacTableElement extends Components.TacTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacTableElementEventMap>(type: K, listener: (this: HTMLTacTableElement, ev: TacTableCustomEvent<HTMLTacTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacTableElementEventMap>(type: K, listener: (this: HTMLTacTableElement, ev: TacTableCustomEvent<HTMLTacTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacTableElement: {
+        prototype: HTMLTacTableElement;
+        new (): HTMLTacTableElement;
     };
     interface HTMLTacToasterElementEventMap {
         "tacEmpty": void;
@@ -224,8 +352,12 @@ declare global {
         "site-stage": HTMLSiteStageElement;
         "site-tools": HTMLSiteToolsElement;
         "tac-button": HTMLTacButtonElement;
+        "tac-grid": HTMLTacGridElement;
         "tac-icon": HTMLTacIconElement;
         "tac-mubazir": HTMLTacMubazirElement;
+        "tac-notification": HTMLTacNotificationElement;
+        "tac-skeleton": HTMLTacSkeletonElement;
+        "tac-table": HTMLTacTableElement;
         "tac-toaster": HTMLTacToasterElement;
         "tac-toggle": HTMLTacToggleElement;
     }
@@ -284,6 +416,25 @@ declare namespace LocalJSX {
          */
         "variant"?: 'primary' | 'secondary' | 'ghost' | 'danger';
     }
+    interface TacGrid {
+        /**
+          * Jarak antar item.
+          * @min 0
+          * @max 32
+          * @unit px
+          * @default 12
+         */
+        "gap"?: number;
+        /**
+          * Lebar minimal satu kolom.
+          * @min 6
+          * @max 24
+          * @step 1
+          * @unit em
+          * @default 10
+         */
+        "min"?: number;
+    }
     interface TacIcon {
         /**
           * Teks untuk screen reader. Kosongkan kalau icon-nya cuma hiasan.
@@ -311,6 +462,67 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+    }
+    interface TacNotification {
+        /**
+          * Judul notifikasi.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * Dikirim saat notifikasinya ditandai terbaca lewat tap.
+         */
+        "onTacChange"?: (event: TacNotificationCustomEvent<boolean>) => void;
+        /**
+          * Waktunya, apa adanya, misalnya `10.42` atau `Kemarin`.
+          * @default ''
+         */
+        "time"?: string;
+        /**
+          * Belum dibaca.
+          * @default false
+         */
+        "unread"?: boolean;
+    }
+    interface TacSkeleton {
+        /**
+          * Jumlah baris placeholder. Samakan dengan isinya supaya layout tidak bergeser.
+          * @min 1
+          * @max 6
+          * @default 3
+         */
+        "lines"?: number;
+        /**
+          * Isinya masih dimuat.
+          * @default false
+         */
+        "loading"?: boolean;
+    }
+    interface TacTable {
+        /**
+          * Judul tabel yang terlihat.
+          * @default ''
+         */
+        "caption"?: string;
+        /**
+          * Kolom: `key`, `label`, dan opsional `align`, `sortable`, `format`. Diisi lewat JavaScript. Kolom pertama jadi judul baris.
+          * @default []
+         */
+        "columns"?: Column[];
+        /**
+          * Dikirim saat urutannya diganti lewat header.
+         */
+        "onTacSort"?: (event: TacTableCustomEvent<string>) => void;
+        /**
+          * Isi tabel, satu object per baris. Diisi lewat JavaScript.
+          * @default []
+         */
+        "rows"?: Row[];
+        /**
+          * Urutan sekarang: `harga` naik, `-harga` turun, kosong berarti urutan asli.
+          * @default ''
+         */
+        "sort"?: string;
     }
     interface TacToaster {
         /**
@@ -375,6 +587,10 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "type": 'button' | 'submit' | 'reset';
     }
+    interface TacGridAttributes {
+        "min": number;
+        "gap": number;
+    }
     interface TacIconAttributes {
         "name": string;
         "label": string;
@@ -383,6 +599,19 @@ declare namespace LocalJSX {
         "label": string;
         "value": string;
         "marked": boolean;
+    }
+    interface TacNotificationAttributes {
+        "heading": string;
+        "time": string;
+        "unread": boolean;
+    }
+    interface TacSkeletonAttributes {
+        "loading": boolean;
+        "lines": number;
+    }
+    interface TacTableAttributes {
+        "caption": string;
+        "sort": string;
     }
     interface TacToasterAttributes {
         "duration": number;
@@ -401,8 +630,12 @@ declare namespace LocalJSX {
         "site-stage": SiteStage;
         "site-tools": SiteTools;
         "tac-button": Omit<TacButton, keyof TacButtonAttributes> & { [K in keyof TacButton & keyof TacButtonAttributes]?: TacButton[K] } & { [K in keyof TacButton & keyof TacButtonAttributes as `attr:${K}`]?: TacButtonAttributes[K] } & { [K in keyof TacButton & keyof TacButtonAttributes as `prop:${K}`]?: TacButton[K] };
+        "tac-grid": Omit<TacGrid, keyof TacGridAttributes> & { [K in keyof TacGrid & keyof TacGridAttributes]?: TacGrid[K] } & { [K in keyof TacGrid & keyof TacGridAttributes as `attr:${K}`]?: TacGridAttributes[K] } & { [K in keyof TacGrid & keyof TacGridAttributes as `prop:${K}`]?: TacGrid[K] };
         "tac-icon": Omit<TacIcon, keyof TacIconAttributes> & { [K in keyof TacIcon & keyof TacIconAttributes]?: TacIcon[K] } & { [K in keyof TacIcon & keyof TacIconAttributes as `attr:${K}`]?: TacIconAttributes[K] } & { [K in keyof TacIcon & keyof TacIconAttributes as `prop:${K}`]?: TacIcon[K] } & OneOf<"name", TacIcon["name"], TacIconAttributes["name"]>;
         "tac-mubazir": Omit<TacMubazir, keyof TacMubazirAttributes> & { [K in keyof TacMubazir & keyof TacMubazirAttributes]?: TacMubazir[K] } & { [K in keyof TacMubazir & keyof TacMubazirAttributes as `attr:${K}`]?: TacMubazirAttributes[K] } & { [K in keyof TacMubazir & keyof TacMubazirAttributes as `prop:${K}`]?: TacMubazir[K] };
+        "tac-notification": Omit<TacNotification, keyof TacNotificationAttributes> & { [K in keyof TacNotification & keyof TacNotificationAttributes]?: TacNotification[K] } & { [K in keyof TacNotification & keyof TacNotificationAttributes as `attr:${K}`]?: TacNotificationAttributes[K] } & { [K in keyof TacNotification & keyof TacNotificationAttributes as `prop:${K}`]?: TacNotification[K] };
+        "tac-skeleton": Omit<TacSkeleton, keyof TacSkeletonAttributes> & { [K in keyof TacSkeleton & keyof TacSkeletonAttributes]?: TacSkeleton[K] } & { [K in keyof TacSkeleton & keyof TacSkeletonAttributes as `attr:${K}`]?: TacSkeletonAttributes[K] } & { [K in keyof TacSkeleton & keyof TacSkeletonAttributes as `prop:${K}`]?: TacSkeleton[K] };
+        "tac-table": Omit<TacTable, keyof TacTableAttributes> & { [K in keyof TacTable & keyof TacTableAttributes]?: TacTable[K] } & { [K in keyof TacTable & keyof TacTableAttributes as `attr:${K}`]?: TacTableAttributes[K] } & { [K in keyof TacTable & keyof TacTableAttributes as `prop:${K}`]?: TacTable[K] };
         "tac-toaster": Omit<TacToaster, keyof TacToasterAttributes> & { [K in keyof TacToaster & keyof TacToasterAttributes]?: TacToaster[K] } & { [K in keyof TacToaster & keyof TacToasterAttributes as `attr:${K}`]?: TacToasterAttributes[K] } & { [K in keyof TacToaster & keyof TacToasterAttributes as `prop:${K}`]?: TacToaster[K] };
         "tac-toggle": Omit<TacToggle, keyof TacToggleAttributes> & { [K in keyof TacToggle & keyof TacToggleAttributes]?: TacToggle[K] } & { [K in keyof TacToggle & keyof TacToggleAttributes as `attr:${K}`]?: TacToggleAttributes[K] } & { [K in keyof TacToggle & keyof TacToggleAttributes as `prop:${K}`]?: TacToggle[K] };
     }
@@ -422,8 +655,12 @@ declare module "@stencil/core" {
              */
             "site-tools": LocalJSX.IntrinsicElements["site-tools"] & JSXBase.HTMLAttributes<HTMLSiteToolsElement>;
             "tac-button": LocalJSX.IntrinsicElements["tac-button"] & JSXBase.HTMLAttributes<HTMLTacButtonElement>;
+            "tac-grid": LocalJSX.IntrinsicElements["tac-grid"] & JSXBase.HTMLAttributes<HTMLTacGridElement>;
             "tac-icon": LocalJSX.IntrinsicElements["tac-icon"] & JSXBase.HTMLAttributes<HTMLTacIconElement>;
             "tac-mubazir": LocalJSX.IntrinsicElements["tac-mubazir"] & JSXBase.HTMLAttributes<HTMLTacMubazirElement>;
+            "tac-notification": LocalJSX.IntrinsicElements["tac-notification"] & JSXBase.HTMLAttributes<HTMLTacNotificationElement>;
+            "tac-skeleton": LocalJSX.IntrinsicElements["tac-skeleton"] & JSXBase.HTMLAttributes<HTMLTacSkeletonElement>;
+            "tac-table": LocalJSX.IntrinsicElements["tac-table"] & JSXBase.HTMLAttributes<HTMLTacTableElement>;
             "tac-toaster": LocalJSX.IntrinsicElements["tac-toaster"] & JSXBase.HTMLAttributes<HTMLTacToasterElement>;
             "tac-toggle": LocalJSX.IntrinsicElements["tac-toggle"] & JSXBase.HTMLAttributes<HTMLTacToggleElement>;
         }

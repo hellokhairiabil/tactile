@@ -17,6 +17,7 @@ test('the handle narrows the box by keyboard and by drag, and items glide only w
   await expect.poll(columns).toBe(1);
   await expect.poll(glides).toBeGreaterThan(0);
 
+  await handle.evaluate(el => el.scrollIntoView({ block: 'center' })); // out from under the test tools
   const { x, y, width, height } = (await handle.boundingBox())!;
   await page.mouse.move(x + width / 2, y + height / 2);
   await page.mouse.down();

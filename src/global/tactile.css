@@ -106,6 +106,7 @@
    give way to a component's own styles. */
 @layer tactile {
   :host {
+    box-sizing: border-box;
     font-family: var(--tac-font);
     -webkit-tap-highlight-color: transparent;
   }

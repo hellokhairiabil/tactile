@@ -22,6 +22,20 @@ export function knobFor(prop: ApiProp): Knob | undefined {
   return options.length ? { kind: 'choice', prop, options } : { kind: 'text', prop };
 }
 
+/** The value a prop starts with in the demo: what the markup says, or else the default in the code. */
+export function initialOf(prop: ApiProp, html: string, tag: string): Value {
+  const [, attrs = ''] = new RegExp(`<${tag}((?:\\s[^>]*)?)>`).exec(html) ?? [];
+  const [found, , text] = new RegExp(`\\s${prop.attr}(="([^"]*)")?(?=\\s|$)`).exec(attrs) ?? [];
+  const written = found === undefined ? undefined : (text ?? 'true');
+  return parseValue(written ?? prop.default?.replace(/^(['"])(.*)\1$/, '$2') ?? '', prop);
+}
+
+/** Text from an attribute, the address bar or the docs, as the type the prop expects. */
+export function parseValue(text: string, prop: ApiProp): Value {
+  const kind = knobFor(prop)?.kind;
+  return kind === 'switch' ? text === 'true' : kind === 'range' ? Number(text) || 0 : text;
+}
+
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 
 /**

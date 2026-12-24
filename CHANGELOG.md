@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+Data.
+- Table: header menempel saat di-scroll, baris meluncur ke urutan baru, dan menumpuk sendiri kalau sempit atau teksnya besar.
+- Grid: jumlah kolom ikut lebar dan ukuran teks. Geser pegangan kuningnya buat nyoba.
+- Notification: waktunya turun sendiri saat teks membesar.
+- Skeleton: setinggi baris teks aslinya, jadi nggak ada yang loncat.
+- Mubazir: kotak teks yang font-nya sendiri menggarisi frasa mubazir.
+- Playground: pengaturan ikut berubah saat komponennya dimainkan, dan link menyimpan pengaturannya.
+
 ## 0.4.0
 Dari halaman pamer toast jadi design system.
 - Token warna, jarak tekan, dan gerak untuk mode terang dan gelap.

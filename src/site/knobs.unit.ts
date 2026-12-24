@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { ApiProp } from './demo';
-import { knobFor, sampleOf } from './knobs';
+import { initialOf, knobFor, parseValue, sampleOf } from './knobs';
 
 const prop = (values: ApiProp['values'], more: Partial<ApiProp> = {}): ApiProp => ({ name: 'x', attr: 'x', type: '', docs: '', values, ...more });
 
@@ -16,6 +16,18 @@ describe('knobFor', () => {
     expect(knobFor(prop([{ type: '(value: boolean) => Promise<void>' }]))).toBeUndefined();
     expect(knobFor(prop([{ type: 'number' }]))).toBeUndefined();
   });
+});
+
+test('controls start from the markup, then from the default in the code', () => {
+  const size = prop([{ type: 'string', value: 'sm' }, { type: 'string', value: 'md' }], { attr: 'size', default: "'md'" });
+  const open = prop([{ type: 'boolean' }], { attr: 'open', default: 'false' });
+  const gap = prop([{ type: 'number' }], { attr: 'gap', default: '12', min: '0', max: '32' });
+  expect(initialOf(size, '<tac-x></tac-x>', 'tac-x')).toBe('md');
+  expect(initialOf(size, '<b></b><tac-x size="sm" open></tac-x>', 'tac-x')).toBe('sm');
+  expect(initialOf(open, '<tac-x size="sm" open></tac-x>', 'tac-x')).toBe(true);
+  expect(initialOf(open, '<tac-x></tac-x>', 'tac-x')).toBe(false);
+  expect(initialOf(gap, '<tac-x gap="8"></tac-x>', 'tac-x')).toBe(8);
+  expect(parseValue('24', gap)).toBe(24);
 });
 
 describe('sampleOf', () => {
