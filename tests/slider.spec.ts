@@ -41,3 +41,26 @@ test('the keyboard moves it one detent at a time', async ({ page }) => {
   await expect(slider).toHaveValue('25');
   await expect(slider).toHaveAttribute('aria-valuetext', '25\u00a0detik');
 });
+
+// Safari on an iPhone ignores a finger that lands beside the thumb. Events made by a script get no help from any browser.
+test('a finger can start anywhere on the track', async ({ page }) => {
+  const input = page.getByRole('slider', { name: 'Lama lampu hijau pejalan kaki' });
+  const slide = (from: number, to: number) =>
+    input.evaluate(
+      (el, [from, to]) => {
+        const { left, top, width, height } = el.getBoundingClientRect();
+        const finger = (type: string, share: number) =>
+          el.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: 'touch', bubbles: true, clientX: left + width * share, clientY: top + height / 2 }));
+        finger('pointerdown', from);
+        finger('pointermove', to);
+        finger('pointerup', to);
+      },
+      [from, to],
+    );
+  const max = (await input.getAttribute('max'))!;
+  const min = (await input.getAttribute('min'))!;
+  await slide(0.5, 1);
+  await expect(input).toHaveValue(max);
+  await slide(0.5, 0);
+  await expect(input).toHaveValue(min);
+});
