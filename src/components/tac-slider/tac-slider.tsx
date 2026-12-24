@@ -1,0 +1,167 @@
+import { AttachInternals, Component, Element, Event, type EventEmitter, h, Host, Prop } from '@stencil/core';
+import { prefersLessMotion, speedOf, tick } from '../../utils/motion';
+import { frameLoop, Spring } from '../../utils/spring';
+import { detentsOf, fractionOf, snap, withUnit } from './slider-logic';
+
+const MAX_TILT = 12; // degrees
+const TILT_PER_SPEED = 0.025; // degrees per px per second
+
+@Component({ tag: 'tac-slider', styleUrls: ['field.css', 'tac-slider.css'], shadow: { delegatesFocus: true }, formAssociated: true })
+export class TacSlider {
+  @Element() el!: HTMLElement;
+
+  /** Teks di atas slider. */
+  @Prop() label = '';
+
+  /** Nilai paling kecil. */
+  @Prop() min = 0;
+
+  /** Nilai paling besar. */
+  @Prop() max = 100;
+
+  /** Jarak antar nilai. Kalau cuma ada 12 langkah atau kurang, muncul titik-titik detent. */
+  @Prop() step = 1;
+
+  /**
+   * Nilai sekarang.
+   * @min 0
+   * @max 100
+   */
+  @Prop({ mutable: true, reflect: true }) value = 50;
+
+  /** Satuan di belakang angka, misalnya `%` atau `detik`. */
+  @Prop() unit = '';
+
+  /** Nama field saat dikirim lewat form. */
+  @Prop({ reflect: true }) name?: string;
+
+  /** Slider tidak bisa dipakai. */
+  @Prop({ reflect: true }) disabled = false;
+
+  /** Dikirim selama digeser atau diubah lewat keyboard. */
+  @Event() tacChange!: EventEmitter<number>;
+
+  @AttachInternals() internals!: ElementInternals;
+
+  private initial = 0;
+  private input?: HTMLInputElement;
+  private control?: HTMLElement;
+  private bubble?: HTMLElement;
+  private held = false;
+  private lastX = 0;
+  private readonly tilt = new Spring(0, 0, 260, 14);
+  private readonly loop = frameLoop(seconds => this.sway(seconds));
+
+  componentWillLoad() {
+    this.initial = this.value;
+  }
+
+  componentDidRender() {
+    // Set after min, max and step, or the browser would clamp it against the old ones.
+    const shown = String(this.shown);
+    if (this.input && this.input.value !== shown) this.input.value = shown;
+    this.internals.setFormValue(shown);
+  }
+
+  disconnectedCallback() {
+    this.loop.stop();
+    this.letGo();
+  }
+
+  formResetCallback() {
+    this.value = this.initial;
+  }
+
+  private get shown(): number {
+    return snap(Number(this.value), this.min, this.max, this.step);
+  }
+
+  /** Where the thumb is heading, in px along the track. */
+  private get position(): number {
+    return fractionOf(this.shown, this.min, this.max) * (this.control?.clientWidth ?? 0);
+  }
+
+  private sway(seconds: number): boolean {
+    const x = this.position;
+    const speed = (x - this.lastX) / seconds;
+    this.lastX = x;
+    const clamp = (angle: number) => Math.min(MAX_TILT, Math.max(-MAX_TILT, angle));
+    this.tilt.target = this.held ? clamp(-speed * TILT_PER_SPEED) : 0;
+    const moving = this.tilt.step(seconds / speedOf(this.el));
+    this.bubble?.style.setProperty('rotate', `${clamp(this.tilt.value)}deg`);
+    return this.held || moving;
+  }
+
+  private hold() {
+    if (this.disabled) return;
+    this.held = true;
+    this.control?.removeAttribute('data-keys');
+    this.control?.setAttribute('data-held', '');
+    if (prefersLessMotion()) return;
+    this.lastX = this.position;
+    this.loop.start();
+  }
+
+  private letGo() {
+    this.held = false;
+    this.control?.removeAttribute('data-held');
+  }
+
+  private onInput() {
+    const value = Number(this.input!.value);
+    if (value === this.value) return;
+    this.value = value;
+    if (detentsOf(this.min, this.max, this.step)) tick();
+    this.tacChange.emit(value);
+  }
+
+  render() {
+    const { min, max, step, label, unit } = this;
+    const text = withUnit(this.shown, unit);
+    const fraction = fractionOf(this.shown, min, max);
+    const detents = detentsOf(min, max, step);
+    return (
+      <Host>
+        <div class="head">
+          <label class="label" htmlFor="range">
+            {label}
+          </label>
+          <output aria-hidden="true">{text}</output>
+        </div>
+        <div class={{ control: true, detented: detents > 0 }} style={{ '--p': String(fraction) }} ref={el => (this.control = el)}>
+          <input
+            id="range"
+            type="range"
+            min={min}
+            max={max}
+            step={step}
+            disabled={this.disabled}
+            aria-valuetext={text}
+            ref={el => (this.input = el)}
+            onInput={() => this.onInput()}
+            onPointerDown={e => e.button === 0 && this.hold()}
+            onPointerUp={() => this.letGo()}
+            onPointerCancel={() => this.letGo()}
+            onKeyDown={() => this.control?.setAttribute('data-keys', '')}
+            onBlur={() => {
+              this.letGo();
+              this.control?.removeAttribute('data-keys');
+            }}
+          />
+          <span class="track" aria-hidden="true">
+            <span class="fill" />
+          </span>
+          {Array.from({ length: detents ? detents + 1 : 0 }, (_, i) => (
+            <i key={i} class={{ dot: true, passed: i / detents <= fraction }} style={{ '--i': String(i / detents) }} />
+          ))}
+          <span class="rail" aria-hidden="true">
+            <span class="thumb" />
+          </span>
+          <span class="bubble" aria-hidden="true" ref={el => (this.bubble = el)}>
+            {text}
+          </span>
+        </div>
+      </Host>
+    );
+  }
+}
