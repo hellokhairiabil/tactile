@@ -11,8 +11,8 @@ const TYPING_PAUSE_MS = 500;
 type Item = HTMLTacMenuItemElement;
 
 /**
- * @slot trigger - Tombol pembukanya.
- * @slot - Deretan `tac-menu-item`.
+ * @slot trigger - Tombol untuk membuka menu.
+ * @slot - Satu `tac-menu-item` untuk setiap pilihan.
  */
 @Component({ tag: 'tac-menu', styleUrl: 'tac-menu.css', shadow: true })
 export class TacMenu {
@@ -24,10 +24,10 @@ export class TacMenu {
   /** Sisi yang diutamakan. Pindah sendiri kalau ruangnya kurang. */
   @Prop() side: 'top' | 'bottom' = 'bottom';
 
-  /** Sisi mana yang diluruskan dengan tombol. */
+  /** Sisi menu yang disejajarkan dengan tombolnya. */
   @Prop() align: 'start' | 'center' | 'end' = 'start';
 
-  /** Sebuah item dipilih. Isinya `value` item itu. */
+  /** Dikirim saat user memilih item. Isinya `value` item itu. */
   @Event() tacSelect!: EventEmitter<string>;
 
   private panel!: HTMLElement;

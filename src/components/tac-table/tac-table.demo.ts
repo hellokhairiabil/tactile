@@ -11,7 +11,7 @@ const columns: Column[] = [
 ];
 
 const rows: Row[] = [
-  { menu: 'Kopi Susu Tetangga', jenis: 'Kopi', harga: 18000, terjual: 212 },
+  { menu: 'Kopi Susu Senin Pagi', jenis: 'Kopi', harga: 18000, terjual: 212 },
   { menu: 'Kopi Tubruk Pak RT', jenis: 'Kopi', harga: 8000, terjual: 147 },
   { menu: 'Es Kopi Gang Senggol', jenis: 'Kopi', harga: 20000, terjual: 186 },
   { menu: 'Teh Tarik Tanggal Tua', jenis: 'Teh', harga: 10000, terjual: 98 },
@@ -29,7 +29,7 @@ export const demo: Demo = {
   group: 'Data',
   fill: true,
   width: 'full',
-  summary: 'Tap judul kolom untuk mengurutkan, lalu ikuti barisnya pindah.',
+  summary: 'Tap judul kolom untuk mengurutkan, lalu lihat barisnya pindah.',
   html: `<tac-table caption="Warung Kopi Tikungan, minggu ini"></tac-table>
 <script type="module">
   const table = document.querySelector('tac-table');
@@ -37,7 +37,7 @@ export const demo: Demo = {
     { key: 'menu', label: 'Menu', sortable: true },
     { key: 'harga', label: 'Harga (Rp)', sortable: true, align: 'end' },
   ];
-  table.rows = [{ menu: 'Kopi Susu Tetangga', harga: 18000 }];
+  table.rows = [{ menu: 'Kopi Susu Senin Pagi', harga: 18000 }];
 </script>`,
   setup(stage) {
     // A script put in with innerHTML never runs, so the data comes from here.
@@ -47,16 +47,16 @@ export const demo: Demo = {
   },
   notes: [
     {
-      title: 'Header yang benar-benar menempel',
-      text: 'overflow: hidden diam-diam membuat scroll container, jadi sticky berhenti bekerja. Di sini sudut membulatnya pakai overflow: clip.',
+      title: 'Judul kolom tetap menempel',
+      text: 'Judulnya tetap di bagian atas layar selama kamu scroll. Sudut tabelnya dibulatkan dengan overflow clip, karena overflow hidden membuat sticky tidak jalan.',
     },
     {
-      title: 'Barisnya pindah, bukan berkedip',
-      text: 'Tiap baris meluncur dari tempat terakhirnya. Urutkan lagi di tengah jalan, dan dia berbelok dari posisi itu.',
+      title: 'Barisnya terlihat pindah',
+      text: 'Tiap baris bergeser dari posisi lamanya, jadi kamu bisa mengikuti ke mana pindahnya. Kalau diurutkan lagi sebelum selesai, barisnya berbelok dari posisi terakhir.',
     },
     {
-      title: 'Menumpuk dari ukuran teks',
-      text: 'Batasnya 32em dari lebar tabel. Layar sempit atau teks diperbesar sama-sama membuatnya menumpuk, tanpa scroll ke samping.',
+      title: 'Tanpa scroll ke samping',
+      text: 'Kalau lebar tabel kurang dari 32em, kolomnya disusun ke bawah. Karena memakai em, ini juga terjadi saat teks diperbesar.',
     },
   ],
 };

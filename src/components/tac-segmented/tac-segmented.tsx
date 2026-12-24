@@ -32,7 +32,7 @@ export class TacSegmented {
   /** Pilihan tidak bisa diubah. */
   @Prop({ reflect: true }) disabled = false;
 
-  /** Dikirim saat kamu memilih yang lain. */
+  /** Dikirim saat user memilih yang lain. Isinya `value` pilihan itu. */
   @Event() tacChange!: EventEmitter<string>;
 
   @AttachInternals() internals!: ElementInternals;

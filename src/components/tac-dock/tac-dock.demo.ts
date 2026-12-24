@@ -6,7 +6,7 @@ export const demo: Demo = {
   group: 'Icon',
   fill: true,
   width: 'wide',
-  summary: 'Item di sekitar pointer ikut membesar sebelum kamu sampai.',
+  summary: 'Icon membesar mengikuti pointer, atau mengikuti jari di HP.',
   html: `<style data-demo>.stage.fill > tac-dock { width: calc(100% + 2rem); margin-inline: -1rem; }</style>
 <tac-dock aria-label="Menu utama">
   <tac-icon-button icon="house" label="Beranda" pressed></tac-icon-button>
@@ -27,20 +27,20 @@ export const demo: Demo = {
   },
   notes: [
     {
-      title: 'Tetangganya bergerak duluan',
-      text: 'Ukuran setiap item dihitung dari jaraknya ke pointer, mengikuti kurva lonceng. Item sebelah sudah mulai membesar sebelum kamu sampai, jadi arah gerakmu terasa dijawab.',
+      title: 'Item sebelah ikut membesar',
+      text: 'Ukuran tiap item dihitung dari jaraknya ke pointer: makin dekat, makin besar. Item sebelah sudah membesar duluan, jadi pindah ke sana terasa mulus.',
     },
     {
-      title: 'Yang kamu tunjuk tidak kabur',
-      text: 'Saat satu item membesar, yang lain memberi tempat. Titik tepat di bawah pointer tetap diam, dan tidak ada item yang bertumpuk.',
+      title: 'Item tidak lari dari pointer',
+      text: 'Saat satu item membesar, yang lain bergeser memberi tempat. Titik di bawah pointer tetap diam, jadi kliknya tidak meleset.',
     },
     {
       title: 'Geser, baca, lepas',
-      text: 'Layar sentuh tidak punya hover. Jadi geser jari di sepanjang dock, baca label di atas jarimu, lalu lepas di item yang kamu mau. Batal? Jauhkan jari dari dock sebelum melepasnya.',
+      text: 'Layar sentuh tidak punya hover. Jadi geser jari di sepanjang dock, baca labelnya, lalu lepas di item yang kamu mau. Kalau batal, jauhkan jari dari dock sebelum dilepas.',
     },
     {
-      title: 'Diukur saat diam',
-      text: 'Jarak dihitung dari posisi item sebelum membesar. Kalau dari kotak yang sedang membesar, hasilnya memengaruhi hitungan berikutnya dan item-nya bergetar.',
+      title: 'Dihitung dari ukuran awal',
+      text: 'Jarak ke pointer dihitung dari posisi item sebelum membesar. Kalau dihitung dari ukuran yang sedang berubah, item-nya akan bergetar.',
     },
   ],
 };

@@ -5,20 +5,20 @@ export const demo: Demo = {
   name: 'Mubazir',
   group: 'Form',
   fill: true,
-  summary: 'Menggarisi frasa yang mubazir, digambar oleh font-nya sendiri.',
-  html: `<tac-mubazir value="Filmnya sangat bagus sekali. Kita kumpul agar supaya jelas. Ini sangat bagus, sekali lagi."></tac-mubazir>`,
+  summary: 'Kata mubazir otomatis digarisi, langsung oleh font-nya.',
+  html: `<tac-mubazir value="Filmnya sangat bagus sekali. Datang lebih awal agar supaya dapat kursi. Ini sangat bagus, sekali lagi."></tac-mubazir>`,
   notes: [
     {
-      title: 'Bukan JavaScript',
-      text: 'Aturannya ada di dalam file font. Saat font menemukan "agar supaya", hurufnya diganti versi yang bergaris. Ukurannya cuma sekitar 8KB.',
+      title: 'Tanpa JavaScript',
+      text: 'Aturannya ada di dalam file font. Begitu font menemukan “agar supaya”, hurufnya diganti versi yang bergaris. Ukurannya cuma sekitar 8KB.',
     },
     {
-      title: 'Tahu batas kata',
-      text: '"Sangat bagus sekali" digaris, "sangat bagus, sekali lagi" tidak. Coba ketik "agar supaya" atau "adalah merupakan".',
+      title: 'Baru kenal tiga pola',
+      text: 'Polanya “agar supaya”, “adalah merupakan”, dan “sangat … sekali”. Kalimat “sangat bagus, sekali lagi” tidak digarisi, karena ada komanya.',
     },
     {
-      title: 'Cuma untuk ditampilkan',
-      text: 'Halaman tidak tahu kata mana yang digaris, jadi jangan dipakai untuk validasi.',
+      title: 'Cuma untuk tampilan',
+      text: 'Yang tahu kata mana yang mubazir cuma font-nya. Halaman tidak bisa membacanya, jadi jangan dipakai untuk validasi.',
     },
   ],
 };

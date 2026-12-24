@@ -12,17 +12,17 @@ const STILL = 2 * Math.sqrt(STIFFNESS); // damping without any bounce, for taps
 const THROWN = 24; // a little bounce, because someone threw it
 
 /**
- * @slot - Slide-nya. Setiap elemen langsung di dalamnya jadi satu slide.
+ * @slot - Slide-nya. Setiap elemen di dalamnya jadi satu slide.
  */
 @Component({ tag: 'tac-carousel', styleUrls: ['handle.css', 'tac-carousel.css'], shadow: true })
 export class TacCarousel {
   @Element() el!: HTMLElement;
 
-  /** Nama deretan gambarnya, dibacakan oleh screen reader. */
+  /** Nama carousel untuk screen reader. */
   @Prop() label = 'Galeri';
 
   /**
-   * Seberapa banyak slide berikutnya mengintip di tepi. Isi 0 untuk mematikannya.
+   * Seberapa banyak slide berikutnya terlihat di tepi. Isi 0 untuk mematikannya.
    * @min 0
    * @max 64
    * @step 4
@@ -38,7 +38,7 @@ export class TacCarousel {
    */
   @Prop() gap = 12;
 
-  /** Dikirim saat slide lain sampai di posisi utama. Isinya urutan slide itu, mulai dari 0. */
+  /** Dikirim saat slide aktif berganti, juga selagi masih di-scroll. Isinya index slide itu, mulai dari 0. */
   @Event() tacChange!: EventEmitter<number>;
 
   @State() private index = 0;
@@ -249,7 +249,7 @@ export class TacCarousel {
           class="track hit"
           role="slider"
           tabindex="0"
-          aria-label="Posisi gambar"
+          aria-label="Posisi slide"
           aria-valuemin="1"
           aria-valuemax={stops.length}
           aria-valuenow={index + 1}

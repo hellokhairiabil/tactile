@@ -7,7 +7,7 @@ export const demo: Demo = {
   name: 'Skeleton',
   group: 'Data',
   fill: true,
-  summary: 'Menahan tempat selagi isinya dimuat, supaya tidak ada yang loncat.',
+  summary: 'Menyiapkan tempat selagi isinya dimuat, supaya halaman tidak loncat.',
   html: `<article class="news">
   <tac-skeleton lines="4">
     <b>Kerja bakti hari Minggu</b><br />
@@ -48,15 +48,15 @@ export const demo: Demo = {
   notes: [
     {
       title: 'Setinggi baris aslinya',
-      text: 'Tiap garis setinggi 1lh, satu baris teks di sekitarnya. Teks diperbesar pun placeholder ikut pas.',
+      text: 'Tiap garis tingginya 1lh, sama dengan satu baris teks di sekitarnya. Kalau teks diperbesar, skeleton-nya ikut pas.',
     },
     {
-      title: 'Yang cepat tidak berkedip',
-      text: 'Kalau selesai sebelum 150ms, placeholder tidak muncul sama sekali.',
+      title: 'Tidak berkedip kalau cepat',
+      text: 'Kalau isinya siap sebelum 150ms, skeleton tidak muncul sama sekali. Kedipan sesaat lebih mengganggu daripada jeda pendek.',
     },
     {
-      title: 'Kilaunya kompak',
-      text: 'Semua animasi dimulai dari titik waktu yang sama, jadi beberapa skeleton bergerak bareng walau munculnya tidak bersamaan.',
+      title: 'Kilaunya bergerak bareng',
+      text: 'Semua animasinya dihitung dari waktu mulai yang sama. Jadi beberapa skeleton tetap kompak walau munculnya tidak bersamaan.',
     },
   ],
 };

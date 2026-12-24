@@ -54,7 +54,7 @@ export class TacStepper {
   /** Stepper tidak bisa dipakai. */
   @Prop({ reflect: true }) disabled = false;
 
-  /** Dikirim setiap angkanya kamu ubah. */
+  /** Dikirim setiap user mengubah angkanya. */
   @Event() tacChange!: EventEmitter<number>;
 
   @AttachInternals() internals!: ElementInternals;

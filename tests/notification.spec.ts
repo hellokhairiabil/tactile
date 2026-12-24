@@ -8,7 +8,7 @@ test('tapping the message marks it read once, and focus stays for the keyboard',
   });
   await row.getByText('Malam ini').click({ force: true }); // the stretched button lies over the text on purpose
   await expect(row).not.toHaveAttribute('unread');
-  const button = row.getByRole('button', { name: 'Badminton pindah jam' });
+  const button = row.getByRole('button', { name: 'Futsal pindah jam' });
   await button.press('Enter');
   await expect(button).toBeFocused();
   await expect(row).toHaveAttribute('data-changes', '1');

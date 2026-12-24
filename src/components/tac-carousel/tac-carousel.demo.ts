@@ -16,7 +16,7 @@ export const demo: Demo = {
   group: 'Layout',
   fill: true,
   width: 'wide',
-  summary: 'Slide berikutnya mengintip sedikit, jadi kamu tahu masih ada lanjutannya.',
+  summary: 'Slide berikutnya terlihat sedikit di tepi, jadi kamu tahu masih ada lanjutannya.',
   html: `<tac-carousel label="Satu trotoar dari pagi sampai malam">
 ${scenes
   .map(slide)
@@ -28,20 +28,20 @@ ${scenes
   files,
   notes: [
     {
-      title: 'Potongan kartu jadi petunjuk',
-      text: 'Kartu yang terpotong di tepi memberi tahu bahwa masih ada lanjutannya, tanpa panah atau tulisan. Coba geser peek ke 0 di pengaturan: kartunya jadi terlihat seperti satu gambar yang berdiri sendiri.',
+      title: 'Sengaja terpotong',
+      text: 'Slide yang terpotong di tepi jadi petunjuk bahwa masih ada lanjutannya, tanpa panah atau teks. Coba ubah peek ke 0 di pengaturan, dan petunjuknya hilang.',
     },
     {
-      title: 'Scroll-nya milik browser',
-      text: 'Di layar sentuh ini scroll biasa dengan scroll snap, jadi rasanya sama dengan aplikasi lain di HP kamu. JavaScript baru ikut bekerja untuk mouse dan pegangan kuning.',
+      title: 'Scroll-nya bawaan browser',
+      text: 'Di layar sentuh ini scroll biasa dengan scroll snap, jadi rasanya sama seperti aplikasi lain di HP. JavaScript cuma dipakai untuk mouse, keyboard, dan pegangan kuning.',
     },
     {
       title: 'Satu pegangan, bukan deretan titik',
-      text: 'Titik kecil susah ditekan dan tidak bisa digeser. Pegangan ini selalu ikut posisi scroll, dan bisa kamu tarik untuk melewati banyak gambar sekaligus.',
+      text: 'Titik kecil susah di-tap dan tidak bisa digeser. Pegangan ini selalu menunjukkan posisi slide, dan bisa digeser untuk melewati banyak slide sekaligus.',
     },
     {
-      title: 'Lemparan pendek tetap dihitung',
-      text: 'Saat mouse dilepas, kecepatannya diteruskan ke gerakan berikutnya. Geseran cepat yang cuma sedikit tetap pindah satu kartu, dan tidak pernah dianggap klik.',
+      title: 'Swipe pendek sudah cukup',
+      text: 'Dengan mouse pun, swipe pendek yang cepat langsung pindah slide. Link di dalam slide tidak ikut terbuka setelah digeser.',
     },
   ],
 };

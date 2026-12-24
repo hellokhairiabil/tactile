@@ -5,7 +5,7 @@ export const demo: Demo = {
   name: 'Accordion',
   group: 'Layout',
   fill: true,
-  summary: 'Buka satu, yang lain menutup, dan header yang kamu tap tetap di tempatnya.',
+  summary: 'Buka satu, yang lain menutup sendiri.',
   html: `<tac-accordion>
   <tac-accordion-item heading="Kenapa ada ubin kuning di trotoar?" open>
     <p>Itu jalur pemandu untuk tunanetra. Ubin bergaris artinya jalan terus, ubin bertitik artinya berhenti atau waspada. Jangan berdiri atau parkir di atasnya, ya.</p>
@@ -27,20 +27,20 @@ export const demo: Demo = {
   },
   notes: [
     {
-      title: 'Header yang kamu tap tidak lari',
-      text: 'Kalau jawaban di atasnya menutup, halaman ikut digeser sebanyak tinggi yang hilang. Header yang baru kamu tap tetap ada di bawah jarimu.',
+      title: 'Judulnya tidak lari dari jari',
+      text: 'Kalau item di atasnya menutup, halaman ikut di-scroll supaya judul yang kamu tap tetap di tempatnya. Kecuali halamannya sudah mentok di atas.',
     },
     {
       title: 'Yang tertutup tetap bisa dicari',
-      text: 'Ctrl+F menemukan kata di dalam jawaban yang tertutup, lalu item-nya terbuka sendiri. Di browser yang belum mendukung, isinya tersembunyi seperti biasa.',
+      text: 'Cari kata lewat Ctrl+F, dan item yang isinya cocok terbuka sendiri. Di browser yang belum mendukung, isinya cuma tersembunyi seperti biasa.',
     },
     {
-      title: 'Berbalik tanpa lompat',
-      text: 'Tingginya bergerak dari 0fr ke 1fr di CSS grid, tanpa diukur JavaScript. Tap lagi di tengah jalan dan gerakannya berbalik dari posisi terakhir.',
+      title: 'Berbalik tanpa loncat',
+      text: 'Tap lagi sebelum animasinya selesai, dan gerakannya berbalik dari posisi terakhir. Tingginya diatur CSS grid dari 0fr ke 1fr, jadi tidak perlu diukur JavaScript.',
     },
     {
       title: 'Tombolnya tetap tertekan',
-      text: 'Selama terbuka, tombol kuningnya turun seperti sakelar yang terkunci. Plus jadi minus karena satu garisnya menyusut, jadi keadaannya terbaca tanpa bergantung pada warna.',
+      text: 'Selama item terbuka, tombol kuningnya tetap turun dan tanda plusnya jadi minus. Statusnya terbaca tanpa bergantung pada warna.',
     },
   ],
 };

@@ -20,13 +20,13 @@ export class TacTable {
   /** Isi tabel, satu object per baris. Diisi lewat JavaScript. */
   @Prop() rows: Row[] = [];
 
-  /** Judul tabel yang terlihat. */
+  /** Judul di atas tabel. */
   @Prop() caption = '';
 
   /** Urutan sekarang: `harga` naik, `-harga` turun, kosong berarti urutan asli. */
   @Prop({ mutable: true, reflect: true }) sort = '';
 
-  /** Dikirim saat urutannya diganti lewat header. */
+  /** Dikirim saat user mengurutkan lewat judul kolom. Isinya nilai `sort` yang baru. */
   @Event() tacSort!: EventEmitter<string>;
 
   @Element() el!: HTMLElement;

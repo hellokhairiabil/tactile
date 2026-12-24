@@ -5,7 +5,7 @@ export const demo: Demo = {
   name: 'Checkbox',
   group: 'Form',
   fill: true,
-  summary: 'Centang yang digambar sekali jalan, dan bisa ditarik lagi.',
+  summary: 'Centangnya digambar dalam satu goresan. Tap lagi, goresannya mundur.',
   html: `<div role="group" aria-label="Bawaan kalau hujan">
   <tac-checkbox label="Semua" indeterminate></tac-checkbox>
   <div style="padding-inline-start: 2.25rem">
@@ -29,16 +29,16 @@ export const demo: Demo = {
   },
   notes: [
     {
-      title: 'Garis yang menekuk jadi centang',
-      text: 'Tanda "sebagian" dan centang punya tiga titik yang sama, jadi yang satu bisa menekuk jadi yang lain tanpa ganti gambar.',
+      title: 'Garis menekuk jadi centang',
+      text: 'Garis “sebagian dicentang” dan tanda centang sama-sama punya tiga titik. Jadi yang satu bisa menekuk jadi yang lain, tanpa ganti gambar.',
     },
     {
-      title: 'Bisa dibatalkan di tengah jalan',
-      text: 'Tap dua kali cepat dan goresannya berbalik dari posisi terakhir. Lewat keyboard, hasilnya langsung muncul tanpa animasi.',
+      title: 'Bisa dibalik kapan saja',
+      text: 'Tap dua kali dengan cepat, dan goresannya berbalik dari posisi terakhir. Lewat keyboard, hasilnya langsung muncul tanpa animasi.',
     },
     {
-      title: 'Satu baris penuh bisa ditekan',
-      text: 'Kamu tidak perlu membidik kotaknya. Teks panjang turun ke baris baru dan kotaknya tetap sejajar dengan baris pertama.',
+      title: 'Satu baris bisa di-tap',
+      text: 'Tidak harus tepat di kotaknya. Kalau teksnya lebih dari satu baris, kotaknya tetap sejajar dengan baris pertama.',
     },
   ],
 };

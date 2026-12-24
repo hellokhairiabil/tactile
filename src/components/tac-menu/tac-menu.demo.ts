@@ -7,7 +7,7 @@ export const demo: Demo = {
   fill: true,
   summary: 'Tekan, geser ke pilihan, lepas. Atau tap seperti biasa.',
   html: `<div style="overflow: hidden; opacity: 0.99; padding: 1rem; border-radius: var(--tac-radius-l); background: var(--tac-layer-2)">
-  <p style="margin: 0 0 0.75rem; overflow-wrap: anywhere">Kuitansi kos Desember.pdf</p>
+  <p style="margin: 0 0 0.75rem; overflow-wrap: anywhere">Kuitansi kos Juni.pdf</p>
   <tac-menu label="Aksi file">
     <tac-button slot="trigger" variant="secondary">Aksi</tac-button>
     <tac-menu-item icon="pencil" value="Ubah nama">Ubah nama…</tac-menu-item>
@@ -26,16 +26,16 @@ export const demo: Demo = {
   },
   notes: [
     {
-      title: 'z-index-nya tidak kurang, cuma terjebak',
-      text: 'Card ini memakai opacity 0.99 dan overflow hidden, yang biasanya mengurung dropdown. Menunya tetap utuh karena dirender di top layer.',
+      title: 'Tidak terpotong card',
+      text: 'Card di demo ini memakai overflow hidden dan opacity 0.99, yang biasanya membuat dropdown terpotong atau tertutup. Menunya tetap utuh karena tampil di top layer.',
     },
     {
-      title: 'Animasinya ikut terbalik',
-      text: 'Scroll sampai tombolnya dekat tepi bawah, lalu buka lagi. Menu muncul ke atas dan tetap tumbuh dari tombolnya.',
+      title: 'Arahnya menyesuaikan ruang',
+      text: 'Kalau ruang di bawah kurang, menu terbuka ke atas dan tetap membesar dari tombolnya. Jadi pilihannya tidak tertutup tepi layar.',
     },
     {
       title: 'Tidak perlu menunggu animasi',
-      text: 'Buka lalu langsung tutup, menu berbalik dari posisinya saat itu. Lewat keyboard, menu muncul tanpa animasi.',
+      text: 'Kalau ditutup sebelum selesai terbuka, gerakannya berbalik dari posisi terakhir. Lewat keyboard, menu langsung muncul tanpa animasi.',
     },
   ],
 };

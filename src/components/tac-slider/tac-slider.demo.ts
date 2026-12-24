@@ -5,21 +5,21 @@ export const demo: Demo = {
   name: 'Slider',
   group: 'Form',
   fill: true,
-  summary: 'Geser, dan angkanya ikut di atas jari kamu.',
-  html: `<tac-slider label="Volume bunyi penyeberangan" value="65" unit="%"></tac-slider>
+  summary: 'Selama digeser, angkanya ikut di atas jari.',
+  html: `<tac-slider label="Volume pengumuman halte" value="65" unit="%"></tac-slider>
 <tac-slider label="Lama lampu hijau pejalan kaki" min="10" max="40" step="5" value="20" unit="detik"></tac-slider>`,
   notes: [
     {
-      title: 'Angkanya miring sesuai kecepatan',
-      text: 'Makin cepat digeser, makin miring. Begitu jari berhenti, dia tegak lagi. Di ujung track pun tidak pernah keluar dari komponen.',
+      title: 'Miring sesuai kecepatan',
+      text: 'Makin cepat digeser, angkanya makin miring, lalu tegak lagi begitu berhenti. Di ujung pun angkanya tidak keluar dari slider.',
     },
     {
-      title: 'Detent kalau pilihannya sedikit',
-      text: 'Sampai 12 langkah, thumb meluncur pendek dari titik ke titik dengan getaran kecil. Lebih dari itu, dia menempel persis di bawah jari.',
+      title: 'Ada titik kalau langkahnya sedikit',
+      text: 'Dengan 12 langkah atau kurang, pegangannya pindah dari titik ke titik, disertai getaran kecil di Android. Kalau lebih, pegangannya persis mengikuti jari.',
     },
     {
       title: 'Aslinya tetap input range',
-      text: 'Keyboard, touch, dan screen reader pakai perilaku bawaan browser. Yang kamu lihat cuma digambar di atasnya, dengan lebar thumb yang sama supaya ujungnya pas.',
+      text: 'Keyboard, sentuhan, dan screen reader tetap ditangani input bawaan browser. Yang diganti cuma tampilannya.',
     },
   ],
 };

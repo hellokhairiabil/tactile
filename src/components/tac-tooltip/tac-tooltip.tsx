@@ -12,7 +12,7 @@ let visible: TacTooltip | undefined;
 let warmUntil = 0;
 
 /**
- * @slot - Elemen pemicunya, misalnya `tac-button`.
+ * @slot - Elemen yang diberi tooltip, misalnya `tac-button`.
  */
 @Component({ tag: 'tac-tooltip', styleUrl: 'tac-tooltip.css', shadow: true })
 export class TacTooltip {

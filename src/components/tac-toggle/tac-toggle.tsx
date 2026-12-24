@@ -8,22 +8,22 @@ const DRAG_SLOP = 4;
 
 @Component({ tag: 'tac-toggle', styleUrl: 'tac-toggle.css', shadow: { delegatesFocus: true }, formAssociated: true })
 export class TacToggle {
-  /** Teks di sebelah switch. */
+  /** Teks di sebelah toggle. */
   @Prop() label = '';
 
-  /** Posisi switch. */
+  /** Sedang menyala. */
   @Prop({ mutable: true, reflect: true }) checked = false;
 
-  /** Switch tidak bisa dipakai. */
+  /** Toggle tidak bisa dipakai. */
   @Prop({ reflect: true }) disabled = false;
 
   /** Nama field saat dikirim lewat form. */
   @Prop({ reflect: true }) name?: string;
 
-  /** Menyimpan nilai baru, misalnya ke server. Kalau gagal (reject), switch-nya balik sendiri. */
+  /** Function untuk menyimpan nilai baru, misalnya ke server. Kalau promise-nya reject, toggle balik sendiri. */
   @Prop() save?: (value: boolean) => Promise<void>;
 
-  /** Dikirim setiap posisinya berubah, termasuk saat balik karena gagal disimpan. */
+  /** Dikirim setiap user mengubah posisinya, dan saat toggle balik karena gagal disimpan. */
   @Event() tacChange!: EventEmitter<boolean>;
 
   @AttachInternals() internals!: ElementInternals;

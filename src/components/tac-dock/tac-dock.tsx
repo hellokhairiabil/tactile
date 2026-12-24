@@ -18,7 +18,7 @@ export class TacDock {
   @Element() el!: HTMLElement;
 
   /**
-   * Seberapa besar item yang ada di bawah pointer.
+   * Ukuran item yang ada di bawah pointer. 1 berarti tidak membesar.
    * @min 1
    * @max 2
    * @step 0.05

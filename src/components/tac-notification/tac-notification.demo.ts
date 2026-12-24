@@ -5,13 +5,13 @@ export const demo: Demo = {
   name: 'Notification',
   group: 'Data',
   fill: true,
-  summary: 'Satu baris kotak masuk yang menata ulang diri saat teksnya membesar.',
+  summary: 'Satu tap menandai terbaca, dan layout menyesuaikan ukuran teks.',
   html: `<tac-notification heading="Paket di pos satpam" time="10.42" unread>
   <tac-icon slot="icon" name="house"></tac-icon>
-  Dititip Pak Darto, kardus cokelat atas namamu.
-  <tac-button slot="actions" variant="secondary" size="sm">Sudah kuambil</tac-button>
+  Kardus cokelat atas namamu, dititip ke Pak Darto.
+  <tac-button slot="actions" variant="secondary" size="sm">Sudah diambil</tac-button>
 </tac-notification>
-<tac-notification heading="Badminton pindah jam" time="08.15" unread>
+<tac-notification heading="Futsal pindah jam" time="08.15" unread>
   <tac-icon slot="icon" name="calendar"></tac-icon>
   Malam ini mulai 19.30 di GOR RW 05, bukan 19.00.
 </tac-notification>
@@ -30,16 +30,16 @@ export const demo: Demo = {
   },
   notes: [
     {
-      title: 'Waktunya turun sendiri',
-      text: 'Coba tombol Teks di bawah. Begitu pesannya butuh tempat, jam pindah ke bawah, padahal lebar layarnya tidak berubah.',
+      title: 'Jamnya pindah sendiri',
+      text: 'Perbesar teks lewat tombol Teks di bawah. Begitu tempatnya kurang, jam pindah ke bawah pesan, padahal lebar layarnya tidak berubah.',
     },
     {
-      title: 'Satu baris, satu target',
-      text: 'Tap di mana saja menandai terbaca. Tombol di dalamnya tetap punya target sendiri dan tidak ikut memicu baris.',
+      title: 'Bisa di-tap di mana saja',
+      text: 'Tap bagian mana pun untuk menandai terbaca. Tombol di dalamnya punya area tap sendiri, jadi tidak saling mengganggu.',
     },
     {
       title: 'Fokus tidak hilang',
-      text: 'Setelah terbaca, tombolnya tetap ada untuk keyboard dan screen reader, cuma ditandai tidak aktif.',
+      text: 'Untuk user keyboard dan screen reader, posisinya tidak loncat setelah notifikasi ditandai terbaca. Tombolnya cuma ditandai nonaktif, bukan dihilangkan.',
     },
   ],
 };

@@ -36,16 +36,16 @@ export const demo: Demo = {
   },
   notes: [
     {
-      title: 'Yang dibesarkan area tap-nya',
-      text: 'Jempol jarang mendarat tepat di icon 20px, biasanya di dekatnya. Yang menangkap tap adalah kotak 44px di sekelilingnya. Nyalakan Area tap di bawah untuk melihatnya.',
+      title: 'Yang besar area tap-nya',
+      text: 'Icon 20px terlalu kecil untuk jempol. Jadi yang menerima tap adalah kotak 44px di sekelilingnya. Nyalakan Area tap di bawah untuk melihatnya.',
     },
     {
-      title: 'Rapat tanpa rebutan',
-      text: 'Kotak 44px itu ikut dihitung di layout. Tombol bisa berjajar rapat dan areanya tetap tidak bertumpuk, jadi tap di antara dua icon tidak salah sasaran.',
+      title: 'Rapat tanpa tumpang tindih',
+      text: 'Kotak 44px itu ikut dihitung di layout. Tombolnya bisa berjajar rapat, tapi tap di antara dua icon tidak salah sasaran.',
     },
     {
       title: 'Aktif tidak cuma soal warna',
-      text: 'Hati, bookmark, dan lonceng ikut terisi saat aktif. Statusnya tetap kelihatan buat yang sulit membedakan warna.',
+      text: 'Icon hati, bookmark, dan lonceng terisi penuh saat aktif. Jadi statusnya tetap terlihat oleh orang yang sulit membedakan warna.',
     },
   ],
 };
