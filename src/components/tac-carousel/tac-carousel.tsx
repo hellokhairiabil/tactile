@@ -1,6 +1,6 @@
 import { Component, Element, Event, type EventEmitter, h, Prop, State } from '@stencil/core';
 import { prefersLessMotion, speedOf, tick } from '../../utils/motion';
-import { followPointer } from '../../utils/pointer';
+import { followPointer, landedOnDraggable } from '../../utils/pointer';
 import { frameLoop, Spring } from '../../utils/spring';
 import { landing, nearest, positionText, restingPoints } from './carousel-logic';
 
@@ -62,7 +62,9 @@ export class TacCarousel {
   });
 
   connectedCallback() {
-    if (this.view) this.observe();
+    if (!this.view) return;
+    this.observe();
+    if (this.view.hasAttribute('data-moving')) this.loop.start(); // it was moved in the page, halfway through
   }
 
   disconnectedCallback() {
@@ -161,7 +163,7 @@ export class TacCarousel {
   }
 
   private onSlidePress(event: PointerEvent) {
-    if (this.held || event.button !== 0) return;
+    if (this.held || event.button !== 0 || landedOnDraggable(event)) return;
     this.dragged = false;
     if (this.view.hasAttribute('data-moving')) {
       this.dragged = true; // catching it is not a click

@@ -62,6 +62,7 @@ export class TacDialog {
   disconnectedCallback() {
     this.loop.stop();
     if (this.locked) lockPage((this.locked = false));
+    this.dialog?.close(); // the browser no longer treats it as modal, so an open one has to be opened again
   }
 
   /** Membuka dialog. */

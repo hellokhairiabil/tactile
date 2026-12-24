@@ -75,6 +75,9 @@ export class TacToaster {
     document.removeEventListener('pointerdown', this.onOutsidePointerDown);
     this.timers.forEach(timer => timer.stop());
     this.timers.clear();
+    this.toasts = []; // without a timer they would never leave
+    this.leaving = new Set();
+    this.drag = undefined;
   }
 
   componentDidRender() {

@@ -111,8 +111,9 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Every component sets its own display, so without !important the attribute would do nothing. */
   :host([hidden]) {
-    display: none;
+    display: none !important;
   }
 
   :host *,

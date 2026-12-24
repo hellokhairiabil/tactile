@@ -50,6 +50,10 @@ export class TacFold {
     this.fold.jump(Number(this.folded));
   }
 
+  connectedCallback() {
+    if (this.root) this.loop.start(); // it was moved in the page, maybe halfway through
+  }
+
   disconnectedCallback() {
     this.loop.stop();
   }

@@ -26,9 +26,12 @@ export class TacSkeleton {
   private ready = false; // whether the content has ever been there to see
   private covering = false; // the placeholder lies over existing content instead of taking its own room
 
+  connectedCallback() {
+    if (this.loading) this.wait();
+  }
+
   componentWillLoad() {
     this.ready = !this.loading;
-    if (this.loading) this.wait();
   }
 
   @Watch('loading')

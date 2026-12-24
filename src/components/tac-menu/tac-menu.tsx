@@ -68,7 +68,7 @@ export class TacMenu {
   }
 
   private show(instant: boolean) {
-    clearTimeout(this.closing);
+    this.stopClosing();
     this.items.forEach(item => item.removeAttribute('data-chosen'));
     this.open = true;
     this.control?.setAttribute('aria-expanded', 'true');
@@ -81,8 +81,13 @@ export class TacMenu {
     addEventListener('resize', this.onViewport);
   }
 
-  private close(returnFocus: boolean, instant = false) {
+  private stopClosing() {
     clearTimeout(this.closing);
+    this.closing = 0;
+  }
+
+  private close(returnFocus: boolean, instant = false) {
+    this.stopClosing();
     if (!this.open) return;
     this.open = false;
     this.control?.setAttribute('aria-expanded', 'false');
@@ -120,14 +125,13 @@ export class TacMenu {
   }
 
   private choose(item: Item, instant: boolean) {
-    if (item.disabled) return;
+    if (item.disabled || this.closing) return; // a double click is still one choice
     tick();
     this.tacSelect.emit(item.value ?? item.textContent!.trim());
     if (instant) return this.close(true, true);
     item.removeAttribute('data-chosen');
     void item.offsetWidth; // lets the blink start over
     item.setAttribute('data-chosen', '');
-    clearTimeout(this.closing);
     this.closing = window.setTimeout(() => this.close(true), FLASH_MS * speedOf(this.el));
   }
 
