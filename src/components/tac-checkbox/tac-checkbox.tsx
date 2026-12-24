@@ -1,4 +1,4 @@
-import { AttachInternals, Component, Element, Event, type EventEmitter, h, Host, Prop } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, type EventEmitter, h, Host, Prop, State } from '@stencil/core';
 import { prefersLessMotion, speedOf, tick } from '../../utils/motion';
 import { frameLoop, Spring } from '../../utils/spring';
 
@@ -6,7 +6,7 @@ import { frameLoop, Spring } from '../../utils/spring';
 const DASH = [6, 12, 12, 12, 18, 12];
 const CHECK = [5.5, 12.5, 10, 17, 18.5, 7.5];
 
-@Component({ tag: 'tac-checkbox', styleUrl: 'tac-checkbox.css', shadow: { delegatesFocus: true }, formAssociated: true })
+@Component({ tag: 'tac-checkbox', styleUrls: ['../tac-slider/field.css', 'tac-checkbox.css'], shadow: { delegatesFocus: true }, formAssociated: true })
 export class TacCheckbox {
   @Element() el!: HTMLElement;
 
@@ -32,6 +32,8 @@ export class TacCheckbox {
   @Event() tacChange!: EventEmitter<boolean>;
 
   @AttachInternals() internals!: ElementInternals;
+
+  @State() private blocked = false; // by a <fieldset disabled> around it
 
   private initial = { checked: false, indeterminate: false };
   private input?: HTMLInputElement;
@@ -59,12 +61,20 @@ export class TacCheckbox {
     this.draw();
   }
 
+  connectedCallback() {
+    if (this.mark) this.loop.start(); // it was moved in the page, maybe halfway through
+  }
+
   disconnectedCallback() {
     this.loop.stop();
   }
 
   formResetCallback() {
     Object.assign(this, this.initial);
+  }
+
+  formDisabledCallback(disabled: boolean) {
+    this.blocked = disabled;
   }
 
   private submitValue() {
@@ -111,7 +121,7 @@ export class TacCheckbox {
         <label class="hit">
           <input
             type="checkbox"
-            disabled={this.disabled}
+            disabled={this.disabled || this.blocked}
             ref={el => (this.input = el)}
             // The keyboard is instant.
             onKeyDown={e => (this.instant = e.key === ' ')}

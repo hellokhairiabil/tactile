@@ -33,10 +33,11 @@ export class SiteDetail {
   private initial: Record<string, Value> = {};
   private target?: Target;
   private copyTimer = 0;
-  private follow = new MutationObserver(() => {
+  private sync = () => {
     const now = Object.fromEntries(Object.keys(this.initial).map(name => [name, this.target![name] ?? '']));
     if (Object.keys(now).some(name => now[name] !== this.values[name])) this.values = now;
-  });
+  };
+  private follow = new MutationObserver(this.sync);
 
   async componentDidLoad() {
     const api = (await loadApis())[this.demo.tag];
@@ -50,6 +51,7 @@ export class SiteDetail {
     for (const prop of knobs) if (query.has(prop.name)) this.set(prop.name, parseValue(query.get(prop.name)!, prop));
     // Playing with the component itself moves its controls too.
     this.follow.observe(this.target!, { attributes: true });
+    this.target!.addEventListener('tacChange', this.sync); // typed text is not written to an attribute
   }
 
   disconnectedCallback() {

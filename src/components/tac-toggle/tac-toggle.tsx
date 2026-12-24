@@ -29,6 +29,7 @@ export class TacToggle {
   @AttachInternals() internals!: ElementInternals;
 
   @State() private version = 0;
+  @State() private blocked = false; // by a <fieldset disabled> around it
 
   private model!: OptimisticSwitch;
   private initial = false;
@@ -47,7 +48,12 @@ export class TacToggle {
   }
 
   formResetCallback() {
+    this.checked = this.initial; // first, so it doesn't count as a change by a person
     this.model.reset(this.initial);
+  }
+
+  formDisabledCallback(disabled: boolean) {
+    this.blocked = disabled;
   }
 
   private sync() {
@@ -67,7 +73,7 @@ export class TacToggle {
 
   private onPointerDown(event: PointerEvent) {
     this.dragged = false;
-    if (this.dragging || this.disabled || event.button !== 0) return;
+    if (this.dragging || this.disabled || this.blocked || event.button !== 0) return;
     this.dragging = true;
     const button = event.currentTarget as HTMLElement;
     let moved = false;
@@ -104,7 +110,7 @@ export class TacToggle {
           type="button"
           role="switch"
           class="hit"
-          disabled={this.disabled}
+          disabled={this.disabled || this.blocked}
           aria-checked={value ? 'true' : 'false'}
           aria-busy={pending ? 'true' : 'false'}
           onClick={e => this.onClick(e)}

@@ -33,7 +33,7 @@ test('keeps the caret in place while formatting rupiah', async ({ page }) => {
   expect(await field()).toBe('1|.200.000');
   await price.fill('Rp 1.500.000,00');
   await expect(price).toHaveValue('1.500.000');
-  await expect(page.locator('tac-input').first()).toHaveAttribute('value', '1500000');
+  await expect(page.locator('tac-input').first()).toHaveJSProperty('value', '1500000');
   await expect(page.locator('site-stage [role=status]')).toContainText('harga=1500000');
 });
 

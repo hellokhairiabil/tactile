@@ -1,4 +1,4 @@
-import { AttachInternals, Component, Element, Event, type EventEmitter, h, Host, Prop } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, type EventEmitter, h, Host, Prop, State } from '@stencil/core';
 import { prefersLessMotion, speedOf, tick } from '../../utils/motion';
 import { followPointer, type Release } from '../../utils/pointer';
 import { frameLoop, Spring } from '../../utils/spring';
@@ -36,6 +36,8 @@ export class TacSegmented {
   @Event() tacChange!: EventEmitter<string>;
 
   @AttachInternals() internals!: ElementInternals;
+
+  @State() private blocked = false; // by a <fieldset disabled> around it
 
   private initial = '';
   private track?: HTMLElement;
@@ -75,6 +77,7 @@ export class TacSegmented {
 
   connectedCallback() {
     this.observe();
+    if (this.placed) this.loop.start(); // it was moved in the page, maybe halfway through
   }
 
   disconnectedCallback() {
@@ -84,6 +87,10 @@ export class TacSegmented {
 
   formResetCallback() {
     this.value = this.initial;
+  }
+
+  formDisabledCallback(disabled: boolean) {
+    this.blocked = disabled;
   }
 
   private observe() {
@@ -163,7 +170,7 @@ export class TacSegmented {
     const start = items.findIndex(o => o.value === this.value);
     const label = (event.target as HTMLElement).closest('label');
     // Only the thumb can be picked up. The other options are a plain tap.
-    if (this.dragging || this.disabled || event.button !== 0 || start < 0 || !label?.hasAttribute('data-checked')) return;
+    if (this.dragging || this.disabled || this.blocked || event.button !== 0 || start < 0 || !label?.hasAttribute('data-checked')) return;
 
     const axis = this.track!.classList.contains('stacked') ? 'y' : 'x';
     const rects = this.rects();
@@ -221,7 +228,7 @@ export class TacSegmented {
                 name="option"
                 value={option.value}
                 checked={option.value === this.value}
-                disabled={this.disabled}
+                disabled={this.disabled || this.blocked}
                 onChange={() => this.choose(option.value)}
               />
               <span>{option.label}</span>

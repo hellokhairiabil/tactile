@@ -23,6 +23,11 @@ textarea {
   resize: vertical;
 }
 
+textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 :host([marked]) textarea {
   font-feature-settings: 'calt' 1;
 }

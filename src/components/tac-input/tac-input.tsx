@@ -15,7 +15,7 @@ export class TacInput {
   @Prop() label = '';
 
   /** Isinya. Dengan `format="rupiah"`, angka polosnya saja. */
-  @Prop({ mutable: true, reflect: true }) value = '';
+  @Prop({ mutable: true }) value = ''; // not reflected, or a password would end up in the page's HTML
 
   /** Jenis isian. */
   @Prop() type: 'text' | 'email' | 'password' | 'search' = 'text';
@@ -54,6 +54,7 @@ export class TacInput {
 
   @State() private complaining = false;
   @State() private revealed = false;
+  @State() private blocked = false; // by a <fieldset disabled> around it
 
   private initial = '';
   private input?: HTMLInputElement;
@@ -89,6 +90,10 @@ export class TacInput {
     this.value = this.initial;
     this.complaining = false;
     this.revealed = false;
+  }
+
+  formDisabledCallback(disabled: boolean) {
+    this.blocked = disabled;
   }
 
   private get rupiah() {
@@ -161,7 +166,8 @@ export class TacInput {
   }
 
   render() {
-    const { label, type, hint, disabled } = this;
+    const { label, type, hint } = this;
+    const disabled = this.disabled || this.blocked;
     const password = !this.rupiah && type === 'password';
     const error = this.error || (this.complaining ? (this.problem?.message ?? '') : '');
     const message = error || hint;

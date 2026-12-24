@@ -6,11 +6,7 @@
   color: var(--tac-ink);
 }
 
-:host([hidden]) {
-  display: none;
-}
-
-:host([disabled]) {
+:host(:disabled) {
   opacity: 0.5;
 }
 

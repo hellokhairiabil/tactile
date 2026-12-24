@@ -366,6 +366,11 @@ export namespace Components {
     }
     interface TacMubazir {
         /**
+          * Kotak teks tidak bisa dipakai.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
           * Judul kotak teks.
           * @default 'Tulisan'
          */
@@ -375,6 +380,10 @@ export namespace Components {
           * @default true
          */
         "marked": boolean;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
         /**
           * Isi kotak teks.
           * @default ''
@@ -674,6 +683,10 @@ export interface TacMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLTacMenuElement;
 }
+export interface TacMubazirCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacMubazirElement;
+}
 export interface TacNotificationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLTacNotificationElement;
@@ -916,7 +929,18 @@ declare global {
         prototype: HTMLTacMenuItemElement;
         new (): HTMLTacMenuItemElement;
     };
+    interface HTMLTacMubazirElementEventMap {
+        "tacChange": string;
+    }
     interface HTMLTacMubazirElement extends Components.TacMubazir, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacMubazirElementEventMap>(type: K, listener: (this: HTMLTacMubazirElement, ev: TacMubazirCustomEvent<HTMLTacMubazirElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacMubazirElementEventMap>(type: K, listener: (this: HTMLTacMubazirElement, ev: TacMubazirCustomEvent<HTMLTacMubazirElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLTacMubazirElement: {
         prototype: HTMLTacMubazirElement;
@@ -1351,6 +1375,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Nama icon, sama seperti `name` di `tac-icon`.
          */
         "icon": string;
@@ -1363,6 +1391,10 @@ declare namespace LocalJSX {
           * @default 'swap'
          */
         "motion"?: 'swap' | 'morph' | 'draw' | 'none';
+        /**
+          * The name of the element, used when submitting an HTML form.
+         */
+        "name"?: string;
         /**
           * Dikirim saat orang menyalakan atau mematikan tombolnya.
          */
@@ -1488,6 +1520,15 @@ declare namespace LocalJSX {
     }
     interface TacMubazir {
         /**
+          * Kotak teks tidak bisa dipakai.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Judul kotak teks.
           * @default 'Tulisan'
          */
@@ -1497,6 +1538,14 @@ declare namespace LocalJSX {
           * @default true
          */
         "marked"?: boolean;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
+        /**
+          * Dikirim setiap user mengubah isinya.
+         */
+        "onTacChange"?: (event: TacMubazirCustomEvent<string>) => void;
         /**
           * Isi kotak teks.
           * @default ''
@@ -1887,6 +1936,8 @@ declare namespace LocalJSX {
         "label": string;
         "value": string;
         "marked": boolean;
+        "name": string;
+        "disabled": boolean;
     }
     interface TacNotificationAttributes {
         "heading": string;
