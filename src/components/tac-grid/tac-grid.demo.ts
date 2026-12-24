@@ -9,10 +9,6 @@ const districts = [
   ['Palmerah', 'Barat'],
   ['Kemang', 'Selatan'],
   ['Cakung', 'Timur'],
-  ['Pluit', 'Utara'],
-  ['Grogol', 'Barat'],
-  ['Senen', 'Pusat'],
-  ['Cilandak', 'Selatan'],
 ];
 
 const STEP = 24;
