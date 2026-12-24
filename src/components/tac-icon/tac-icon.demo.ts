@@ -30,15 +30,20 @@ ${way('<tac-icon name="play" motion="morph" label="Putar"></tac-icon>', 'Morph',
 ${way('<tac-icon name="copy" motion="swap" label="Salin link"></tac-icon>', 'Swap', 'Artinya berubah')}
 ${way('<tac-icon name="download" motion="draw" label="Unduh"></tac-icon>', 'Draw', 'Ada yang baru selesai')}
 ${way('<tac-icon name="bell" label="Notifikasi"></tac-icon>', 'Swing', 'Ada yang perlu dilihat')}
-</div><!-- data-demo -->`,
+</div><!-- data-demo -->
+<p role="status" class="sr-only" data-demo></p>`,
   setup(stage) {
     const [media, copy, download, bell] = Array.from(stage.querySelectorAll('tac-icon'));
+    const status = stage.querySelector('[role=status]')!;
     const onTap = (icon: HTMLElement, tap: () => void) => icon.closest('tac-button')!.addEventListener('click', tap);
 
     /** Every tap goes to the other look. With `stay`, it returns by itself after that many ms. */
     const flip = (icon: HTMLTacIconElement, rest: Look, other: Look, stay = 0) => {
       let timer = 0;
-      const show = ([name, label]: Look) => Object.assign(icon, { name, label });
+      const show = ([name, label]: Look) => {
+        Object.assign(icon, { name, label });
+        if (stay) status.textContent = name === other[0] ? `${label}.` : '';
+      };
       onTap(icon, () => {
         clearTimeout(timer);
         const atRest = icon.name === rest[0];

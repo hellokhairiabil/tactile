@@ -95,6 +95,11 @@ export class TacDialog {
     }
   }
 
+  /** A short text is read out on opening, because the focus goes past it to the buttons. Anything longer would be a lecture. */
+  private get brief(): boolean {
+    return Array.from(this.el.children).every(({ slot, localName }) => slot || localName === 'p');
+  }
+
   private closeNow() {
     this.dialog.setAttribute('data-instant', '');
     this.open = false;
@@ -173,6 +178,7 @@ export class TacDialog {
       <dialog
         ref={el => (this.dialog = el!)}
         aria-labelledby="heading"
+        aria-describedby={this.brief ? 'body' : undefined}
         onKeyDown={e => this.onKey(e)}
         onCancel={e => {
           e.preventDefault();
@@ -192,7 +198,7 @@ export class TacDialog {
             <span class="grip" aria-hidden="true" />
             <h2 id="heading">{this.heading}</h2>
           </div>
-          <div class="body">
+          <div class="body" id="body">
             <slot />
           </div>
           <div class="actions">

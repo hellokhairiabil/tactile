@@ -6,7 +6,7 @@ import { tick } from '../../utils/motion';
  * @slot icon - Icon di depan, opsional.
  * @slot actions - Tombol aksi, opsional.
  */
-@Component({ tag: 'tac-notification', styleUrl: 'tac-notification.css', shadow: true })
+@Component({ tag: 'tac-notification', styleUrl: 'tac-notification.css', shadow: { delegatesFocus: true } })
 export class TacNotification {
   /** Judul notifikasi. */
   @Prop() heading = '';
@@ -21,11 +21,13 @@ export class TacNotification {
   @Event() tacChange!: EventEmitter<boolean>;
 
   private byKeyboard = false;
+  private said = '';
 
   private read(event: MouseEvent) {
     if (!this.unread) return;
     this.byKeyboard = event.detail === 0;
     tick();
+    this.said = 'Sudah dibaca.';
     this.unread = false;
     this.tacChange.emit(false);
   }
@@ -57,7 +59,10 @@ export class TacNotification {
           </div>
         </div>
         <span id="state" hidden>
-          {this.unread ? 'Belum dibaca.' : ''}
+          {this.unread ? 'Belum dibaca.' : 'Sudah dibaca.'}
+        </span>
+        <span class="sr-only" role="status">
+          {this.unread ? '' : this.said}
         </span>
       </Host>
     );

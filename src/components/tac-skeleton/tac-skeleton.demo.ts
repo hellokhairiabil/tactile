@@ -20,16 +20,24 @@ export const demo: Demo = {
   </tac-skeleton>
 </article>
 <tac-button data-demo variant="secondary">Muat ulang</tac-button>
+<p data-demo role="status" class="sr-only"></p>
 <style data-demo>.news{box-sizing:border-box;display:grid;gap:.75rem;padding:1rem;border-radius:var(--tac-radius-l);background:var(--tac-layer-2)}.news small{color:var(--tac-ink-2)}</style>`,
   setup(stage) {
     const skeletons = Array.from(stage.querySelectorAll('tac-skeleton'));
+    const status = stage.querySelector('[role=status]')!;
     let timer = 0;
     const load = () => {
       clearTimeout(timer);
       skeletons.forEach(skeleton => (skeleton.loading = true));
-      timer = window.setTimeout(() => skeletons.forEach(skeleton => (skeleton.loading = false)), LOAD_MS);
+      timer = window.setTimeout(() => {
+        skeletons.forEach(skeleton => (skeleton.loading = false));
+        if (status.textContent) status.textContent = 'Pengumuman sudah dimuat.';
+      }, LOAD_MS);
     };
-    stage.querySelector('tac-button')!.addEventListener('click', load);
+    stage.querySelector('tac-button')!.addEventListener('click', () => {
+      status.textContent = 'Memuat…'; // one message for all skeletons, and none for a load nobody asked for
+      load();
+    });
     // Loads once by itself when first seen, so nobody has to find the button.
     const seen = new IntersectionObserver(
       entries => {

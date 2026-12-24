@@ -50,7 +50,7 @@ export class TacToaster {
    */
   @Prop() hintAfter = 3000;
 
-  /** Dikirim saat toast terakhir ditutup lewat keyboard. Pakai ini untuk mengembalikan fokus. */
+  /** Dikirim saat toast terakhir ditutup lewat keyboard. Fokus kembali ke elemen sebelumnya, kecuali kamu pindahkan di sini. */
   @Event() tacEmpty!: EventEmitter<void>;
 
   @State() toasts: Toast[] = [];
@@ -64,6 +64,7 @@ export class TacToaster {
   private drag?: Drag;
   private swiped = false;
   private hint?: Animation;
+  private cameFrom?: HTMLElement; // had the focus before it came to a toast
 
   connectedCallback() {
     document.addEventListener('visibilitychange', this.syncTimers);
@@ -192,7 +193,10 @@ export class TacToaster {
     const index = open.findIndex(toast => toast.id === id);
     const neighbour = open[index + 1] ?? open[index - 1];
     if (neighbour) this.toastEl(neighbour.id)?.focus();
-    else this.tacEmpty.emit();
+    else {
+      this.tacEmpty.emit();
+      if (this.el.shadowRoot!.activeElement) this.cameFrom?.focus(); // or it would be gone together with the toast
+    }
     this.dismiss(id);
   }
 
@@ -253,6 +257,13 @@ export class TacToaster {
     this.syncTimers();
   }
 
+  private onFocusIn(event: FocusEvent) {
+    const from = event.relatedTarget as HTMLElement | null;
+    if (!(event.currentTarget as Element).contains(from)) this.cameFrom = from ?? undefined;
+    this.focused = isKeyboardFocus(event.target as Element);
+    this.syncTimers();
+  }
+
   private onFocusOut(event: FocusEvent) {
     const list = event.currentTarget as HTMLElement;
     const next = event.relatedTarget as Element | null;
@@ -279,10 +290,7 @@ export class TacToaster {
           data-expanded={this.expanded ? '' : undefined}
           onPointerEnter={e => this.setHovering(e, true)}
           onPointerLeave={e => this.setHovering(e, false)}
-          onFocusin={e => {
-            this.focused = isKeyboardFocus(e.target as Element);
-            this.syncTimers();
-          }}
+          onFocusin={e => this.onFocusIn(e)}
           onFocusout={e => this.onFocusOut(e)}
         >
           {this.toasts.map((toast, order) => {
@@ -300,6 +308,7 @@ export class TacToaster {
               data-overflow={index >= MAX_VISIBLE ? '' : undefined}
               data-id={toast.id}
               tabindex="0"
+              aria-label={toast.message}
               onKeyDown={e => this.onKeyDown(e, toast.id)}
               onPointerDown={e => this.onPointerDown(e, toast.id)}
               onPointerMove={e => this.onPointerMove(e)}

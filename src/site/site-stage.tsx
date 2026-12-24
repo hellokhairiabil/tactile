@@ -22,6 +22,6 @@ export class SiteStage {
   }
 
   render() {
-    return <Host class={{ stage: true, fill: !!this.demo.fill }} />;
+    return <Host role="group" aria-label={`Demo ${this.demo.name}`} class={{ stage: true, fill: !!this.demo.fill }} />;
   }
 }

@@ -14,6 +14,12 @@ test('tapping the message marks it read once, and focus stays for the keyboard',
   await expect(row).toHaveAttribute('data-changes', '1');
 });
 
+test('an action that is done hands the focus to its row', async ({ page }) => {
+  await page.goto('/notification');
+  await page.getByRole('button', { name: 'Sudah kuambil' }).press('Enter');
+  await expect(page.getByRole('button', { name: 'Paket di pos satpam' })).toBeFocused();
+});
+
 test('the time moves below the message when the text grows', async ({ page }) => {
   await page.goto('/notification');
   const row = page.locator('site-stage tac-notification.hydrated').nth(1);

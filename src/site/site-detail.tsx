@@ -86,12 +86,12 @@ export class SiteDetail {
     const onTacChange = (event: CustomEvent<Value>) => this.set(name, event.detail);
     switch (knob.kind) {
       case 'choice':
-        return <tac-segmented label={name} options={knob.options} value={String(value)} onTacChange={onTacChange} />;
+        return <tac-segmented lang="en" label={name} options={knob.options} value={String(value)} onTacChange={onTacChange} />;
       case 'switch':
-        return <tac-toggle label={name} checked={value === true} onTacChange={onTacChange} />;
+        return <tac-toggle lang="en" label={name} checked={value === true} onTacChange={onTacChange} />;
       case 'range':
         return (
-          <tac-slider label={name} min={knob.min} max={knob.max} step={knob.step} unit={knob.prop.unit ?? ''} value={Number(value)} onTacChange={onTacChange} />
+          <tac-slider lang="en" label={name} min={knob.min} max={knob.max} step={knob.step} unit={knob.prop.unit ?? ''} value={Number(value)} onTacChange={onTacChange} />
         );
       case 'text':
         return <tac-input label={name} value={String(value)} onTacChange={onTacChange} />;
@@ -111,11 +111,11 @@ export class SiteDetail {
         {rows.map(row => (
           <div>
             <dt>
-              <code>{row.name}</code>
+              <code lang="en">{row.name}</code>
             </dt>
             <dd>
               {this.renderDocs(row.docs)}
-              <code class="type">{row.type}</code>
+              <code class="type" lang="en">{row.type}</code>
               {row.default && row.default !== "''" && <span class="default">Default: {row.default.replaceAll("'", '')}</span>}
             </dd>
           </div>
@@ -129,7 +129,7 @@ export class SiteDetail {
     const knobs = (api?.props ?? []).flatMap(p => knobFor(p) ?? []);
     return (
       <Host>
-        <h1>{demo.name}</h1>
+        <h1 tabindex="-1">{demo.name}</h1>
         <p class="lead">{demo.summary}</p>
 
         <div class={{ bench: true, roomy: !!demo.width, stacked: demo.width === 'full' }}>
@@ -156,8 +156,8 @@ export class SiteDetail {
         <section>
           <h2>Kode</h2>
           <p>Tempel di file HTML mana pun. Atributnya ikut berubah sesuai pengaturan di atas.</p>
-          <pre tabindex="0" aria-label="Contoh kode" translate="no">
-            <code>
+          <pre tabindex="0" role="region" aria-label="Contoh kode" translate="no">
+            <code lang="en">
               <span class="install">{INSTALL}</span>
               {`\n\n${this.sample}`}
             </code>
@@ -166,6 +166,9 @@ export class SiteDetail {
             <tac-icon name={this.copied ? 'check' : 'copy'} />
             {this.copied ? 'Tersalin' : 'Salin kode'}
           </tac-button>
+          <span class="sr-only" role="status">
+            {this.copied ? 'Kode tersalin.' : ''}
+          </span>
         </section>
 
         {api && (

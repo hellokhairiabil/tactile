@@ -50,7 +50,8 @@ export class SiteApp {
 
   @Listen('popstate', { target: 'window' })
   onPop() {
-    void this.go(slugFromUrl(), history.state?.scroll ?? 0);
+    const { scroll = 0, left } = history.state ?? {};
+    void this.go(slugFromUrl(), scroll, { left });
   }
 
   @Listen('click')
@@ -62,9 +63,9 @@ export class SiteApp {
     const fromIndex = this.index.contains(link);
     void this.index.close();
     if (link.pathname === location.pathname) return scrollTo({ top: 0 });
-    history.replaceState({ scroll: scrollY }, '');
+    history.replaceState({ scroll: scrollY, left: fromIndex ? undefined : link.getAttribute('href') }, '');
     history.pushState(null, '', link.href);
-    void this.go(slugFromUrl(), 0, { moveFocus: true, grow: !fromIndex });
+    void this.go(slugFromUrl(), 0, { grow: !fromIndex });
   }
 
   private skip = (event: MouseEvent) => {
@@ -89,7 +90,7 @@ export class SiteApp {
    * Prepares the next page out of sight, then swaps. The swap is done by hand: a view transition holds
    * back the frames Stencil needs to render, so waiting for a render inside it would freeze the page.
    */
-  private async go(slug: string, scroll: number, { moveFocus = false, grow = true } = {}) {
+  private async go(slug: string, scroll: number, { left, grow = true }: { left?: string; grow?: boolean } = {}) {
     const turn = ++this.turn;
     this.waiting = slug;
     this.homeSeen ||= !slug;
@@ -119,7 +120,7 @@ export class SiteApp {
       this.waiting = undefined;
       this.updateTitle();
       scrollTo(0, scroll);
-      if (moveFocus) this.el.querySelector('main')!.focus({ preventScroll: true });
+      this.focusIn(next, left);
     };
     if (!grow || !document.startViewTransition || prefersLessMotion()) {
       swap();
@@ -132,6 +133,13 @@ export class SiteApp {
     void transition.finished.finally(() => this.nameStage(next));
   }
 
+  /** The old page takes its focus with it. A new page starts at its title, going back at the link you left by. */
+  private focusIn(view: HTMLElement, left?: string) {
+    const link = left ? view.querySelector<HTMLElement>(`a[href="${left}"]`) : null;
+    const title = view.querySelector<HTMLElement>('h1'); // not there yet when the page took too long
+    (link ?? title ?? this.el.querySelector('main')!).focus({ preventScroll: true });
+  }
+
   /** The stage of the opened component grows out of its place on the home page, and back. */
   private nameStage(view: HTMLElement, slug?: string) {
     view.querySelectorAll<HTMLElement>('[data-slug]').forEach(el => {
@@ -141,7 +149,7 @@ export class SiteApp {
 
   private renderHome() {
     return [
-      <h1>Yang kuning bisa dimainkan.</h1>,
+      <h1 tabindex="-1">Yang kuning bisa dimainkan.</h1>,
       <p class="lead">
         Design system kecil berisi {demos.length} web component. Semuanya bisa langsung dicoba: tap, geser, atau pakai keyboard.
       </p>,
@@ -181,6 +189,10 @@ export class SiteApp {
             </div>
           ))}
         </nav>
+        {/* Escape and swiping down need a keyboard or a steady finger. */}
+        <tac-button variant="secondary" onClick={() => void this.index.close()}>
+          Tutup
+        </tac-button>
       </tac-dialog>
     );
   }

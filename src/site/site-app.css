@@ -34,6 +34,17 @@ body {
   outline-offset: 2px;
 }
 
+/* Only for screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px !important; /* a stage stretches everything in it */
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 site-app {
   display: block;
   position: relative;
@@ -106,6 +117,11 @@ site-app > header a:last-child {
 
 main {
   position: relative;
+}
+
+/* They only get the focus so that reading starts there. There is nothing to press. */
+main:focus-visible,
+h1:focus-visible {
   outline: none;
 }
 
@@ -567,5 +583,13 @@ site-tools button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   site-tools button {
     transition: none;
+  }
+}
+
+/* Painted with tokens only, and those are the visitor's own colours by then. */
+@media (forced-colors: active) {
+  .index a,
+  site-tools {
+    forced-color-adjust: none;
   }
 }

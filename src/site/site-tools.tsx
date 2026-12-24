@@ -19,6 +19,7 @@ export class SiteTools {
   @State() slow = false;
   @State() xray = false;
   @State() text = TEXT_SIZES[0];
+  @State() said = ''; // a button whose name changes is often not read out again
   @State() dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 
   private toggleSlow = () => {
@@ -35,6 +36,7 @@ export class SiteTools {
   private nextText = () => {
     this.text = TEXT_SIZES[(TEXT_SIZES.indexOf(this.text) + 1) % TEXT_SIZES.length];
     root.style.fontSize = `${this.text}%`;
+    this.said = `Ukuran teks ${this.text}%.`;
   };
 
   private toggleDark = () => {
@@ -44,6 +46,7 @@ export class SiteTools {
       meta.content = getComputedStyle(root).getPropertyValue('--tac-layer-1');
     });
     remember('theme', root.dataset.theme);
+    this.said = `Tema ${this.dark ? 'gelap' : 'terang'}.`;
   };
 
   disconnectedCallback() {
@@ -56,7 +59,7 @@ export class SiteTools {
       { icon: 'snail', label: 'Slow-mo', on: this.slow, use: this.toggleSlow },
       { icon: 'scan', label: 'Area tap', on: this.xray, use: this.toggleXray },
       { icon: 'a-large-small', label: this.text === 100 ? 'Teks' : `${this.text}%`, name: `Ukuran teks ${this.text}%`, use: this.nextText },
-      { icon: this.dark ? 'sun' : 'moon', label: this.dark ? 'Terang' : 'Gelap', use: this.toggleDark },
+      { icon: this.dark ? 'sun' : 'moon', label: this.dark ? 'Terang' : 'Gelap', name: `Ganti ke tema ${this.dark ? 'terang' : 'gelap'}`, use: this.toggleDark },
     ];
     return (
       <Host role="region" aria-label="Alat uji">
@@ -68,6 +71,9 @@ export class SiteTools {
             </button>
           ))}
         </div>
+        <p class="sr-only" role="status">
+          {this.said}
+        </p>
       </Host>
     );
   }

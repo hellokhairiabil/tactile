@@ -35,6 +35,7 @@ export class TacTable {
   private lastId = 0;
   private before = new Map<HTMLTableRowElement, number>();
   private byKeyboard = false;
+  private status!: HTMLElement;
 
   componentWillRender() {
     this.before = new Map(rowsOf(this.el.shadowRoot!).map(row => [row, topOf(row)]));
@@ -73,10 +74,12 @@ export class TacTable {
     return this.ids.get(row)!;
   }
 
-  private onSort(key: string, event: MouseEvent) {
+  private onSort({ key, label }: Column, event: MouseEvent) {
     tick();
     this.byKeyboard = event.detail === 0;
     this.sort = nextSort(this.sort, key);
+    const order = { ascending: 'naik', descending: 'turun', none: '' }[directionOf(this.sort, key)];
+    this.status.textContent = order ? `Diurutkan menurut ${label}, ${order}.` : 'Kembali ke urutan asli.';
     this.tacSort.emit(this.sort);
   }
 
@@ -85,7 +88,7 @@ export class TacTable {
     return (
       <th key={column.key} role="columnheader" scope="col" aria-sort={direction} data-align={column.align} data-sortable={column.sortable}>
         {column.sortable ? (
-          <button type="button" class="hit" onClick={e => this.onSort(column.key, e)}>
+          <button type="button" class="hit" onClick={e => this.onSort(column, e)}>
             <span>{column.label}</span>
             <span class="mark" aria-hidden="true">
               <tac-icon name="arrow-up" />
@@ -123,8 +126,8 @@ export class TacTable {
       <Host data-instant={this.byKeyboard}>
         <div class="frame">
           {/* The roles are spelled out because the stacked layout changes display, which drops them. */}
-          <table role="table" aria-labelledby={this.caption ? 'caption' : undefined}>
-            {this.caption && <caption id="caption">{this.caption}</caption>}
+          <table role="table">
+            {this.caption && <caption>{this.caption}</caption>}
             <thead role="rowgroup">
               <tr role="row">{this.columns.map(column => this.renderHeader(column))}</tr>
             </thead>
@@ -139,6 +142,7 @@ export class TacTable {
               )}
             </tbody>
           </table>
+          <p class="sr-only" role="status" ref={el => (this.status = el!)} />
         </div>
       </Host>
     );

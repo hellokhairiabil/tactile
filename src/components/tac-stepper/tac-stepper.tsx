@@ -63,6 +63,7 @@ export class TacStepper {
   private input?: HTMLInputElement;
   private area?: HTMLElement;
   private digits?: HTMLElement;
+  private status?: HTMLElement;
   private columns: Column[] = [];
   private drawn?: number;
   private instant = false;
@@ -207,8 +208,9 @@ export class TacStepper {
 
   private onPress(event: MouseEvent, direction: number) {
     const keyboard = event.detail === 0;
-    if (this.repeated && !keyboard) return; // holding has already counted
-    if (this.change(this.shown + direction * this.step, keyboard)) tick();
+    const counted = this.repeated && !keyboard; // while it was held
+    if (!counted && this.change(this.shown + direction * this.step, keyboard)) tick();
+    this.status!.textContent = withUnit(this.shown, this.unit); // the focus is on the button, so nothing else says the number
   }
 
   private onKeyDown(event: KeyboardEvent) {
@@ -304,6 +306,7 @@ export class TacStepper {
           </div>
           {this.renderButton(1)}
         </div>
+        <span class="sr-only" role="status" ref={el => (this.status = el)} />
       </Host>
     );
   }

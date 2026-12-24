@@ -37,12 +37,12 @@ export namespace Components {
     }
     interface TacAccordionItem {
         /**
-          * Teks yang selalu terlihat, sekaligus tombol untuk membuka isinya.
+          * Judul item, sekaligus tombol untuk membuka isinya.
           * @default ''
          */
         "heading": string;
         /**
-          * Tingkat heading-nya, supaya cocok dengan susunan heading di halaman kamu.
+          * Level heading untuk judulnya, supaya cocok dengan struktur halaman kamu.
           * @min 2
           * @max 6
           * @default 3
@@ -91,12 +91,12 @@ export namespace Components {
          */
         "gap": number;
         /**
-          * Nama deretan gambarnya, dibacakan oleh screen reader.
+          * Nama carousel untuk screen reader.
           * @default 'Galeri'
          */
         "label": string;
         /**
-          * Seberapa banyak slide berikutnya mengintip di tepi. Isi 0 untuk mematikannya.
+          * Seberapa banyak slide berikutnya terlihat di tepi. Isi 0 untuk mematikannya.
           * @min 0
           * @max 64
           * @step 4
@@ -112,7 +112,7 @@ export namespace Components {
          */
         "checked": boolean;
         /**
-          * Kotak tidak bisa dipakai.
+          * Checkbox tidak bisa dipakai.
           * @default false
          */
         "disabled": boolean;
@@ -158,7 +158,7 @@ export namespace Components {
     }
     interface TacDock {
         /**
-          * Seberapa besar item yang ada di bawah pointer.
+          * Ukuran item yang ada di bawah pointer. 1 berarti tidak membesar.
           * @min 1
           * @max 2
           * @step 0.05
@@ -182,7 +182,7 @@ export namespace Components {
          */
         "folded": boolean;
         /**
-          * Miringnya foto di dalam tumpukan. Isi 0 untuk tumpukan yang lurus.
+          * Kemiringan foto di dalam tumpukan. Isi 0 supaya lurus.
           * @min 0
           * @max 12
           * @unit °
@@ -216,16 +216,16 @@ export namespace Components {
          */
         "label": string;
         /**
-          * Cara icon bergerak saat `name` berubah. `morph` berlaku untuk play, pause, menu, x, plus, minus, check, chevron-down, chevron-up, dan arrow-right. Selain itu dipakai `swap`.
+          * Cara icon bergerak saat `name` berubah. `morph` berlaku antara play, pause, menu, x, plus, minus, check, chevron-down, chevron-up, dan arrow-right. Selain itu otomatis pakai `swap`.
           * @default 'swap'
          */
         "motion": 'swap' | 'morph' | 'draw' | 'none';
         /**
-          * Nama icon dari Lucide, misalnya `copy`.
+          * Nama icon, misalnya `copy`. Diambil dari Lucide, tapi baru sebagian yang tersedia.
          */
         "name": string;
         /**
-          * Mengayunkan icon dari atas seperti lonceng, lalu berhenti sendiri. Dipanggil lagi saat masih berayun, ayunannya bertambah.
+          * Mengayunkan icon dari atas seperti lonceng, lalu berhenti sendiri. Kalau dipanggil lagi selagi berayun, ayunannya makin kencang.
          */
         "swing": () => Promise<void>;
     }
@@ -249,11 +249,11 @@ export namespace Components {
          */
         "motion": 'swap' | 'morph' | 'draw' | 'none';
         /**
-          * Isi kalau tombolnya bisa menyala dan mati, misalnya Suka. Untuk tombol biasa, kosongkan.
+          * Sedang menyala atau tidak, untuk tombol seperti Suka. Kosongkan untuk tombol biasa.
          */
         "pressed"?: boolean;
         /**
-          * Ukuran yang terlihat. Area tap-nya tetap 44px.
+          * Ukuran yang terlihat. Area tap-nya tetap minimal 44px.
           * @default 'md'
          */
         "size": 'sm' | 'md';
@@ -264,36 +264,36 @@ export namespace Components {
     }
     interface TacInput {
         /**
-          * Petunjuk isi otomatis untuk browser. Kalau kosong, mengikuti `type`.
+          * Nilai `autocomplete` untuk browser. Kalau kosong, mengikuti `type`.
          */
         "autocomplete"?: string;
         /**
-          * Tampilkan tombol untuk mengosongkan isian.
+          * Tampilkan tombol untuk mengosongkan field.
           * @default false
          */
         "clearable": boolean;
         /**
-          * Isian tidak bisa dipakai.
+          * Field tidak bisa dipakai.
           * @default false
          */
         "disabled": boolean;
         /**
-          * Pesan error dari luar, misalnya dari server. Menggantikan pesan bawaan.
+          * Pesan error dari luar, misalnya dari server. Menggantikan pesan default.
           * @default ''
          */
         "error": string;
         /**
-          * Format angka selagi diketik.
+          * `rupiah` menambahkan titik ribuan selagi diketik.
           * @default 'none'
          */
         "format": 'none' | 'rupiah';
         /**
-          * Penjelasan di bawah isian.
+          * Penjelasan di bawah field.
           * @default ''
          */
         "hint": string;
         /**
-          * Teks di atas isian.
+          * Teks di atas field.
           * @default ''
          */
         "label": string;
@@ -302,7 +302,7 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Contoh isian yang muncul selagi kosong.
+          * Contoh isi yang muncul selagi kosong.
           * @default ''
          */
         "placeholder": string;
@@ -312,7 +312,7 @@ export namespace Components {
          */
         "required": boolean;
         /**
-          * Jenis isian.
+          * Jenis field.
           * @default 'text'
          */
         "type": 'text' | 'email' | 'password' | 'search';
@@ -324,7 +324,7 @@ export namespace Components {
     }
     interface TacMenu {
         /**
-          * Sisi mana yang diluruskan dengan tombol.
+          * Sisi menu yang disejajarkan dengan tombolnya.
           * @default 'start'
          */
         "align": 'start' | 'center' | 'end';
@@ -341,7 +341,7 @@ export namespace Components {
     }
     interface TacMenuItem {
         /**
-          * Aksi yang merusak, misalnya menghapus.
+          * Untuk aksi berisiko, misalnya menghapus.
           * @default false
          */
         "danger": boolean;
@@ -361,12 +361,12 @@ export namespace Components {
     }
     interface TacMubazir {
         /**
-          * Judul kotak teks.
+          * Label di atas kotak teks.
           * @default 'Tulisan'
          */
         "label": string;
         /**
-          * Menggarisi frasa yang mubazir.
+          * Kata mubazir digarisi.
           * @default true
          */
         "marked": boolean;
@@ -383,7 +383,7 @@ export namespace Components {
          */
         "heading": string;
         /**
-          * Waktunya, apa adanya, misalnya `10.42` atau `Kemarin`.
+          * Waktu, ditulis apa adanya, misalnya `10.42` atau `Kemarin`.
           * @default ''
          */
         "time": string;
@@ -421,7 +421,7 @@ export namespace Components {
     }
     interface TacSkeleton {
         /**
-          * Jumlah baris placeholder. Samakan dengan isinya supaya layout tidak bergeser.
+          * Jumlah baris skeleton. Samakan dengan isinya supaya layout tidak bergeser.
           * @min 1
           * @max 6
           * @default 3
@@ -459,7 +459,7 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Jarak antar nilai. Kalau cuma ada 12 langkah atau kurang, muncul titik-titik detent.
+          * Jarak antar nilai. Kalau cuma ada 12 langkah atau kurang, muncul titik di setiap langkah.
           * @default 1
          */
         "step": number;
@@ -521,14 +521,14 @@ export namespace Components {
     }
     interface TacTab {
         /**
-          * Teks di tab-nya.
+          * Judul tab.
           * @default ''
          */
         "heading": string;
     }
     interface TacTable {
         /**
-          * Judul tabel yang terlihat.
+          * Judul di atas tabel.
           * @default ''
          */
         "caption": string;
@@ -550,12 +550,12 @@ export namespace Components {
     }
     interface TacTabs {
         /**
-          * Nama kumpulan tab-nya, dibacakan oleh screen reader.
+          * Nama kumpulan tab untuk screen reader.
           * @default ''
          */
         "label": string;
         /**
-          * Tab yang sedang terbuka, mulai dari 0.
+          * Index tab yang terbuka, mulai dari 0.
           * @min 0
           * @max 3
           * @default 0
@@ -564,7 +564,7 @@ export namespace Components {
     }
     interface TacToaster {
         /**
-          * Berapa lama toast tampil kalau tidak disentuh, dalam ms.
+          * Berapa lama toast tampil kalau tidak disentuh, dalam ms. Selama petunjuk swipe masih muncul, waktunya ditambah `hint-after`.
           * @min 1000
           * @max 10000
           * @step 500
@@ -572,7 +572,7 @@ export namespace Components {
          */
         "duration": number;
         /**
-          * Jeda sebelum toast bergeser sedikit sebagai petunjuk swipe, dalam ms. Isi 0 untuk mematikannya.
+          * Jeda sebelum toast bergeser sedikit sebagai petunjuk swipe, dalam ms. Tidak muncul lagi setelah user pernah swipe. Isi 0 untuk mematikannya.
           * @min 0
           * @max 6000
           * @step 500
@@ -586,17 +586,17 @@ export namespace Components {
     }
     interface TacToggle {
         /**
-          * Posisi switch.
+          * Sedang menyala.
           * @default false
          */
         "checked": boolean;
         /**
-          * Switch tidak bisa dipakai.
+          * Toggle tidak bisa dipakai.
           * @default false
          */
         "disabled": boolean;
         /**
-          * Teks di sebelah switch.
+          * Teks di sebelah toggle.
           * @default ''
          */
         "label": string;
@@ -605,7 +605,7 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Menyimpan nilai baru, misalnya ke server. Kalau gagal (reject), switch-nya balik sendiri.
+          * Function untuk menyimpan nilai baru, misalnya ke server. Kalau promise-nya reject, toggle balik sendiri.
          */
         "save"?: (value: boolean) => Promise<void>;
     }
@@ -1135,19 +1135,19 @@ declare namespace LocalJSX {
     }
     interface TacAccordionItem {
         /**
-          * Teks yang selalu terlihat, sekaligus tombol untuk membuka isinya.
+          * Judul item, sekaligus tombol untuk membuka isinya.
           * @default ''
          */
         "heading"?: string;
         /**
-          * Tingkat heading-nya, supaya cocok dengan susunan heading di halaman kamu.
+          * Level heading untuk judulnya, supaya cocok dengan struktur halaman kamu.
           * @min 2
           * @max 6
           * @default 3
          */
         "level"?: number;
         /**
-          * Dikirim saat item dibuka atau ditutup lewat tombolnya. Isinya `true` kalau terbuka.
+          * Dikirim saat user membuka atau menutup item, termasuk lewat Ctrl+F. Isinya `true` kalau terbuka.
          */
         "onTacChange"?: (event: TacAccordionItemCustomEvent<boolean>) => void;
         /**
@@ -1201,16 +1201,16 @@ declare namespace LocalJSX {
          */
         "gap"?: number;
         /**
-          * Nama deretan gambarnya, dibacakan oleh screen reader.
+          * Nama carousel untuk screen reader.
           * @default 'Galeri'
          */
         "label"?: string;
         /**
-          * Dikirim saat slide lain sampai di posisi utama. Isinya urutan slide itu, mulai dari 0.
+          * Dikirim saat slide aktif berganti, juga selagi masih di-scroll. Isinya index slide itu, mulai dari 0.
          */
         "onTacChange"?: (event: TacCarouselCustomEvent<number>) => void;
         /**
-          * Seberapa banyak slide berikutnya mengintip di tepi. Isi 0 untuk mematikannya.
+          * Seberapa banyak slide berikutnya terlihat di tepi. Isi 0 untuk mematikannya.
           * @min 0
           * @max 64
           * @step 4
@@ -1226,7 +1226,7 @@ declare namespace LocalJSX {
          */
         "checked"?: boolean;
         /**
-          * Kotak tidak bisa dipakai.
+          * Checkbox tidak bisa dipakai.
           * @default false
          */
         "disabled"?: boolean;
@@ -1249,7 +1249,7 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * Dikirim saat kamu mencentang atau melepas centang.
+          * Dikirim saat user mencentang atau menghapus centang. Isinya `true` kalau dicentang.
          */
         "onTacChange"?: (event: TacCheckboxCustomEvent<boolean>) => void;
         /**
@@ -1265,7 +1265,7 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
-          * Dikirim setiap dialog tertutup.
+          * Dikirim setiap dialog ditutup, dengan cara apa pun.
          */
         "onTacClose"?: (event: TacDialogCustomEvent<void>) => void;
         /**
@@ -1276,7 +1276,7 @@ declare namespace LocalJSX {
     }
     interface TacDock {
         /**
-          * Seberapa besar item yang ada di bawah pointer.
+          * Ukuran item yang ada di bawah pointer. 1 berarti tidak membesar.
           * @min 1
           * @max 2
           * @step 0.05
@@ -1300,11 +1300,11 @@ declare namespace LocalJSX {
          */
         "folded"?: boolean;
         /**
-          * Dikirim setelah dilipat atau dibuka lewat pegangan, tap, atau keyboard. Isinya `true` kalau terlipat.
+          * Dikirim saat user mengumpulkan atau menyebar fotonya. Isinya `true` kalau terkumpul.
          */
         "onTacChange"?: (event: TacFoldCustomEvent<boolean>) => void;
         /**
-          * Miringnya foto di dalam tumpukan. Isi 0 untuk tumpukan yang lurus.
+          * Kemiringan foto di dalam tumpukan. Isi 0 supaya lurus.
           * @min 0
           * @max 12
           * @unit °
@@ -1338,12 +1338,12 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * Cara icon bergerak saat `name` berubah. `morph` berlaku untuk play, pause, menu, x, plus, minus, check, chevron-down, chevron-up, dan arrow-right. Selain itu dipakai `swap`.
+          * Cara icon bergerak saat `name` berubah. `morph` berlaku antara play, pause, menu, x, plus, minus, check, chevron-down, chevron-up, dan arrow-right. Selain itu otomatis pakai `swap`.
           * @default 'swap'
          */
         "motion"?: 'swap' | 'morph' | 'draw' | 'none';
         /**
-          * Nama icon dari Lucide, misalnya `copy`.
+          * Nama icon, misalnya `copy`. Diambil dari Lucide, tapi baru sebagian yang tersedia.
          */
         "name": string;
     }
@@ -1367,36 +1367,36 @@ declare namespace LocalJSX {
          */
         "motion"?: 'swap' | 'morph' | 'draw' | 'none';
         /**
-          * Dikirim saat orang menyalakan atau mematikan tombolnya.
+          * Dikirim saat user menyalakan atau mematikan tombolnya. Isinya `true` kalau menyala.
          */
         "onTacChange"?: (event: TacIconButtonCustomEvent<boolean>) => void;
         /**
-          * Isi kalau tombolnya bisa menyala dan mati, misalnya Suka. Untuk tombol biasa, kosongkan.
+          * Sedang menyala atau tidak, untuk tombol seperti Suka. Kosongkan untuk tombol biasa.
          */
         "pressed"?: boolean;
         /**
-          * Ukuran yang terlihat. Area tap-nya tetap 44px.
+          * Ukuran yang terlihat. Area tap-nya tetap minimal 44px.
           * @default 'md'
          */
         "size"?: 'sm' | 'md';
     }
     interface TacInput {
         /**
-          * Petunjuk isi otomatis untuk browser. Kalau kosong, mengikuti `type`.
+          * Nilai `autocomplete` untuk browser. Kalau kosong, mengikuti `type`.
          */
         "autocomplete"?: string;
         /**
-          * Tampilkan tombol untuk mengosongkan isian.
+          * Tampilkan tombol untuk mengosongkan field.
           * @default false
          */
         "clearable"?: boolean;
         /**
-          * Isian tidak bisa dipakai.
+          * Field tidak bisa dipakai.
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * Pesan error dari luar, misalnya dari server. Menggantikan pesan bawaan.
+          * Pesan error dari luar, misalnya dari server. Menggantikan pesan default.
           * @default ''
          */
         "error"?: string;
@@ -1405,17 +1405,17 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * Format angka selagi diketik.
+          * `rupiah` menambahkan titik ribuan selagi diketik.
           * @default 'none'
          */
         "format"?: 'none' | 'rupiah';
         /**
-          * Penjelasan di bawah isian.
+          * Penjelasan di bawah field.
           * @default ''
          */
         "hint"?: string;
         /**
-          * Teks di atas isian.
+          * Teks di atas field.
           * @default ''
          */
         "label"?: string;
@@ -1424,11 +1424,11 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * Dikirim setiap isinya kamu ubah.
+          * Dikirim setiap user mengubah isinya.
          */
         "onTacChange"?: (event: TacInputCustomEvent<string>) => void;
         /**
-          * Contoh isian yang muncul selagi kosong.
+          * Contoh isi yang muncul selagi kosong.
           * @default ''
          */
         "placeholder"?: string;
@@ -1438,7 +1438,7 @@ declare namespace LocalJSX {
          */
         "required"?: boolean;
         /**
-          * Jenis isian.
+          * Jenis field.
           * @default 'text'
          */
         "type"?: 'text' | 'email' | 'password' | 'search';
@@ -1450,7 +1450,7 @@ declare namespace LocalJSX {
     }
     interface TacMenu {
         /**
-          * Sisi mana yang diluruskan dengan tombol.
+          * Sisi menu yang disejajarkan dengan tombolnya.
           * @default 'start'
          */
         "align"?: 'start' | 'center' | 'end';
@@ -1460,7 +1460,7 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * Sebuah item dipilih. Isinya `value` item itu.
+          * Dikirim saat user memilih item. Isinya `value` item itu.
          */
         "onTacSelect"?: (event: TacMenuCustomEvent<string>) => void;
         /**
@@ -1471,7 +1471,7 @@ declare namespace LocalJSX {
     }
     interface TacMenuItem {
         /**
-          * Aksi yang merusak, misalnya menghapus.
+          * Untuk aksi berisiko, misalnya menghapus.
           * @default false
          */
         "danger"?: boolean;
@@ -1491,12 +1491,12 @@ declare namespace LocalJSX {
     }
     interface TacMubazir {
         /**
-          * Judul kotak teks.
+          * Label di atas kotak teks.
           * @default 'Tulisan'
          */
         "label"?: string;
         /**
-          * Menggarisi frasa yang mubazir.
+          * Kata mubazir digarisi.
           * @default true
          */
         "marked"?: boolean;
@@ -1513,11 +1513,11 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
-          * Dikirim saat notifikasinya ditandai terbaca lewat tap.
+          * Dikirim saat user menandai notifikasinya terbaca. Isinya nilai `unread` yang baru, yaitu `false`.
          */
         "onTacChange"?: (event: TacNotificationCustomEvent<boolean>) => void;
         /**
-          * Waktunya, apa adanya, misalnya `10.42` atau `Kemarin`.
+          * Waktu, ditulis apa adanya, misalnya `10.42` atau `Kemarin`.
           * @default ''
          */
         "time"?: string;
@@ -1547,7 +1547,7 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * Dikirim saat kamu memilih yang lain.
+          * Dikirim saat user memilih yang lain. Isinya `value` pilihan itu.
          */
         "onTacChange"?: (event: TacSegmentedCustomEvent<string>) => void;
         /**
@@ -1563,7 +1563,7 @@ declare namespace LocalJSX {
     }
     interface TacSkeleton {
         /**
-          * Jumlah baris placeholder. Samakan dengan isinya supaya layout tidak bergeser.
+          * Jumlah baris skeleton. Samakan dengan isinya supaya layout tidak bergeser.
           * @min 1
           * @max 6
           * @default 3
@@ -1605,11 +1605,11 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * Dikirim selama digeser atau diubah lewat keyboard.
+          * Dikirim setiap user mengubah nilainya, juga selagi masih digeser.
          */
         "onTacChange"?: (event: TacSliderCustomEvent<number>) => void;
         /**
-          * Jarak antar nilai. Kalau cuma ada 12 langkah atau kurang, muncul titik-titik detent.
+          * Jarak antar nilai. Kalau cuma ada 12 langkah atau kurang, muncul titik di setiap langkah.
           * @default 1
          */
         "step"?: number;
@@ -1656,7 +1656,7 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * Dikirim setiap angkanya kamu ubah.
+          * Dikirim setiap user mengubah angkanya.
          */
         "onTacChange"?: (event: TacStepperCustomEvent<number>) => void;
         /**
@@ -1679,14 +1679,14 @@ declare namespace LocalJSX {
     }
     interface TacTab {
         /**
-          * Teks di tab-nya.
+          * Judul tab.
           * @default ''
          */
         "heading"?: string;
     }
     interface TacTable {
         /**
-          * Judul tabel yang terlihat.
+          * Judul di atas tabel.
           * @default ''
          */
         "caption"?: string;
@@ -1696,7 +1696,7 @@ declare namespace LocalJSX {
          */
         "columns"?: Column[];
         /**
-          * Dikirim saat urutannya diganti lewat header.
+          * Dikirim saat user mengurutkan lewat judul kolom. Isinya nilai `sort` yang baru.
          */
         "onTacSort"?: (event: TacTableCustomEvent<string>) => void;
         /**
@@ -1712,16 +1712,16 @@ declare namespace LocalJSX {
     }
     interface TacTabs {
         /**
-          * Nama kumpulan tab-nya, dibacakan oleh screen reader.
+          * Nama kumpulan tab untuk screen reader.
           * @default ''
          */
         "label"?: string;
         /**
-          * Dikirim saat tab lain dipilih lewat tap, swipe, atau keyboard. Isinya urutan tab itu, mulai dari 0.
+          * Dikirim saat user pindah tab lewat tap, swipe, atau keyboard. Isinya index tab itu, mulai dari 0.
          */
         "onTacChange"?: (event: TacTabsCustomEvent<number>) => void;
         /**
-          * Tab yang sedang terbuka, mulai dari 0.
+          * Index tab yang terbuka, mulai dari 0.
           * @min 0
           * @max 3
           * @default 0
@@ -1730,7 +1730,7 @@ declare namespace LocalJSX {
     }
     interface TacToaster {
         /**
-          * Berapa lama toast tampil kalau tidak disentuh, dalam ms.
+          * Berapa lama toast tampil kalau tidak disentuh, dalam ms. Selama petunjuk swipe masih muncul, waktunya ditambah `hint-after`.
           * @min 1000
           * @max 10000
           * @step 500
@@ -1738,7 +1738,7 @@ declare namespace LocalJSX {
          */
         "duration"?: number;
         /**
-          * Jeda sebelum toast bergeser sedikit sebagai petunjuk swipe, dalam ms. Isi 0 untuk mematikannya.
+          * Jeda sebelum toast bergeser sedikit sebagai petunjuk swipe, dalam ms. Tidak muncul lagi setelah user pernah swipe. Isi 0 untuk mematikannya.
           * @min 0
           * @max 6000
           * @step 500
@@ -1746,18 +1746,18 @@ declare namespace LocalJSX {
          */
         "hintAfter"?: number;
         /**
-          * Dikirim saat toast terakhir ditutup lewat keyboard. Pakai ini untuk mengembalikan fokus.
+          * Dikirim saat toast terakhir ditutup lewat keyboard. Fokus kembali ke elemen sebelumnya, kecuali kamu pindahkan di sini.
          */
         "onTacEmpty"?: (event: TacToasterCustomEvent<void>) => void;
     }
     interface TacToggle {
         /**
-          * Posisi switch.
+          * Sedang menyala.
           * @default false
          */
         "checked"?: boolean;
         /**
-          * Switch tidak bisa dipakai.
+          * Toggle tidak bisa dipakai.
           * @default false
          */
         "disabled"?: boolean;
@@ -1766,7 +1766,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * Teks di sebelah switch.
+          * Teks di sebelah toggle.
           * @default ''
          */
         "label"?: string;
@@ -1775,11 +1775,11 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * Dikirim setiap posisinya berubah, termasuk saat balik karena gagal disimpan.
+          * Dikirim setiap user mengubah posisinya, dan saat toggle balik karena gagal disimpan.
          */
         "onTacChange"?: (event: TacToggleCustomEvent<boolean>) => void;
         /**
-          * Menyimpan nilai baru, misalnya ke server. Kalau gagal (reject), switch-nya balik sendiri.
+          * Function untuk menyimpan nilai baru, misalnya ke server. Kalau promise-nya reject, toggle balik sendiri.
          */
         "save"?: (value: boolean) => Promise<void>;
     }

@@ -1,5 +1,6 @@
 :host {
   display: inline-block;
+  position: relative; /* keeps the hidden status text inside */
   --face: var(--tac-yellow);
   --edge: var(--tac-yellow-edge);
   --text: var(--tac-on-yellow);
@@ -157,5 +158,24 @@ button:disabled .face {
 @keyframes breathe {
   to {
     opacity: 0.2;
+  }
+}
+
+/* Without its colours, a rim makes it look like a key. */
+@media (forced-colors: active) {
+  :host([variant='danger']) {
+    --face: Canvas;
+    --edge: CanvasText;
+    --text: CanvasText;
+  }
+
+  .face {
+    border: 1.5px solid var(--edge);
+  }
+
+  button:disabled .face {
+    border-color: GrayText;
+    background: Canvas;
+    color: GrayText;
   }
 }

@@ -91,6 +91,7 @@ export class TacTabs {
     this.panels.forEach(({ el }, i) => {
       el.inert = i !== this.current;
       el.tabIndex = i === this.current ? 0 : -1;
+      if (i === this.current) el.style.visibility = ''; // not a frame later, or a quick Tab goes past it
     });
   }
 
