@@ -1,5 +1,6 @@
 :host {
   display: inline-block;
+  position: relative; /* keeps the hidden status text inside */
   --face: var(--tac-yellow);
   --edge: var(--tac-yellow-edge);
   --text: var(--tac-on-yellow);

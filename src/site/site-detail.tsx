@@ -166,6 +166,9 @@ export class SiteDetail {
             <tac-icon name={this.copied ? 'check' : 'copy'} />
             {this.copied ? 'Tersalin' : 'Salin kode'}
           </tac-button>
+          <span class="sr-only" role="status">
+            {this.copied ? 'Kode tersalin.' : ''}
+          </span>
         </section>
 
         {api && (

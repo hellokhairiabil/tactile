@@ -15,22 +15,23 @@ export const demo: Demo = {
   setup(stage) {
     const form = stage.querySelector('form')!;
     const output = stage.querySelector('p')!;
-    const show = (title: string) => {
+    const show = (title: string, live: 'off' | 'polite') => {
       const fields: string[] = [];
       new FormData(form).forEach((value, name) => fields.push(`${name}=${value || '(kosong)'}`));
+      output.setAttribute('aria-live', live);
       output.textContent = `${title}: ${fields.join(', ')}`;
     };
-    form.addEventListener('tacChange', () => show('Isi form'));
+    form.addEventListener('tacChange', () => show('Isi form', 'off')); // or a screen reader repeats the form on every key
     // Nothing is sent anywhere.
     form.addEventListener('submit', event => {
       event.preventDefault();
-      show('Lolos, ini yang akan dikirim');
+      show('Lolos, ini yang akan dikirim', 'polite');
     });
     // The fields report their values only once they have rendered.
     customElements
       .whenDefined('tac-input')
       .then(() => Promise.all(Array.from(stage.querySelectorAll('tac-input'), input => input.componentOnReady())))
-      .then(() => requestAnimationFrame(() => show('Isi form')));
+      .then(() => requestAnimationFrame(() => show('Isi form', 'off')));
   },
   notes: [
     {

@@ -51,7 +51,7 @@ export class TacButton {
 
   render() {
     const isPressKey = (event: KeyboardEvent) => event.key === ' ' || event.key === 'Enter';
-    return (
+    return [
       <button
         type="button"
         class="hit"
@@ -69,7 +69,10 @@ export class TacButton {
         <span class="face">
           <slot />
         </span>
-      </button>
-    );
+      </button>,
+      <span class="sr-only" aria-live="polite">
+        {this.busy ? 'Sedang diproses…' : ''}
+      </span>,
+    ];
   }
 }

@@ -46,6 +46,7 @@ export class TacCarousel {
 
   private view!: HTMLElement;
   private handle?: HTMLElement;
+  private status!: HTMLElement;
   private slides: HTMLElement[] = [];
   private stride = 1; // px from one slide to the next
   private pressedAt?: number;
@@ -206,11 +207,11 @@ export class TacCarousel {
 
   private onKeyDown(event: KeyboardEvent) {
     const last = this.stops.length - 1;
+    const onHandle = event.currentTarget !== this.view;
     const targets: Record<string, number> = {
       ArrowRight: this.index + 1,
-      ArrowUp: this.index + 1,
       ArrowLeft: this.index - 1,
-      ArrowDown: this.index - 1,
+      ...(onHandle && { ArrowUp: this.index + 1, ArrowDown: this.index - 1 }), // on the slides these scroll the page
       Home: 0,
       End: last,
     };
@@ -219,6 +220,7 @@ export class TacCarousel {
     this.take();
     this.position.jump(this.stops[Math.min(last, Math.max(0, targets[event.key]))]);
     this.show(); // at once: keys get pressed too often to wait for
+    if (!onHandle) this.status.textContent = positionText(this.index, this.stops.length, this.slides.length); // the handle says it by itself
     this.loop.start();
   }
 
@@ -260,6 +262,7 @@ export class TacCarousel {
           <span class="handle" ref={el => (this.handle = el)} />
         </div>
       ),
+      <span class="sr-only" role="status" ref={el => (this.status = el!)} />,
     ];
   }
 }

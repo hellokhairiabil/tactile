@@ -34,6 +34,17 @@ body {
   outline-offset: 2px;
 }
 
+/* Only for screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px !important; /* a stage stretches everything in it */
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 site-app {
   display: block;
   position: relative;

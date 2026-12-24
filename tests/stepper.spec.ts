@@ -38,4 +38,5 @@ test('takes typing and keys, stops at the limit and keeps focus', async ({ page 
   await expect.poll(digits).toBe('0');
   await host.getByRole('button', { name: /^Tambah/ }).click();
   await expect.poll(digits).toBe('1');
+  await expect(host.getByRole('status')).toHaveText(/^1\s/); // said out loud, because the focus is not on the number
 });

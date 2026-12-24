@@ -22,15 +22,21 @@ export const demo: Demo = {
 <tac-icon-button icon="bell" label="Ingatkan" pressed="false"></tac-icon-button>
 <tac-icon-button icon="copy" label="Salin link"></tac-icon-button>
 </div><!-- data-demo -->
-</article><!-- data-demo -->`,
+</article><!-- data-demo -->
+<p role="status" class="sr-only" data-demo></p>`,
   setup(stage) {
     const [, , bell, copy] = Array.from(stage.querySelectorAll('tac-icon-button'));
+    const status = stage.querySelector('[role=status]')!;
     let timer = 0;
     bell.addEventListener('tacChange', event => (event as CustomEvent<boolean>).detail && bell.swing());
     copy.addEventListener('click', () => {
       clearTimeout(timer);
-      Object.assign(copy, { icon: 'check', label: 'Tersalin' });
-      timer = window.setTimeout(() => Object.assign(copy, { icon: 'copy', label: 'Salin link' }), 1600 * speedOf(copy));
+      const show = (icon: string, said: string) => {
+        copy.icon = icon;
+        status.textContent = said; // the button keeps its name, the result is said separately
+      };
+      show('check', 'Link tersalin.');
+      timer = window.setTimeout(() => show('copy', ''), 1600 * speedOf(copy));
     });
     return () => clearTimeout(timer);
   },
