@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0
+Icon.
+- Icon: empat cara bergerak, yaitu morph, swap, draw, dan swing. Semuanya bisa berbalik di tengah jalan.
+- Icon Button: icon-nya kecil, area tap-nya tetap 44px dan nggak tumpang tindih.
+- Dock: item di sekitar pointer ikut membesar. Di HP, geser jari, baca label, lepas buat memilih.
+- Semua komponen sekarang diuji juga di WebKit, mesin yang dipakai Safari.
+- Kartu Menu nggak meluber lagi di layar sempit.
+
 ## 0.7.1
 - Halaman komponen terbuka seketika. Sejak 0.4.0, pindah halaman bisa beku sekitar 4 detik karena animasinya menahan render.
 - Halaman utama tetap hidup di belakang, jadi waktu kembali nggak ada yang ke-reset.

@@ -122,6 +122,7 @@ export class SiteApp {
     }
     this.nameStage(old, shared);
     const transition = document.startViewTransition(swap);
+    transition.ready.catch(() => {}); // skipped when the next tap comes first, which is fine
     void transition.updateCallbackDone.then(finish);
     void transition.finished.finally(() => this.nameStage(next));
   }
