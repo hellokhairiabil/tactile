@@ -75,7 +75,7 @@ export const demo: Demo = {
   group: 'Data',
   fill: true,
   width: 'wide',
-  summary: 'Menentukan sendiri jumlah kolomnya, dan itemnya meluncur ke tempat baru.',
+  summary: 'Jumlah kolomnya menyesuaikan lebar, dan item-nya bergeser ke posisi baru.',
   html: `<tac-grid min="7" gap="8">
 ${districts.map(([name, city]) => `  <div class="district"><b>${name}</b><small>Jakarta ${city}</small></div>`).join('\n')}
 </tac-grid>
@@ -86,15 +86,15 @@ ${districts.map(([name, city]) => `  <div class="district"><b>${name}</b><small>
   notes: [
     {
       title: 'Tanpa media query',
-      text: 'Jumlah kolom datang dari lebar grid dan lebar minimal item dalam em. Teks diperbesar pun kolomnya ikut berkurang.',
+      text: 'Jumlah kolom dihitung dari lebar grid, bukan lebar layar. Lebar minimalnya memakai em, jadi kolomnya juga berkurang saat teks diperbesar.',
     },
     {
-      title: 'Meluncur cuma saat kolomnya berubah',
-      text: 'Selama jumlah kolom tetap, item mengikuti ukuran kotak apa adanya, jadi resize tidak terasa tertinggal.',
+      title: 'Bergerak cuma kalau perlu',
+      text: 'Item baru bergeser kalau jumlah kolomnya berubah. Selama jumlahnya sama, item langsung mengikuti lebar grid, jadi tidak terasa tertinggal saat di-resize.',
     },
     {
-      title: 'Teksnya tidak pernah gepeng',
-      text: 'Item yang melebar dibuka pelan-pelan, bukan di-scale, jadi huruf di dalamnya tetap utuh.',
+      title: 'Teksnya tidak gepeng',
+      text: 'Item yang melebar dibuka pelan-pelan, bukan di-scale. Jadi hurufnya tidak ikut tertarik.',
     },
   ],
 };

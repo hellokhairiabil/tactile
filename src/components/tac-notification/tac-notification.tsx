@@ -4,20 +4,20 @@ import { tick } from '../../utils/motion';
 /**
  * @slot - Isi pesan.
  * @slot icon - Icon di depan, opsional.
- * @slot actions - Tombol untuk menindaklanjuti, opsional.
+ * @slot actions - Tombol aksi, opsional.
  */
 @Component({ tag: 'tac-notification', styleUrl: 'tac-notification.css', shadow: true })
 export class TacNotification {
   /** Judul notifikasi. */
   @Prop() heading = '';
 
-  /** Waktunya, apa adanya, misalnya `10.42` atau `Kemarin`. */
+  /** Waktu, ditulis apa adanya, misalnya `10.42` atau `Kemarin`. */
   @Prop() time = '';
 
   /** Belum dibaca. */
   @Prop({ mutable: true, reflect: true }) unread = false;
 
-  /** Dikirim saat notifikasinya ditandai terbaca lewat tap. */
+  /** Dikirim saat user menandai notifikasinya terbaca. Isinya nilai `unread` yang baru, yaitu `false`. */
   @Event() tacChange!: EventEmitter<boolean>;
 
   private byKeyboard = false;

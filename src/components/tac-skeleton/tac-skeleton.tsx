@@ -4,7 +4,7 @@ import { speedOf } from '../../utils/motion';
 const GRACE_MS = 150; // shorter waits show nothing, a flash is worse than a pause
 
 /**
- * @slot - Isi sebenarnya.
+ * @slot - Isi yang tampil setelah selesai dimuat.
  */
 @Component({ tag: 'tac-skeleton', styleUrl: 'tac-skeleton.css', shadow: true })
 export class TacSkeleton {
@@ -12,7 +12,7 @@ export class TacSkeleton {
   @Prop({ reflect: true }) loading = false;
 
   /**
-   * Jumlah baris placeholder. Samakan dengan isinya supaya layout tidak bergeser.
+   * Jumlah baris skeleton. Samakan dengan isinya supaya layout tidak bergeser.
    * @min 1
    * @max 6
    */
