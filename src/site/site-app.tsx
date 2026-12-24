@@ -138,7 +138,7 @@ export class SiteApp {
     return [
       <h1>Yang kuning bisa dimainkan.</h1>,
       <p class="lead">
-        Design system kecil berisi {demos.length} web component. Semuanya aktif: tap, geser, atau pakai keyboard.
+        Design system kecil berisi {demos.length} web component. Semuanya bisa langsung dicoba: tap, geser, atau pakai keyboard.
       </p>,
       byGroup.map(({ group, items }) => (
         <section class="group" key={group}>

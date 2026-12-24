@@ -1,16 +1,16 @@
 # tactile
 
-Design system kecil dari web component, dibuat dengan [Stencil](https://stenciljs.com). Situsnya playground: semua komponen aktif dan bisa langsung dimainkan.
+Design system kecil dari web component, dibuat dengan [Stencil](https://stenciljs.com). Situsnya berupa playground, jadi semua komponen bisa langsung dimainkan.
 
 **Demo:** https://tactile.hello-khairiabil.workers.dev
 
-Namanya dari *tactile paving*, ubin kuning bertekstur di trotoar. Garis artinya jalan terus, titik artinya berhenti dulu. Jalur itu juga yang menuntun halaman demonya.
+Namanya dari *tactile paving*, ubin kuning bertekstur di trotoar. Garis artinya jalan terus, titik artinya berhenti dulu. Jalur yang sama ada di sisi kiri halaman demonya.
 
 ## Prinsip
 
 1. **Yang kuning bisa disentuh.** Kuning nggak pernah dipakai buat hiasan, jadi orang tahu mana yang bisa ditekan atau digeser.
-2. **Semua animasi bisa dipotong.** Dibalik di tengah jalan, dia lanjut dari posisi terakhir. Nggak ada tap yang diabaikan karena animasi belum selesai.
-3. **Tetap jalan tanpa mouse, tanpa animasi, dan dengan teks besar.** Keyboard, reduced motion, dan teks 200% dites untuk semua komponen.
+2. **Semua animasi bisa dibalik kapan aja.** Kalau di-tap lagi sebelum selesai, gerakannya berbalik dari posisi terakhir. Nggak ada tap yang diabaikan karena animasi belum selesai.
+3. **Tetap jalan tanpa mouse, tanpa animasi, dan dengan teks besar.** Reduced motion dan teks 200% dites di semua komponen, keyboard di sebagian besar.
 
 Panel di bawah halaman demo dipakai untuk membuktikannya: slow motion 5×, area tap yang biasanya nggak kelihatan, ukuran teks, dan mode gelap.
 
@@ -27,7 +27,7 @@ Cocok buat coba-coba. Isinya selalu ikut versi terbaru, jadi jangan dipakai di p
 
 ## Cara kerjanya
 
-- **Satu sumber.** Pengaturan, contoh kode, dan daftar API di playground dibaca dari tipe dan komentar di kode komponennya, jadi nggak bisa beda.
+- **Satu sumber.** Pengaturan dan daftar API di playground dibaca dari tipe dan komentar di kode komponennya, dan contoh kodenya dari demo yang tampil. Jadi nggak bisa beda.
 - **Nambah komponen** cukup bikin folder `src/components/tac-nama` berisi komponen dan `tac-nama.demo.ts`. Halaman dan tesnya muncul sendiri.
 - **Satu tes untuk semua komponen** ([`every-component.spec.ts`](tests/every-component.spec.ts)): tanpa error, lolos axe di mode terang dan gelap, area tap minimal 44px, muat di layar 360px dengan teks 200%, dan nggak ada yang bergerak saat reduced motion. Tes per komponen cuma mengecek yang khas.
 
@@ -45,10 +45,10 @@ Screen reader asli dan Safari di iPhone.
 ```bash
 npm install
 npm run dev    # coba di browser
-npm test       # unit test + test browser (Chromium)
+npm test       # unit test + tes browser (Chromium)
 ```
 
-Test browser butuh Chromium: `npx playwright install chromium`, atau set `CHROMIUM_PATH`.
+Tes browser butuh Chromium: `npx playwright install chromium`, atau set `CHROMIUM_PATH`.
 
 Coba di HP (satu Wi-Fi): `npm run dev -- --address 0.0.0.0`, lalu buka `http://<IP laptop>:3333`.
 

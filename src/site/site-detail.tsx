@@ -116,7 +116,7 @@ export class SiteDetail {
             <dd>
               {this.renderDocs(row.docs)}
               <code class="type">{row.type}</code>
-              {row.default && row.default !== "''" && <span class="default">Bawaan: {row.default.replaceAll("'", '')}</span>}
+              {row.default && row.default !== "''" && <span class="default">Default: {row.default.replaceAll("'", '')}</span>}
             </dd>
           </div>
         ))}
@@ -142,7 +142,7 @@ export class SiteDetail {
         </div>
 
         <section>
-          <h2>Detail yang dipikirkan</h2>
+          <h2>Kenapa dibuat begini</h2>
           <div class="notes">
             {demo.notes.map(note => (
               <div>
