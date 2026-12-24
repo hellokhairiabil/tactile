@@ -1,0 +1,84 @@
+:host {
+  display: grid;
+  position: relative;
+}
+
+.content,
+.lines {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* Leaving is quicker than arriving. */
+.content {
+  transition: opacity var(--tac-mid) ease-out;
+}
+
+.content.hidden {
+  opacity: 0;
+  transition-duration: var(--tac-fast);
+}
+
+.lines {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--tac-fast) ease-out;
+}
+
+/* Over content that is already there, the lines must not make the box any taller. */
+.lines.covering {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.lines.shown {
+  opacity: 1;
+  transition-duration: var(--tac-mid);
+}
+
+/* Each bar takes exactly one line of the surrounding text. */
+i {
+  display: block;
+  height: 1lh;
+  padding-block: calc((1lh - 0.7em) / 2);
+  contain: paint;
+}
+
+i::before {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: 0.35em;
+  background: var(--tac-line);
+}
+
+i:last-child:not(:first-child) {
+  width: 60%;
+}
+
+.shown i {
+  position: relative;
+}
+
+.shown i::after {
+  content: '';
+  position: absolute;
+  inset: calc((1lh - 0.7em) / 2) 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--tac-layer-3) 70%, transparent), transparent);
+  translate: -100% 0;
+  animation: sheen calc(1800ms * var(--tac-speed)) linear infinite;
+}
+
+@keyframes sheen {
+  60%,
+  100% {
+    translate: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shown i::after {
+    content: none;
+  }
+}

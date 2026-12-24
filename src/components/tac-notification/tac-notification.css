@@ -1,0 +1,167 @@
+:host {
+  display: flex;
+  position: relative;
+  gap: 12px;
+  padding: min(0.875rem, 16px);
+  border-radius: var(--tac-radius-l);
+  background: var(--tac-layer-2);
+  text-align: left;
+  line-height: 1.4;
+  transition:
+    background-color var(--tac-fast) ease-out,
+    scale var(--tac-fast) ease-out;
+}
+
+:host([unread]:active) {
+  scale: 0.99;
+}
+
+/* Pressing an action is not pressing the row. */
+:host([unread]:has([slot='actions']:active)) {
+  scale: 1;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px; /* px: when text grows, the room goes to the words */
+  height: 40px;
+  border-radius: var(--tac-radius);
+  background: var(--tac-layer-1);
+  font-size: 20px;
+}
+
+.dot {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--tac-yellow-edge);
+  border-radius: 50%;
+  background: var(--tac-yellow);
+  opacity: 0;
+  scale: 0.3;
+  transition:
+    opacity var(--tac-fast) ease-out,
+    scale var(--tac-mid) var(--tac-out);
+}
+
+:host([unread]) .dot {
+  opacity: 1;
+  scale: 1;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The time shares the first line until the text needs 10em to itself, then moves below the message.
+   The basis is in em, so bigger text does the same as a narrower box. */
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 0.75rem;
+}
+
+.text {
+  flex: 1 1 10em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+button {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--tac-radius-l);
+}
+
+button:focus-visible {
+  outline: none;
+}
+
+button:focus-visible::after {
+  outline: 3px solid var(--tac-ink);
+  outline-offset: -3px;
+}
+
+:host([unread]) button {
+  font-weight: 800;
+}
+
+button[aria-disabled] {
+  cursor: default;
+}
+
+#message {
+  color: var(--tac-ink-2);
+  font-size: 0.9375rem;
+}
+
+.time {
+  color: var(--tac-ink-2);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55rem; /* sits on the heading's line */
+  white-space: nowrap;
+}
+
+/* Above the stretched button, so actions and links stay their own targets. */
+.actions,
+::slotted(a) {
+  position: relative;
+  z-index: 1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: fit-content;
+}
+
+::slotted([slot='actions']) {
+  margin-top: 0.625rem;
+}
+
+:host([data-instant]),
+:host([data-instant]) .dot {
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :host([unread]:hover) {
+    background: var(--tac-layer-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host,
+  :host([unread]:active) {
+    scale: 1;
+    transition-property: background-color;
+  }
+
+  .dot,
+  :host([unread]) .dot {
+    scale: 1;
+    transition-property: opacity;
+  }
+}
