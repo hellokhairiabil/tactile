@@ -1,0 +1,132 @@
+:host {
+  --opening: calc(280ms * var(--tac-speed));
+  --closing: calc(200ms * var(--tac-speed));
+  display: block;
+}
+
+:is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  font: inherit;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: left;
+  text-wrap: balance;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--tac-radius-l);
+}
+
+/* A key that stays down while the item is open, like a latched switch. */
+.key {
+  position: relative;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--tac-radius-s);
+  background: var(--tac-yellow);
+  color: var(--tac-on-yellow);
+  box-shadow: 0 var(--tac-depth) 0 var(--tac-yellow-edge);
+  translate: 0 calc(var(--tac-depth) / -2);
+  transition:
+    translate var(--tac-fast) var(--tac-out),
+    box-shadow var(--tac-fast) var(--tac-out);
+}
+
+:host([open]) .key,
+button:active .key {
+  translate: 0 calc(var(--tac-depth) / 2);
+  box-shadow: 0 0 0 var(--tac-yellow-edge);
+}
+
+.key::before,
+.key::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1px) 0.4375rem;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.key::after {
+  rotate: 90deg;
+  transition: scale var(--closing) var(--tac-out);
+}
+
+:host([open]) .key::after {
+  scale: 0 1;
+}
+
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--closing) var(--tac-out);
+}
+
+:host([open]) .fold {
+  grid-template-rows: 1fr;
+  transition-duration: var(--opening);
+}
+
+#content {
+  min-height: 0;
+  overflow: clip;
+}
+
+/* A little behind the height on the way in, ahead of it on the way out. */
+.text {
+  padding: 0 1rem 1.25rem;
+  color: var(--tac-ink-2);
+  text-wrap: pretty;
+  opacity: 0;
+  transition: opacity var(--tac-fast) ease-out;
+}
+
+:host([open]) .text {
+  opacity: 1;
+  transition: opacity calc(180ms * var(--tac-speed)) ease-out calc(40ms * var(--tac-speed));
+}
+
+::slotted(*) {
+  max-width: 38rem;
+  margin: 0;
+}
+
+::slotted(:not(:first-child)) {
+  margin-top: 0.75em;
+}
+
+:host([data-instant]) :is(.fold, .key),
+:host([data-instant]) .key::after {
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:hover .key {
+    background: color-mix(in srgb, var(--tac-yellow), var(--tac-layer-3) 22%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold,
+  :host([open]) .fold,
+  .key,
+  .key::after {
+    transition: none;
+  }
+}
