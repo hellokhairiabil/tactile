@@ -61,7 +61,7 @@ button {
 }
 
 /* A light key needs a rim, or it melts into a light card. */
-:host([variant='secondary']:not([disabled])) .face {
+:host([variant='secondary']:not(:disabled)) .face {
   border: 1.5px solid var(--edge);
 }
 

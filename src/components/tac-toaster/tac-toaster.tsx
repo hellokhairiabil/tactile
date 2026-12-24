@@ -1,5 +1,6 @@
-import { Component, Element, Event, type EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
+import { Component, Element, h, Host, Method, Prop, State } from '@stencil/core';
 import { prefersLessMotion, speedOf } from '../../utils/motion';
+import { followPointer } from '../../utils/pointer';
 import { PausableTimer, shouldDismiss } from './toast-logic';
 
 interface Toast {
@@ -7,23 +8,11 @@ interface Toast {
   message: string;
 }
 
-interface Drag {
-  id: number;
-  pointerId: number;
-  el: HTMLElement;
-  startX: number;
-  dx: number;
-  lastX: number;
-  lastTime: number;
-  velocity: number;
-}
-
 const MAX_VISIBLE = 3;
 // CSS lengths, so the stack follows the text size without measuring anything.
 const FANNED_STEP = '(var(--toast-height) + 8px)'; // one toast plus the gap
 const STACKED_STEP = '10px'; // how much of each older toast shows
 const TAP_SLOP = 8;
-const VELOCITY_WINDOW_MS = 100; // a finger that rests this long before lifting is not a flick
 const HINT_SHIFT = 32;
 const HINT_MS = 700;
 
@@ -39,6 +28,7 @@ export class TacToaster {
    * @min 1000
    * @max 10000
    * @step 500
+   * @unit ms
    */
   @Prop() duration = 4000;
 
@@ -47,11 +37,9 @@ export class TacToaster {
    * @min 0
    * @max 6000
    * @step 500
+   * @unit ms
    */
   @Prop() hintAfter = 3000;
-
-  /** Dikirim saat toast terakhir ditutup lewat keyboard. Fokus kembali ke elemen sebelumnya, kecuali kamu pindahkan di sini. */
-  @Event() tacEmpty!: EventEmitter<void>;
 
   @State() toasts: Toast[] = [];
 
@@ -61,7 +49,7 @@ export class TacToaster {
   @State() focused = false;
   @State() pinned = false; // fanned out by a tap, for screens without hover
   @State() leaving = new Set<number>();
-  private drag?: Drag;
+  private held?: number; // id of the toast under the finger
   private swiped = false;
   private hint?: Animation;
   private cameFrom?: HTMLElement; // had the focus before it came to a toast
@@ -76,6 +64,9 @@ export class TacToaster {
     document.removeEventListener('pointerdown', this.onOutsidePointerDown);
     this.timers.forEach(timer => timer.stop());
     this.timers.clear();
+    this.toasts = []; // without a timer they would never leave
+    this.leaving = new Set();
+    this.held = undefined;
   }
 
   componentDidRender() {
@@ -128,7 +119,7 @@ export class TacToaster {
 
   /** Menampilkan toast baru. */
   @Method()
-  async show(message: string): Promise<number> {
+  async show(message: string): Promise<void> {
     const id = this.nextId++;
     this.raise();
     this.startTimer(id);
@@ -138,7 +129,6 @@ export class TacToaster {
     const overflow = next.filter(toast => !this.leaving.has(toast.id)).slice(MAX_VISIBLE);
     // Direction 0: fade at the back of the stack instead of sliding sideways.
     overflow.forEach(toast => this.dismiss(toast.id, 0));
-    return id;
   }
 
   // The top layer sits above everything, whatever z-index or overflow the page around it uses.
@@ -151,11 +141,11 @@ export class TacToaster {
   private forget(id: number) {
     this.timers.get(id)?.stop();
     this.timers.delete(id);
-    if (this.drag?.id === id) this.drag = undefined;
+    if (this.held === id) this.held = undefined;
   }
 
   private syncTimers = () => {
-    const paused = this.expanded || !!this.drag || document.hidden;
+    const paused = this.expanded || this.held !== undefined || document.hidden;
     this.timers.forEach(timer => (paused ? timer.pause() : timer.resume()));
   };
 
@@ -193,10 +183,7 @@ export class TacToaster {
     const index = open.findIndex(toast => toast.id === id);
     const neighbour = open[index + 1] ?? open[index - 1];
     if (neighbour) this.toastEl(neighbour.id)?.focus();
-    else {
-      this.tacEmpty.emit();
-      if (this.el.shadowRoot!.activeElement) this.cameFrom?.focus(); // or it would be gone together with the toast
-    }
+    else if (this.el.shadowRoot!.activeElement) this.cameFrom?.focus(); // or it would be gone together with the toast
     this.dismiss(id);
   }
 
@@ -208,47 +195,34 @@ export class TacToaster {
 
   private onPointerDown(event: PointerEvent, id: number) {
     const el = event.currentTarget as HTMLElement;
-    if (this.drag || event.button !== 0 || el.hasAttribute('data-leaving')) return;
+    if (this.held !== undefined || event.button !== 0 || el.hasAttribute('data-leaving')) return;
     if ((event.target as Element).closest('button')) return;
-    el.setPointerCapture(event.pointerId);
     // Pick the toast up where it is, even halfway through the hint.
-    const offset = parseFloat(getComputedStyle(el).translate) || 0;
+    const start = parseFloat(getComputedStyle(el).translate) || 0;
+    let x = start;
     this.stopHint(el);
     el.setAttribute('data-dragging', '');
-    el.style.setProperty('--drag', `${offset}px`);
-    const { clientX, timeStamp, pointerId } = event;
-    this.drag = { id, pointerId, el, startX: clientX - offset, dx: offset, lastX: clientX, lastTime: timeStamp, velocity: 0 };
+    el.style.setProperty('--drag', `${x}px`);
+    this.held = id;
     this.syncTimers();
-  }
-
-  private onPointerMove(event: PointerEvent) {
-    const drag = this.drag;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-    const elapsed = event.timeStamp - drag.lastTime;
-    if (elapsed > 0) drag.velocity = (event.clientX - drag.lastX) / elapsed;
-    drag.lastX = event.clientX;
-    drag.lastTime = event.timeStamp;
-    drag.dx = event.clientX - drag.startX;
-    // Written straight to the DOM: a re-render per finger movement is wasted work.
-    drag.el.style.setProperty('--drag', `${drag.dx}px`);
-  }
-
-  private onPointerEnd(event: PointerEvent) {
-    const drag = this.drag;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-    this.drag = undefined;
-    drag.el.removeAttribute('data-dragging');
-    const rested = event.timeStamp - drag.lastTime > VELOCITY_WINDOW_MS;
-    const velocity = rested ? 0 : drag.velocity;
-    if (event.type === 'pointerup' && shouldDismiss(drag.dx, velocity, drag.el.offsetWidth)) {
-      this.swiped = true; // no more hints needed
-      this.dismiss(drag.id, Math.sign(drag.dx));
-    } else {
-      drag.el.style.removeProperty('--drag');
-      const tapped = event.type === 'pointerup' && Math.abs(drag.dx) < TAP_SLOP;
-      if (tapped && event.pointerType !== 'mouse') this.pinned = true;
-    }
-    this.syncTimers();
+    followPointer(event, {
+      move: dx => {
+        x = start + dx;
+        el.style.setProperty('--drag', `${x}px`); // straight to the DOM: a re-render per finger movement is wasted work
+      },
+      end: ({ vx, cancelled }) => {
+        this.held = undefined;
+        el.removeAttribute('data-dragging');
+        if (!cancelled && shouldDismiss(x, vx, el.offsetWidth)) {
+          this.swiped = true; // no more hints needed
+          this.dismiss(id, Math.sign(x));
+        } else {
+          el.style.removeProperty('--drag');
+          if (!cancelled && Math.abs(x) < TAP_SLOP && event.pointerType !== 'mouse') this.pinned = true;
+        }
+        this.syncTimers();
+      },
+    });
   }
 
   private setHovering(event: PointerEvent, value: boolean) {
@@ -311,9 +285,6 @@ export class TacToaster {
               aria-label={toast.message}
               onKeyDown={e => this.onKeyDown(e, toast.id)}
               onPointerDown={e => this.onPointerDown(e, toast.id)}
-              onPointerMove={e => this.onPointerMove(e)}
-              onPointerUp={e => this.onPointerEnd(e)}
-              onPointerCancel={e => this.onPointerEnd(e)}
             >
               <i class="grip" aria-hidden="true" />
               <span>{toast.message}</span>

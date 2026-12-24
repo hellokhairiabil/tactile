@@ -1,4 +1,4 @@
-import { AttachInternals, Component, h, Prop } from '@stencil/core';
+import { AttachInternals, Component, Element, h, Prop, State } from '@stencil/core';
 import { speedOf } from '../../utils/motion';
 
 const MIN_PRESS_MS = 90; // a quick tap is shorter than one frame of animation
@@ -8,6 +8,8 @@ const MIN_PRESS_MS = 90; // a quick tap is shorter than one frame of animation
  */
 @Component({ tag: 'tac-button', styleUrl: 'tac-button.css', shadow: { delegatesFocus: true }, formAssociated: true })
 export class TacButton {
+  @Element() el!: HTMLElement;
+
   /** Tampilan tombol. Cukup satu `primary` dalam satu layar. */
   @Prop({ reflect: true }) variant: 'primary' | 'secondary' | 'ghost' | 'danger' = 'primary';
 
@@ -25,28 +27,43 @@ export class TacButton {
 
   @AttachInternals() internals!: ElementInternals;
 
+  @State() private blocked = false; // by a <fieldset disabled> around it
+
   private pressedAt = 0;
+  private timer = 0;
+
+  componentDidLoad() {
+    // click() from a script only reaches the host, never the button inside.
+    this.el.addEventListener('click', event => this.onClick(event));
+  }
+
+  formDisabledCallback(disabled: boolean) {
+    this.blocked = disabled;
+  }
 
   private press(button: HTMLElement) {
     if (this.busy) return;
+    clearTimeout(this.timer); // of a quick press just before this one
     this.pressedAt = performance.now();
     button.setAttribute('data-pressed', '');
   }
 
   private release(button: HTMLElement) {
     const left = MIN_PRESS_MS * speedOf(button) - (performance.now() - this.pressedAt);
-    setTimeout(() => button.removeAttribute('data-pressed'), Math.max(0, left));
+    clearTimeout(this.timer);
+    this.timer = window.setTimeout(() => button.removeAttribute('data-pressed'), Math.max(0, left));
   }
 
+  /** First on the inner button, where a busy click stops before the page hears it. Then on the host. */
   private onClick(event: MouseEvent) {
     if (this.busy) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      return;
+    } else if (event.currentTarget === this.el && !event.defaultPrevented) {
+      // The real button lives in a shadow root, where the form can't see it.
+      if (this.type === 'submit') this.internals.form?.requestSubmit();
+      if (this.type === 'reset') this.internals.form?.reset();
     }
-    // The real button lives in a shadow root, where the form can't see it.
-    if (this.type === 'submit') this.internals.form?.requestSubmit();
-    if (this.type === 'reset') this.internals.form?.reset();
   }
 
   render() {
@@ -55,7 +72,7 @@ export class TacButton {
       <button
         type="button"
         class="hit"
-        disabled={this.disabled}
+        disabled={this.disabled || this.blocked}
         aria-busy={this.busy ? 'true' : undefined}
         onClick={e => this.onClick(e)}
         onPointerDown={e => e.button === 0 && this.press(e.currentTarget as HTMLElement)}

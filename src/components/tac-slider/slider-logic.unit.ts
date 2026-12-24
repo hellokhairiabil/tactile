@@ -11,6 +11,7 @@ describe('snap', () => {
     expect(snap(200, 0, 100, 1)).toBe(100);
     expect(snap(10, 0, 10, 4)).toBe(8);
     expect(snap(Number.NaN, 5, 10, 1)).toBe(5);
+    expect(snap(7.4, undefined!, undefined!, 1)).toBe(7);
   });
 });
 

@@ -5,6 +5,7 @@ it('reads a comma list, strings and pairs', () => {
   expect(parseOptions('Hari, Minggu, ,Bulan').map(o => o.value)).toEqual(['Hari', 'Minggu', 'Bulan']);
   expect(parseOptions(['A', { value: 'b', label: 'Bee' }])).toEqual([{ value: 'A', label: 'A' }, { value: 'b', label: 'Bee' }]);
   expect(parseOptions('')).toEqual([]);
+  expect(parseOptions(undefined)).toEqual([]);
 });
 
 describe('a dragged thumb', () => {

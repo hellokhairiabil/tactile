@@ -1,6 +1,6 @@
 import { Component, Element, Event, type EventEmitter, h, Prop, State, Watch } from '@stencil/core';
 import { prefersLessMotion, speedOf, tick } from '../../utils/motion';
-import { followPointer } from '../../utils/pointer';
+import { followPointer, landedOnDraggable } from '../../utils/pointer';
 import { frameLoop, Spring } from '../../utils/spring';
 import { type Edges, scrollToShow, stretched, swipeTarget } from './tabs-logic';
 
@@ -96,7 +96,7 @@ export class TacTabs {
   }
 
   private get current(): number {
-    return Math.min(this.panels.length - 1, Math.max(0, this.selected));
+    return Math.min(this.panels.length - 1, Math.max(0, Math.round(this.selected) || 0));
   }
 
   private get springs(): Spring[] {
@@ -188,7 +188,7 @@ export class TacTabs {
 
   // A mouse selects text here, so only a finger or a pen can swipe.
   private onPress(event: PointerEvent) {
-    if (event.pointerType !== 'mouse' && event.isPrimary) this.pressed = event;
+    if (event.pointerType !== 'mouse' && event.isPrimary && !landedOnDraggable(event)) this.pressed = event;
   }
 
   private onMove(event: PointerEvent) {

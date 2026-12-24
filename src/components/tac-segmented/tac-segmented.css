@@ -89,7 +89,7 @@ input {
   touch-action: none;
 }
 
-:host([disabled]) label {
+:host(:disabled) label {
   cursor: not-allowed;
 }
 

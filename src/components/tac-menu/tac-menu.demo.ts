@@ -14,7 +14,7 @@ export const demo: Demo = {
     <tac-menu-item icon="link">Salin link</tac-menu-item>
     <tac-menu-item icon="share-2" value="Bagikan">Bagikan…</tac-menu-item>
     <tac-menu-item icon="download" disabled>Unduh</tac-menu-item>
-    <tac-menu-item icon="trash" danger>Hapus</tac-menu-item>
+    <tac-menu-item icon="trash" variant="danger">Hapus</tac-menu-item>
   </tac-menu>
   <p data-demo role="status" style="margin: 0.75rem 0 0; min-height: 1.5em; color: var(--tac-ink-2)"></p>
 </div>`,

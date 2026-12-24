@@ -31,7 +31,7 @@ export class TacGrid {
    * @step 1
    * @unit em
    */
-  @Prop() min = 10;
+  @Prop() columnWidth = 10;
 
   /**
    * Jarak antar item.
@@ -54,7 +54,7 @@ export class TacGrid {
   }
 
   componentDidRender() {
-    this.settle(); // a new min or gap can change the columns without changing the size
+    this.settle(); // a new width or gap can change the columns without changing the size
   }
 
   disconnectedCallback() {
@@ -95,7 +95,7 @@ export class TacGrid {
 
   render() {
     return (
-      <Host style={{ '--min': `${this.min}em`, '--gap': `${this.gap}px` }}>
+      <Host style={{ '--column-width': `${this.columnWidth}em`, '--gap': `${this.gap}px` }}>
         <slot />
       </Host>
     );

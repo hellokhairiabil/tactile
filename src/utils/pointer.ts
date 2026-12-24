@@ -10,6 +10,14 @@ export interface Release {
   cancelled: boolean;
 }
 
+/** Whether a press inside `currentTarget` landed on something that needs the drag for itself, like a slider or a text field. */
+export function landedOnDraggable(event: PointerEvent): boolean {
+  const path = event.composedPath();
+  const inside = path.slice(0, path.indexOf(event.currentTarget!));
+  // A control that follows a finger sideways says so in CSS, or the browser would scroll instead.
+  return inside.some(el => el instanceof HTMLElement && (el.matches('input, textarea, select') || /^(none|pan-y)/.test(getComputedStyle(el).touchAction)));
+}
+
 /** Follows one finger or mouse from pointerdown until it lifts. Call it inside a pointerdown handler. */
 export function followPointer(
   down: PointerEvent,

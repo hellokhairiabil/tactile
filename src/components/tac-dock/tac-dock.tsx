@@ -17,6 +17,9 @@ const nameOf = (item: HTMLElement) => (item as { label?: string }).label || item
 export class TacDock {
   @Element() el!: HTMLElement;
 
+  /** Nama dock-nya, dibacakan oleh screen reader. */
+  @Prop() label = '';
+
   /**
    * Ukuran item yang ada di bawah pointer. 1 berarti tidak membesar.
    * @min 1
@@ -204,6 +207,7 @@ export class TacDock {
     return (
       <Host
         role="group"
+        aria-label={this.label || undefined}
         onPointerDown={(e: PointerEvent) => this.onPointerDown(e)}
         onPointerMove={(e: PointerEvent) => this.onPointerMove(e)}
         onPointerUp={(e: PointerEvent) => this.onPointerUp(e)}

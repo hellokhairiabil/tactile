@@ -1,4 +1,4 @@
-import { AttachInternals, Component, Element, Event, type EventEmitter, h, Host, Prop } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, type EventEmitter, h, Host, Prop, State } from '@stencil/core';
 import { prefersLessMotion, speedOf, tick } from '../../utils/motion';
 import { frameLoop, Spring } from '../../utils/spring';
 import { snap, withUnit } from '../tac-slider/slider-logic';
@@ -59,6 +59,8 @@ export class TacStepper {
 
   @AttachInternals() internals!: ElementInternals;
 
+  @State() private blocked = false; // by a <fieldset disabled> around it
+
   private initial = 1;
   private input?: HTMLInputElement;
   private area?: HTMLElement;
@@ -83,6 +85,10 @@ export class TacStepper {
     this.draw();
   }
 
+  connectedCallback() {
+    if (this.area) this.loop.start(); // it was moved in the page, maybe halfway through
+  }
+
   disconnectedCallback() {
     this.stop();
     this.loop.stop();
@@ -90,6 +96,10 @@ export class TacStepper {
 
   formResetCallback() {
     this.value = this.initial;
+  }
+
+  formDisabledCallback(disabled: boolean) {
+    this.blocked = disabled;
   }
 
   private get shown(): number {
@@ -182,7 +192,7 @@ export class TacStepper {
   private onHold(event: PointerEvent, direction: number) {
     this.stop();
     this.repeated = false;
-    if (event.button !== 0 || this.disabled) return;
+    if (event.button !== 0 || this.disabled || this.blocked) return;
     const speed = speedOf(this.el);
     let gap = FIRST_REPEAT;
     const repeat = () => {
@@ -254,7 +264,7 @@ export class TacStepper {
         class="hit"
         aria-label={`${direction < 0 ? 'Kurangi' : 'Tambah'} ${this.label}`.trim()}
         aria-disabled={atLimit ? 'true' : undefined}
-        disabled={this.disabled}
+        disabled={this.disabled || this.blocked}
         onPointerDown={e => this.onHold(e, direction)}
         onPointerMove={e => this.onSlide(e)}
         onPointerUp={() => this.stop()}
@@ -290,7 +300,7 @@ export class TacStepper {
               // The number pad of an iPhone has no minus sign, and only the decimal one has a comma.
               inputMode={this.min < 0 ? 'text' : Number.isInteger(this.step) ? 'numeric' : 'decimal'}
               autocomplete="off"
-              disabled={this.disabled}
+              disabled={this.disabled || this.blocked}
               aria-valuenow={String(this.shown)}
               aria-valuemin={String(this.min)}
               aria-valuemax={String(this.max)}

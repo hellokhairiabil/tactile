@@ -37,8 +37,11 @@ export interface ApiProp {
 }
 
 export interface Api {
+  /** Elements that only work inside this one, like `tac-menu-item`. */
+  helpers: string[];
   props: ApiProp[];
   events: { name: string; detail: string; docs: string }[];
   methods: { name: string; signature: string; docs: string }[];
   slots: { name: string; docs: string }[];
+  styles: { name: string; docs: string }[];
 }

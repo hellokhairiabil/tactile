@@ -19,7 +19,7 @@ tac-icon {
   flex: none;
 }
 
-:host([danger]) {
+:host([variant='danger']) {
   color: var(--tac-danger);
 }
 
@@ -29,7 +29,7 @@ tac-icon {
   color: var(--tac-on-yellow);
 }
 
-:host([danger]:focus) {
+:host([variant='danger']:focus) {
   background: var(--tac-danger);
   color: var(--tac-layer-3);
 }

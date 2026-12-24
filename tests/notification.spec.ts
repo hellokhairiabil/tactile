@@ -16,7 +16,7 @@ test('tapping the message marks it read once, and focus stays for the keyboard',
 
 test('an action that is done hands the focus to its row', async ({ page }) => {
   await page.goto('/notification');
-  await page.getByRole('button', { name: 'Sudah kuambil' }).press('Enter');
+  await page.getByRole('button', { name: 'Sudah diambil' }).press('Enter');
   await expect(page.getByRole('button', { name: 'Paket di pos satpam' })).toBeFocused();
 });
 

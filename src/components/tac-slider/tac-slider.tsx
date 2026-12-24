@@ -1,4 +1,4 @@
-import { AttachInternals, Component, Element, Event, type EventEmitter, h, Host, Prop } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, type EventEmitter, h, Host, Prop, State } from '@stencil/core';
 import { prefersLessMotion, speedOf, tick } from '../../utils/motion';
 import { followPointer } from '../../utils/pointer';
 import { frameLoop, Spring } from '../../utils/spring';
@@ -45,6 +45,8 @@ export class TacSlider {
 
   @AttachInternals() internals!: ElementInternals;
 
+  @State() private blocked = false; // by a <fieldset disabled> around it
+
   private initial = 0;
   private input?: HTMLInputElement;
   private control?: HTMLElement;
@@ -74,6 +76,10 @@ export class TacSlider {
     this.value = this.initial;
   }
 
+  formDisabledCallback(disabled: boolean) {
+    this.blocked = disabled;
+  }
+
   private get shown(): number {
     return snap(Number(this.value), this.min, this.max, this.step);
   }
@@ -95,7 +101,7 @@ export class TacSlider {
   }
 
   private onPress(event: PointerEvent) {
-    if (event.button !== 0 || this.disabled || this.held) return;
+    if (event.button !== 0 || this.disabled || this.blocked || this.held) return;
     this.hold();
     if (event.pointerType === 'touch') this.follow(event);
   }
@@ -161,7 +167,7 @@ export class TacSlider {
             min={min}
             max={max}
             step={step}
-            disabled={this.disabled}
+            disabled={this.disabled || this.blocked}
             aria-valuetext={text}
             ref={el => (this.input = el)}
             onInput={() => this.change(Number(this.input!.value))}

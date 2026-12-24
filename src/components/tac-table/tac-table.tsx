@@ -27,7 +27,7 @@ export class TacTable {
   @Prop({ mutable: true, reflect: true }) sort = '';
 
   /** Dikirim saat user mengurutkan lewat judul kolom. Isinya nilai `sort` yang baru. */
-  @Event() tacSort!: EventEmitter<string>;
+  @Event() tacChange!: EventEmitter<string>;
 
   @Element() el!: HTMLElement;
 
@@ -77,14 +77,14 @@ export class TacTable {
   private onSort({ key, label }: Column, event: MouseEvent) {
     tick();
     this.byKeyboard = event.detail === 0;
-    this.sort = nextSort(this.sort, key);
+    this.sort = nextSort(this.sort ?? '', key);
     const order = { ascending: 'naik', descending: 'turun', none: '' }[directionOf(this.sort, key)];
     this.status.textContent = order ? `Diurutkan menurut ${label}, ${order}.` : 'Kembali ke urutan asli.';
-    this.tacSort.emit(this.sort);
+    this.tacChange.emit(this.sort);
   }
 
   private renderHeader(column: Column) {
-    const direction = column.sortable ? directionOf(this.sort, column.key) : undefined;
+    const direction = column.sortable ? directionOf(this.sort ?? '', column.key) : undefined;
     return (
       <th key={column.key} role="columnheader" scope="col" aria-sort={direction} data-align={column.align} data-sortable={column.sortable}>
         {column.sortable ? (
@@ -101,10 +101,10 @@ export class TacTable {
     );
   }
 
-  private renderRow(row: Row) {
+  private renderRow(row: Row, columns: Column[]) {
     return (
       <tr key={this.idOf(row)} role="row" data-row>
-        {this.columns.map(({ key, label, align, format }, i) => {
+        {columns.map(({ key, label, align, format }, i) => {
           const value = row[key];
           const text = value !== undefined && format ? format(value) : value;
           return i === 0 ? (
@@ -122,6 +122,8 @@ export class TacTable {
   }
 
   render() {
+    // A framework passes undefined while the data is still on its way.
+    const [columns, rows] = [this.columns ?? [], this.rows ?? []];
     return (
       <Host data-instant={this.byKeyboard}>
         <div class="frame">
@@ -129,13 +131,13 @@ export class TacTable {
           <table role="table">
             {this.caption && <caption>{this.caption}</caption>}
             <thead role="rowgroup">
-              <tr role="row">{this.columns.map(column => this.renderHeader(column))}</tr>
+              <tr role="row">{columns.map(column => this.renderHeader(column))}</tr>
             </thead>
             <tbody role="rowgroup">
-              {sortRows(this.rows, this.sort).map(row => this.renderRow(row))}
-              {!this.rows.length && (
+              {sortRows(rows, this.sort ?? '').map(row => this.renderRow(row, columns))}
+              {!rows.length && (
                 <tr role="row">
-                  <td role="cell" class="empty" colSpan={this.columns.length || 1}>
+                  <td role="cell" class="empty" colSpan={columns.length || 1}>
                     Belum ada data.
                   </td>
                 </tr>

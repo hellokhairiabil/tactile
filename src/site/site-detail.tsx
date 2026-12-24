@@ -15,10 +15,10 @@ const loadApis = (): Promise<Record<string, Api>> =>
     return response.json();
   }));
 
-/** Unions the way they were written, everything else as TypeScript names it. */
-const typeOf = ({ type, values }: ApiProp) => {
+/** Unions the way they were written, everything else as TypeScript names it, with the unit of a number. */
+const typeOf = ({ type, values, unit }: ApiProp) => {
   const literals = values.filter(v => v.value !== undefined);
-  return literals.length > 1 && literals.length === values.length ? literals.map(v => `'${v.value}'`).join(' | ') : type;
+  return literals.length > 1 && literals.length === values.length ? literals.map(v => `'${v.value}'`).join(' | ') : unit ? `${type} (${unit})` : type;
 };
 
 @Component({ tag: 'site-detail', shadow: false })
@@ -32,14 +32,18 @@ export class SiteDetail {
 
   private initial: Record<string, Value> = {};
   private target?: Target;
+  private helpers: [tag: string, api: Api][] = [];
   private copyTimer = 0;
-  private follow = new MutationObserver(() => {
+  private sync = () => {
     const now = Object.fromEntries(Object.keys(this.initial).map(name => [name, this.target![name] ?? '']));
     if (Object.keys(now).some(name => now[name] !== this.values[name])) this.values = now;
-  });
+  };
+  private follow = new MutationObserver(this.sync);
 
   async componentDidLoad() {
-    const api = (await loadApis())[this.demo.tag];
+    const apis = await loadApis();
+    const api = apis[this.demo.tag];
+    this.helpers = api.helpers.map(tag => [tag, apis[tag]]);
     this.target = this.el.querySelector<Target>(`site-stage ${this.demo.tag}`) ?? undefined;
     await this.target?.componentOnReady?.();
     const knobs = api.props.filter(prop => knobFor(prop));
@@ -50,6 +54,7 @@ export class SiteDetail {
     for (const prop of knobs) if (query.has(prop.name)) this.set(prop.name, parseValue(query.get(prop.name)!, prop));
     // Playing with the component itself moves its controls too.
     this.follow.observe(this.target!, { attributes: true });
+    this.target!.addEventListener('tacChange', this.sync); // typed text is not written to an attribute
   }
 
   disconnectedCallback() {
@@ -124,6 +129,19 @@ export class SiteDetail {
     ];
   }
 
+  private renderApi(title: string, api: Api) {
+    return (
+      <section>
+        <h2>{title}</h2>
+        {this.renderList('Props', api.props.map(p => ({ name: p.attr ?? p.name, type: typeOf(p), docs: p.docs, default: p.default })))}
+        {this.renderList('Events', api.events.map(e => ({ name: e.name, type: `CustomEvent<${e.detail}>`, docs: e.docs })))}
+        {this.renderList('Methods', api.methods.map(m => ({ name: m.name, type: m.signature, docs: m.docs })))}
+        {this.renderList('Slots', api.slots.map(s => ({ name: s.name || 'default', type: 'slot', docs: s.docs })))}
+        {this.renderList('CSS variables', api.styles.map(s => ({ name: s.name, type: 'CSS variable', docs: s.docs })))}
+      </section>
+    );
+  }
+
   render() {
     const { demo, api } = this;
     const knobs = (api?.props ?? []).flatMap(p => knobFor(p) ?? []);
@@ -171,15 +189,8 @@ export class SiteDetail {
           </span>
         </section>
 
-        {api && (
-          <section>
-            <h2>API</h2>
-            {this.renderList('Props', api.props.map(p => ({ name: p.attr ?? p.name, type: typeOf(p), docs: p.docs, default: p.default })))}
-            {this.renderList('Events', api.events.map(e => ({ name: e.name, type: `CustomEvent<${e.detail}>`, docs: e.docs })))}
-            {this.renderList('Methods', api.methods.map(m => ({ name: m.name, type: m.signature, docs: m.docs })))}
-            {this.renderList('Slots', api.slots.map(s => ({ name: s.name || 'default', type: 'slot', docs: s.docs })))}
-          </section>
-        )}
+        {api && this.renderApi('API', api)}
+        {this.helpers.map(([tag, helper]) => this.renderApi(`API ${tag}`, helper))}
       </Host>
     );
   }

@@ -78,7 +78,7 @@ export const demo: Demo = {
   fill: true,
   width: 'wide',
   summary: 'Jumlah kolomnya menyesuaikan lebar, dan item bergeser ke posisi baru.',
-  html: `<tac-grid min="7" gap="8">
+  html: `<tac-grid column-width="7" gap="8">
 ${districts.map(([name, city]) => `  <div class="district"><b>${name}</b><small>Jakarta ${city}</small></div>`).join('\n')}
 </tac-grid>
 <style data-demo>.demo-resize{position:relative;box-sizing:border-box;margin-inline:auto;padding:.5rem 1.75rem .5rem .5rem;border:1.5px dashed var(--tac-outline);border-radius:calc(var(--tac-radius) + .5rem)}.demo-handle{position:absolute;top:0;bottom:0;right:-8px;display:grid;place-items:center;width:44px;border-radius:var(--tac-radius);cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}.demo-handle::after{content:'';width:12px;height:56px;border:1.5px solid var(--tac-yellow-edge);border-radius:6px;background:var(--tac-yellow);transition:scale var(--tac-fast) ease-out}.demo-handle:active::after{scale:1.15}@media (prefers-reduced-motion:reduce){.demo-handle::after{transition:none}}tac-grid>.district{display:flex;flex-direction:column;justify-content:end;min-height:4.25rem;padding:.5rem;font-size:.9375rem;border-radius:var(--tac-radius);background:var(--tac-layer-2);line-height:1.3}tac-grid>.district small{color:var(--tac-ink-2);font-size:.75rem}</style>`,

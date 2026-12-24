@@ -39,6 +39,15 @@ test('press, slide to an item and let go chooses it', async ({ page }) => {
   await expect(trigger(page)).toHaveAttribute('aria-expanded', 'false');
 });
 
+test('a double click on an item chooses it once', async ({ page }) => {
+  await page.locator('site-stage tac-menu').evaluate(el => el.addEventListener('tacSelect', () => (el.dataset.chosen = `${Number(el.dataset.chosen ?? 0) + 1}`)));
+  await trigger(page).click();
+  await expect(menu(page)).toHaveCSS('scale', '1');
+  await item(page, 'Hapus').dblclick();
+  await expect(menu(page)).toBeHidden();
+  await expect(page.locator('site-stage tac-menu')).toHaveAttribute('data-chosen', '1');
+});
+
 test('works from the keyboard, and a closed menu is out of reach', async ({ page }) => {
   await trigger(page).focus();
   await page.keyboard.press('ArrowDown');

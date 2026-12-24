@@ -8,7 +8,7 @@ export const demo: Demo = {
   width: 'wide',
   summary: 'Icon membesar mengikuti pointer, atau mengikuti jari di HP.',
   html: `<style data-demo>.stage.fill > tac-dock { width: calc(100% + 2rem); margin-inline: -1rem; }</style>
-<tac-dock aria-label="Menu utama">
+<tac-dock label="Menu utama">
   <tac-icon-button icon="house" label="Beranda" pressed></tac-icon-button>
   <tac-icon-button icon="map-pin" label="Peta"></tac-icon-button>
   <tac-icon-button icon="train-front" label="Kereta"></tac-icon-button>
