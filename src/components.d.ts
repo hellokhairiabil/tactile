@@ -106,6 +106,25 @@ export namespace Components {
          */
         "show": () => Promise<void>;
     }
+    interface TacDock {
+        /**
+          * Seberapa besar item yang ada di bawah pointer.
+          * @min 1
+          * @max 2
+          * @step 0.05
+          * @default 1.5
+         */
+        "scale": number;
+        /**
+          * Sejauh apa item di sekitarnya ikut membesar. Menyempit sendiri kalau ruangnya tidak cukup.
+          * @min 40
+          * @max 160
+          * @step 5
+          * @unit px
+          * @default 110
+         */
+        "spread": number;
+    }
     interface TacGrid {
         /**
           * Jarak antar item.
@@ -132,9 +151,51 @@ export namespace Components {
          */
         "label": string;
         /**
+          * Cara icon bergerak saat `name` berubah. `morph` berlaku untuk play, pause, menu, x, plus, minus, check, chevron-down, chevron-up, dan arrow-right. Selain itu dipakai `swap`.
+          * @default 'swap'
+         */
+        "motion": 'swap' | 'morph' | 'draw' | 'none';
+        /**
           * Nama icon dari Lucide, misalnya `copy`.
          */
         "name": string;
+        /**
+          * Mengayunkan icon dari atas seperti lonceng, lalu berhenti sendiri. Dipanggil lagi saat masih berayun, ayunannya bertambah.
+         */
+        "swing": () => Promise<void>;
+    }
+    interface TacIconButton {
+        /**
+          * Tombol tidak bisa dipakai.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Nama icon, sama seperti `name` di `tac-icon`.
+         */
+        "icon": string;
+        /**
+          * Nama tombolnya. Wajib diisi, karena screen reader tidak bisa membaca gambar.
+         */
+        "label": string;
+        /**
+          * Cara icon bergerak saat `icon` berubah, sama seperti di `tac-icon`.
+          * @default 'swap'
+         */
+        "motion": 'swap' | 'morph' | 'draw' | 'none';
+        /**
+          * Isi kalau tombolnya bisa menyala dan mati, misalnya Suka. Untuk tombol biasa, kosongkan.
+         */
+        "pressed"?: boolean;
+        /**
+          * Ukuran yang terlihat. Area tap-nya tetap 44px.
+          * @default 'md'
+         */
+        "size": 'sm' | 'md';
+        /**
+          * Mengayunkan icon-nya, misalnya saat ada notifikasi baru.
+         */
+        "swing": () => Promise<void>;
     }
     interface TacInput {
         /**
@@ -496,6 +557,10 @@ export interface TacDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLTacDialogElement;
 }
+export interface TacIconButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacIconButtonElement;
+}
 export interface TacInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLTacInputElement;
@@ -614,6 +679,12 @@ declare global {
         prototype: HTMLTacDialogElement;
         new (): HTMLTacDialogElement;
     };
+    interface HTMLTacDockElement extends Components.TacDock, HTMLStencilElement {
+    }
+    var HTMLTacDockElement: {
+        prototype: HTMLTacDockElement;
+        new (): HTMLTacDockElement;
+    };
     interface HTMLTacGridElement extends Components.TacGrid, HTMLStencilElement {
     }
     var HTMLTacGridElement: {
@@ -625,6 +696,23 @@ declare global {
     var HTMLTacIconElement: {
         prototype: HTMLTacIconElement;
         new (): HTMLTacIconElement;
+    };
+    interface HTMLTacIconButtonElementEventMap {
+        "tacChange": boolean;
+    }
+    interface HTMLTacIconButtonElement extends Components.TacIconButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacIconButtonElementEventMap>(type: K, listener: (this: HTMLTacIconButtonElement, ev: TacIconButtonCustomEvent<HTMLTacIconButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacIconButtonElementEventMap>(type: K, listener: (this: HTMLTacIconButtonElement, ev: TacIconButtonCustomEvent<HTMLTacIconButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacIconButtonElement: {
+        prototype: HTMLTacIconButtonElement;
+        new (): HTMLTacIconButtonElement;
     };
     interface HTMLTacInputElementEventMap {
         "tacChange": string;
@@ -811,8 +899,10 @@ declare global {
         "tac-button": HTMLTacButtonElement;
         "tac-checkbox": HTMLTacCheckboxElement;
         "tac-dialog": HTMLTacDialogElement;
+        "tac-dock": HTMLTacDockElement;
         "tac-grid": HTMLTacGridElement;
         "tac-icon": HTMLTacIconElement;
+        "tac-icon-button": HTMLTacIconButtonElement;
         "tac-input": HTMLTacInputElement;
         "tac-menu": HTMLTacMenuElement;
         "tac-menu-item": HTMLTacMenuItemElement;
@@ -938,6 +1028,25 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
     }
+    interface TacDock {
+        /**
+          * Seberapa besar item yang ada di bawah pointer.
+          * @min 1
+          * @max 2
+          * @step 0.05
+          * @default 1.5
+         */
+        "scale"?: number;
+        /**
+          * Sejauh apa item di sekitarnya ikut membesar. Menyempit sendiri kalau ruangnya tidak cukup.
+          * @min 40
+          * @max 160
+          * @step 5
+          * @unit px
+          * @default 110
+         */
+        "spread"?: number;
+    }
     interface TacGrid {
         /**
           * Jarak antar item.
@@ -964,9 +1073,47 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * Cara icon bergerak saat `name` berubah. `morph` berlaku untuk play, pause, menu, x, plus, minus, check, chevron-down, chevron-up, dan arrow-right. Selain itu dipakai `swap`.
+          * @default 'swap'
+         */
+        "motion"?: 'swap' | 'morph' | 'draw' | 'none';
+        /**
           * Nama icon dari Lucide, misalnya `copy`.
          */
         "name": string;
+    }
+    interface TacIconButton {
+        /**
+          * Tombol tidak bisa dipakai.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Nama icon, sama seperti `name` di `tac-icon`.
+         */
+        "icon": string;
+        /**
+          * Nama tombolnya. Wajib diisi, karena screen reader tidak bisa membaca gambar.
+         */
+        "label": string;
+        /**
+          * Cara icon bergerak saat `icon` berubah, sama seperti di `tac-icon`.
+          * @default 'swap'
+         */
+        "motion"?: 'swap' | 'morph' | 'draw' | 'none';
+        /**
+          * Dikirim saat orang menyalakan atau mematikan tombolnya.
+         */
+        "onTacChange"?: (event: TacIconButtonCustomEvent<boolean>) => void;
+        /**
+          * Isi kalau tombolnya bisa menyala dan mati, misalnya Suka. Untuk tombol biasa, kosongkan.
+         */
+        "pressed"?: boolean;
+        /**
+          * Ukuran yang terlihat. Area tap-nya tetap 44px.
+          * @default 'md'
+         */
+        "size"?: 'sm' | 'md';
     }
     interface TacInput {
         /**
@@ -1387,13 +1534,26 @@ declare namespace LocalJSX {
         "heading": string;
         "open": boolean;
     }
+    interface TacDockAttributes {
+        "scale": number;
+        "spread": number;
+    }
     interface TacGridAttributes {
         "min": number;
         "gap": number;
     }
     interface TacIconAttributes {
         "name": string;
+        "motion": 'swap' | 'morph' | 'draw' | 'none';
         "label": string;
+    }
+    interface TacIconButtonAttributes {
+        "icon": string;
+        "label": string;
+        "motion": 'swap' | 'morph' | 'draw' | 'none';
+        "pressed": boolean;
+        "size": 'sm' | 'md';
+        "disabled": boolean;
     }
     interface TacInputAttributes {
         "label": string;
@@ -1489,8 +1649,10 @@ declare namespace LocalJSX {
         "tac-button": Omit<TacButton, keyof TacButtonAttributes> & { [K in keyof TacButton & keyof TacButtonAttributes]?: TacButton[K] } & { [K in keyof TacButton & keyof TacButtonAttributes as `attr:${K}`]?: TacButtonAttributes[K] } & { [K in keyof TacButton & keyof TacButtonAttributes as `prop:${K}`]?: TacButton[K] };
         "tac-checkbox": Omit<TacCheckbox, keyof TacCheckboxAttributes> & { [K in keyof TacCheckbox & keyof TacCheckboxAttributes]?: TacCheckbox[K] } & { [K in keyof TacCheckbox & keyof TacCheckboxAttributes as `attr:${K}`]?: TacCheckboxAttributes[K] } & { [K in keyof TacCheckbox & keyof TacCheckboxAttributes as `prop:${K}`]?: TacCheckbox[K] };
         "tac-dialog": Omit<TacDialog, keyof TacDialogAttributes> & { [K in keyof TacDialog & keyof TacDialogAttributes]?: TacDialog[K] } & { [K in keyof TacDialog & keyof TacDialogAttributes as `attr:${K}`]?: TacDialogAttributes[K] } & { [K in keyof TacDialog & keyof TacDialogAttributes as `prop:${K}`]?: TacDialog[K] };
+        "tac-dock": Omit<TacDock, keyof TacDockAttributes> & { [K in keyof TacDock & keyof TacDockAttributes]?: TacDock[K] } & { [K in keyof TacDock & keyof TacDockAttributes as `attr:${K}`]?: TacDockAttributes[K] } & { [K in keyof TacDock & keyof TacDockAttributes as `prop:${K}`]?: TacDock[K] };
         "tac-grid": Omit<TacGrid, keyof TacGridAttributes> & { [K in keyof TacGrid & keyof TacGridAttributes]?: TacGrid[K] } & { [K in keyof TacGrid & keyof TacGridAttributes as `attr:${K}`]?: TacGridAttributes[K] } & { [K in keyof TacGrid & keyof TacGridAttributes as `prop:${K}`]?: TacGrid[K] };
         "tac-icon": Omit<TacIcon, keyof TacIconAttributes> & { [K in keyof TacIcon & keyof TacIconAttributes]?: TacIcon[K] } & { [K in keyof TacIcon & keyof TacIconAttributes as `attr:${K}`]?: TacIconAttributes[K] } & { [K in keyof TacIcon & keyof TacIconAttributes as `prop:${K}`]?: TacIcon[K] } & OneOf<"name", TacIcon["name"], TacIconAttributes["name"]>;
+        "tac-icon-button": Omit<TacIconButton, keyof TacIconButtonAttributes> & { [K in keyof TacIconButton & keyof TacIconButtonAttributes]?: TacIconButton[K] } & { [K in keyof TacIconButton & keyof TacIconButtonAttributes as `attr:${K}`]?: TacIconButtonAttributes[K] } & { [K in keyof TacIconButton & keyof TacIconButtonAttributes as `prop:${K}`]?: TacIconButton[K] } & OneOf<"icon", TacIconButton["icon"], TacIconButtonAttributes["icon"]> & OneOf<"label", TacIconButton["label"], TacIconButtonAttributes["label"]>;
         "tac-input": Omit<TacInput, keyof TacInputAttributes> & { [K in keyof TacInput & keyof TacInputAttributes]?: TacInput[K] } & { [K in keyof TacInput & keyof TacInputAttributes as `attr:${K}`]?: TacInputAttributes[K] } & { [K in keyof TacInput & keyof TacInputAttributes as `prop:${K}`]?: TacInput[K] };
         "tac-menu": Omit<TacMenu, keyof TacMenuAttributes> & { [K in keyof TacMenu & keyof TacMenuAttributes]?: TacMenu[K] } & { [K in keyof TacMenu & keyof TacMenuAttributes as `attr:${K}`]?: TacMenuAttributes[K] } & { [K in keyof TacMenu & keyof TacMenuAttributes as `prop:${K}`]?: TacMenu[K] };
         "tac-menu-item": Omit<TacMenuItem, keyof TacMenuItemAttributes> & { [K in keyof TacMenuItem & keyof TacMenuItemAttributes]?: TacMenuItem[K] } & { [K in keyof TacMenuItem & keyof TacMenuItemAttributes as `attr:${K}`]?: TacMenuItemAttributes[K] } & { [K in keyof TacMenuItem & keyof TacMenuItemAttributes as `prop:${K}`]?: TacMenuItem[K] };
@@ -1523,8 +1685,10 @@ declare module "@stencil/core" {
             "tac-button": LocalJSX.IntrinsicElements["tac-button"] & JSXBase.HTMLAttributes<HTMLTacButtonElement>;
             "tac-checkbox": LocalJSX.IntrinsicElements["tac-checkbox"] & JSXBase.HTMLAttributes<HTMLTacCheckboxElement>;
             "tac-dialog": LocalJSX.IntrinsicElements["tac-dialog"] & JSXBase.HTMLAttributes<HTMLTacDialogElement>;
+            "tac-dock": LocalJSX.IntrinsicElements["tac-dock"] & JSXBase.HTMLAttributes<HTMLTacDockElement>;
             "tac-grid": LocalJSX.IntrinsicElements["tac-grid"] & JSXBase.HTMLAttributes<HTMLTacGridElement>;
             "tac-icon": LocalJSX.IntrinsicElements["tac-icon"] & JSXBase.HTMLAttributes<HTMLTacIconElement>;
+            "tac-icon-button": LocalJSX.IntrinsicElements["tac-icon-button"] & JSXBase.HTMLAttributes<HTMLTacIconButtonElement>;
             "tac-input": LocalJSX.IntrinsicElements["tac-input"] & JSXBase.HTMLAttributes<HTMLTacInputElement>;
             "tac-menu": LocalJSX.IntrinsicElements["tac-menu"] & JSXBase.HTMLAttributes<HTMLTacMenuElement>;
             "tac-menu-item": LocalJSX.IntrinsicElements["tac-menu-item"] & JSXBase.HTMLAttributes<HTMLTacMenuItemElement>;

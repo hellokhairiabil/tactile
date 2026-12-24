@@ -4,7 +4,9 @@ import { type Demo, groups, slugOf } from './demo';
 import { demos } from './registry';
 
 const REPO = 'https://github.com/hellokhairiabil/tactile';
-const byGroup = groups.map(group => ({ group, items: demos.filter(d => d.group === group) })).filter(({ items }) => items.length);
+/** The component that gave its group a name goes first. */
+const itemsOf = (group: string) => demos.filter(d => d.group === group).sort((a, b) => Number(b.name === group) - Number(a.name === group));
+const byGroup = groups.map(group => ({ group, items: itemsOf(group) })).filter(({ items }) => items.length);
 const ordered = byGroup.flatMap(({ items }) => items);
 const slugFromUrl = () => location.pathname.replaceAll('/', '');
 

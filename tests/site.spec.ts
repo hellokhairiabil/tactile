@@ -89,7 +89,7 @@ test('the index opens any component from anywhere', async ({ page }) => {
   await page.getByRole('button', { name: 'Daftar' }).click();
   await expect(page.getByRole('dialog', { name: 'Semua komponen' })).toBeVisible();
   const index = page.locator('.index');
-  await expect(index.getByRole('link', { name: 'Button' })).toHaveAttribute('aria-current', 'page');
+  await expect(index.getByRole('link', { name: 'Button', exact: true })).toHaveAttribute('aria-current', 'page');
   await index.getByRole('link', { name: 'Toggle' }).click();
   await expect(page).toHaveURL('/toggle');
   await expect(index).toBeHidden();
