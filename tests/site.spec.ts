@@ -8,7 +8,7 @@ test('the first component can be played without scrolling', async ({ page }) => 
 
 test('opening a component and going back returns to the same place', async ({ page }) => {
   await page.goto('/');
-  await page.locator('tac-toggle.hydrated').waitFor();
+  await page.locator('tac-toggle.hydrated').first().waitFor();
   const link = page.getByRole('link', { name: 'Toggle' });
   await link.scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => scrollY);
@@ -41,4 +41,20 @@ test('the test tools reach every component', async ({ page }) => {
   await expect(root).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(root).toHaveAttribute('data-theme', 'dark');
+});
+
+test('the copied code works in an empty page somewhere else', async ({ page, baseURL }) => {
+  await page.goto('/button');
+  const code = (await page.getByLabel('Contoh kode').textContent())!;
+  // localhost and 127.0.0.1 are two different sites to a browser, and this file doesn't exist, so the page is empty.
+  await page.goto(`${baseURL!.replace('127.0.0.1', 'localhost')}/kosong.html`);
+  await page.setContent(code.replaceAll(/https:\/\/tactile[^/]+/g, baseURL!));
+  await expect(page.getByRole('button', { name: 'Simpan' })).toBeVisible();
+  await expect(page.locator('tac-button .face')).toHaveCSS('background-color', 'rgb(255, 194, 26)');
+});
+
+test('an unknown address shows all components', async ({ page }) => {
+  await page.goto('/tidak-ada');
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Yang kuning');
 });

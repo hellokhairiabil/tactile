@@ -15,6 +15,10 @@ export class SiteApp {
 
   componentWillLoad() {
     history.scrollRestoration = 'manual';
+    if (this.slug && !this.demo) {
+      history.replaceState(null, '', '/'); // an old or mistyped link still shows everything there is
+      this.slug = '';
+    }
     this.updateTitle();
   }
 
@@ -83,7 +87,7 @@ export class SiteApp {
     return [
       <h1>Yang kuning bisa dimainkan.</h1>,
       <p class="lead">
-        tactile adalah design system kecil dari web component. {demos.length} komponennya aktif semua di halaman ini: tap, geser, atau pakai keyboard.
+        Design system kecil berisi {demos.length} web component. Semuanya aktif: tap, geser, atau pakai keyboard.
       </p>,
       byGroup.map(({ group, items }) => (
         <section class="group" key={group}>

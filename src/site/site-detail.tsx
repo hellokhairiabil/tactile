@@ -8,6 +8,13 @@ const INSTALL = `<link rel="stylesheet" href="${ORIGIN}/build/tactile.css" />
 
 type Target = HTMLElement & Record<string, Value> & { componentOnReady?(): Promise<unknown> };
 
+let apis: Promise<Record<string, Api>> | undefined;
+const loadApis = (): Promise<Record<string, Api>> =>
+  (apis ??= fetch('/api.json').then(response => {
+    if (!response.ok) throw new Error(`api.json: ${response.status}`);
+    return response.json();
+  }));
+
 const parse = (text: string, like: Value): Value =>
   typeof like === 'number' ? Number(text) || 0 : typeof like === 'boolean' ? text === 'true' : text;
 
@@ -25,9 +32,7 @@ export class SiteDetail {
   private copyTimer = 0;
 
   async componentDidLoad() {
-    const response = await fetch('/api.json');
-    if (!response.ok) return; // the component itself still works, only its controls are missing
-    const api: Api = (await response.json())[this.demo.tag];
+    const api = (await loadApis())[this.demo.tag];
     this.target = this.el.querySelector<Target>(`site-stage ${this.demo.tag}`) ?? undefined;
     await this.target?.componentOnReady?.();
     this.initial = Object.fromEntries(api.props.flatMap(p => (knobFor(p) ? [[p.name, this.target?.[p.name] ?? '']] : [])));
