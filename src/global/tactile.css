@@ -101,6 +101,33 @@
   --tac-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 32px rgb(0 0 0 / 0.5);
 }
 
+/* High contrast, as Windows has it. Each role gets the closest of the colours this person chose, and shadows become
+   edges. :root counts twice here, to outrank the dark theme. */
+@media (forced-colors: active) {
+  :root:root {
+    --tac-ground: GrayText;
+    --tac-layer-1: Canvas;
+    --tac-layer-2: Canvas;
+    --tac-layer-3: Canvas;
+    --tac-ink: CanvasText;
+    --tac-ink-2: CanvasText;
+    --tac-line: GrayText;
+    --tac-outline: CanvasText;
+    --tac-yellow: Highlight;
+    --tac-yellow-edge: CanvasText;
+    --tac-on-yellow: HighlightText;
+    --tac-on: Canvas;
+    --tac-on-ring: Highlight;
+    --tac-off: GrayText;
+    --tac-handle: Canvas;
+    --tac-inverse: Canvas;
+    --tac-on-inverse: CanvasText;
+    --tac-danger: CanvasText;
+    --tac-success: CanvasText;
+    --tac-shadow: 0 0 0 1px CanvasText;
+  }
+}
+
 /* Stencil adds this file to every shadow root. Rules that start with :host only work there,
    so a page that links it for the tokens keeps its own styles. Being in a layer, they always
    give way to a component's own styles. */
@@ -157,5 +184,18 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  /* The tokens above already are the person's own colours, so the browser can leave them as they are.
+     What someone puts into a slot may have other colours, so there it still steps in. */
+  @media (forced-colors: active) {
+    :host {
+      forced-color-adjust: none;
+      forced-color-adjust: preserve-parent-color; /* text that takes its colour from the page */
+    }
+
+    :host slot {
+      forced-color-adjust: auto;
+    }
   }
 }

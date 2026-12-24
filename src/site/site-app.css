@@ -585,3 +585,11 @@ site-tools button:focus-visible {
     transition: none;
   }
 }
+
+/* Painted with tokens only, and those are the visitor's own colours by then. */
+@media (forced-colors: active) {
+  .index a,
+  site-tools {
+    forced-color-adjust: none;
+  }
+}

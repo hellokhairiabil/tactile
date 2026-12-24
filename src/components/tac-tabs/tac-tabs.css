@@ -40,6 +40,11 @@
   outline-offset: -3px;
 }
 
+/* Its ring lies above the mark, so its own label makes way for the one in the mark. */
+.tab[aria-selected='true']:focus-visible {
+  color: transparent;
+}
+
 /* Every label is as wide as its bold version, so nothing shifts when it gets selected. */
 .tab span {
   transition: scale var(--tac-fast) ease-out;
