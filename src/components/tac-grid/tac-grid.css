@@ -1,7 +1,7 @@
 :host {
   display: grid;
   position: relative; /* item offsets are measured from here */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-width)), 1fr));
   gap: var(--gap);
 }
 

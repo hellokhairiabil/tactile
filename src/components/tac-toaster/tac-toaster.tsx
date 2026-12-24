@@ -1,4 +1,4 @@
-import { Component, Element, Event, type EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
+import { Component, Element, h, Host, Method, Prop, State } from '@stencil/core';
 import { prefersLessMotion, speedOf } from '../../utils/motion';
 import { PausableTimer, shouldDismiss } from './toast-logic';
 
@@ -39,6 +39,7 @@ export class TacToaster {
    * @min 1000
    * @max 10000
    * @step 500
+   * @unit ms
    */
   @Prop() duration = 4000;
 
@@ -47,11 +48,9 @@ export class TacToaster {
    * @min 0
    * @max 6000
    * @step 500
+   * @unit ms
    */
   @Prop() hintAfter = 3000;
-
-  /** Dikirim saat toast terakhir ditutup lewat keyboard. Pakai ini untuk mengembalikan fokus. */
-  @Event() tacEmpty!: EventEmitter<void>;
 
   @State() toasts: Toast[] = [];
 
@@ -64,6 +63,7 @@ export class TacToaster {
   private drag?: Drag;
   private swiped = false;
   private hint?: Animation;
+  private cameFrom?: HTMLElement; // gets the focus back when the keyboard closes the last toast
 
   connectedCallback() {
     document.addEventListener('visibilitychange', this.syncTimers);
@@ -127,7 +127,7 @@ export class TacToaster {
 
   /** Menampilkan toast baru. */
   @Method()
-  async show(message: string): Promise<number> {
+  async show(message: string): Promise<void> {
     const id = this.nextId++;
     this.raise();
     this.startTimer(id);
@@ -137,7 +137,6 @@ export class TacToaster {
     const overflow = next.filter(toast => !this.leaving.has(toast.id)).slice(MAX_VISIBLE);
     // Direction 0: fade at the back of the stack instead of sliding sideways.
     overflow.forEach(toast => this.dismiss(toast.id, 0));
-    return id;
   }
 
   // The top layer sits above everything, whatever z-index or overflow the page around it uses.
@@ -192,7 +191,7 @@ export class TacToaster {
     const index = open.findIndex(toast => toast.id === id);
     const neighbour = open[index + 1] ?? open[index - 1];
     if (neighbour) this.toastEl(neighbour.id)?.focus();
-    else this.tacEmpty.emit();
+    else this.cameFrom?.focus();
     this.dismiss(id);
   }
 
@@ -253,6 +252,13 @@ export class TacToaster {
     this.syncTimers();
   }
 
+  private onFocusIn(event: FocusEvent) {
+    const from = event.relatedTarget as HTMLElement | null;
+    if (!(event.currentTarget as HTMLElement).contains(from)) this.cameFrom = from ?? undefined;
+    this.focused = isKeyboardFocus(event.target as Element);
+    this.syncTimers();
+  }
+
   private onFocusOut(event: FocusEvent) {
     const list = event.currentTarget as HTMLElement;
     const next = event.relatedTarget as Element | null;
@@ -279,10 +285,7 @@ export class TacToaster {
           data-expanded={this.expanded ? '' : undefined}
           onPointerEnter={e => this.setHovering(e, true)}
           onPointerLeave={e => this.setHovering(e, false)}
-          onFocusin={e => {
-            this.focused = isKeyboardFocus(e.target as Element);
-            this.syncTimers();
-          }}
+          onFocusin={e => this.onFocusIn(e)}
           onFocusout={e => this.onFocusOut(e)}
         >
           {this.toasts.map((toast, order) => {

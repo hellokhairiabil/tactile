@@ -158,6 +158,11 @@ export namespace Components {
     }
     interface TacDock {
         /**
+          * Nama dock-nya, dibacakan oleh screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
           * Seberapa besar item yang ada di bawah pointer.
           * @min 1
           * @max 2
@@ -192,14 +197,6 @@ export namespace Components {
     }
     interface TacGrid {
         /**
-          * Jarak antar item.
-          * @min 0
-          * @max 32
-          * @unit px
-          * @default 12
-         */
-        "gap": number;
-        /**
           * Lebar minimal satu kolom.
           * @min 6
           * @max 24
@@ -207,7 +204,15 @@ export namespace Components {
           * @unit em
           * @default 10
          */
-        "min": number;
+        "columnWidth": number;
+        /**
+          * Jarak antar item.
+          * @min 0
+          * @max 32
+          * @unit px
+          * @default 12
+         */
+        "gap": number;
     }
     interface TacIcon {
         /**
@@ -341,11 +346,6 @@ export namespace Components {
     }
     interface TacMenuItem {
         /**
-          * Aksi yang merusak, misalnya menghapus.
-          * @default false
-         */
-        "danger": boolean;
-        /**
           * Terlihat tapi tidak bisa dipilih.
           * @default false
          */
@@ -358,6 +358,11 @@ export namespace Components {
           * Dikirim lewat `tacSelect`. Kalau kosong, teksnya yang dikirim.
          */
         "value"?: string;
+        /**
+          * Tampilan item. `danger` untuk aksi yang merusak, misalnya menghapus.
+          * @default 'default'
+         */
+        "variant": 'default' | 'danger';
     }
     interface TacMubazir {
         /**
@@ -409,7 +414,7 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Daftar pilihan. Sebagai atribut, pisahkan dengan koma.
+          * Daftar pilihan. Sebagai atribut, pisahkan dengan koma. Lewat JavaScript bisa juga array berisi teks atau `{ value, label }`.
           * @default []
          */
         "options": string | (string | Option)[];
@@ -568,6 +573,7 @@ export namespace Components {
           * @min 1000
           * @max 10000
           * @step 500
+          * @unit ms
           * @default 4000
          */
         "duration": number;
@@ -576,13 +582,14 @@ export namespace Components {
           * @min 0
           * @max 6000
           * @step 500
+          * @unit ms
           * @default 3000
          */
         "hintAfter": number;
         /**
           * Menampilkan toast baru.
          */
-        "show": (message: string) => Promise<number>;
+        "show": (message: string) => Promise<void>;
     }
     interface TacToggle {
         /**
@@ -690,10 +697,6 @@ export interface TacTableCustomEvent<T> extends CustomEvent<T> {
 export interface TacTabsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLTacTabsElement;
-}
-export interface TacToasterCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLTacToasterElement;
 }
 export interface TacToggleCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -1000,7 +1003,7 @@ declare global {
         new (): HTMLTacTabElement;
     };
     interface HTMLTacTableElementEventMap {
-        "tacSort": string;
+        "tacChange": string;
     }
     interface HTMLTacTableElement extends Components.TacTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLTacTableElementEventMap>(type: K, listener: (this: HTMLTacTableElement, ev: TacTableCustomEvent<HTMLTacTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1033,18 +1036,7 @@ declare global {
         prototype: HTMLTacTabsElement;
         new (): HTMLTacTabsElement;
     };
-    interface HTMLTacToasterElementEventMap {
-        "tacEmpty": void;
-    }
     interface HTMLTacToasterElement extends Components.TacToaster, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLTacToasterElementEventMap>(type: K, listener: (this: HTMLTacToasterElement, ev: TacToasterCustomEvent<HTMLTacToasterElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLTacToasterElementEventMap>(type: K, listener: (this: HTMLTacToasterElement, ev: TacToasterCustomEvent<HTMLTacToasterElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLTacToasterElement: {
         prototype: HTMLTacToasterElement;
@@ -1276,6 +1268,11 @@ declare namespace LocalJSX {
     }
     interface TacDock {
         /**
+          * Nama dock-nya, dibacakan oleh screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
           * Seberapa besar item yang ada di bawah pointer.
           * @min 1
           * @max 2
@@ -1314,14 +1311,6 @@ declare namespace LocalJSX {
     }
     interface TacGrid {
         /**
-          * Jarak antar item.
-          * @min 0
-          * @max 32
-          * @unit px
-          * @default 12
-         */
-        "gap"?: number;
-        /**
           * Lebar minimal satu kolom.
           * @min 6
           * @max 24
@@ -1329,7 +1318,15 @@ declare namespace LocalJSX {
           * @unit em
           * @default 10
          */
-        "min"?: number;
+        "columnWidth"?: number;
+        /**
+          * Jarak antar item.
+          * @min 0
+          * @max 32
+          * @unit px
+          * @default 12
+         */
+        "gap"?: number;
     }
     interface TacIcon {
         /**
@@ -1471,11 +1468,6 @@ declare namespace LocalJSX {
     }
     interface TacMenuItem {
         /**
-          * Aksi yang merusak, misalnya menghapus.
-          * @default false
-         */
-        "danger"?: boolean;
-        /**
           * Terlihat tapi tidak bisa dipilih.
           * @default false
          */
@@ -1488,6 +1480,11 @@ declare namespace LocalJSX {
           * Dikirim lewat `tacSelect`. Kalau kosong, teksnya yang dikirim.
          */
         "value"?: string;
+        /**
+          * Tampilan item. `danger` untuk aksi yang merusak, misalnya menghapus.
+          * @default 'default'
+         */
+        "variant"?: 'default' | 'danger';
     }
     interface TacMubazir {
         /**
@@ -1513,7 +1510,7 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
-          * Dikirim saat notifikasinya ditandai terbaca lewat tap.
+          * Dikirim saat notifikasinya ditandai terbaca lewat tap. Isinya nilai `unread` yang baru, jadi selalu `false`.
          */
         "onTacChange"?: (event: TacNotificationCustomEvent<boolean>) => void;
         /**
@@ -1551,7 +1548,7 @@ declare namespace LocalJSX {
          */
         "onTacChange"?: (event: TacSegmentedCustomEvent<string>) => void;
         /**
-          * Daftar pilihan. Sebagai atribut, pisahkan dengan koma.
+          * Daftar pilihan. Sebagai atribut, pisahkan dengan koma. Lewat JavaScript bisa juga array berisi teks atau `{ value, label }`.
           * @default []
          */
         "options"?: string | (string | Option)[];
@@ -1696,9 +1693,9 @@ declare namespace LocalJSX {
          */
         "columns"?: Column[];
         /**
-          * Dikirim saat urutannya diganti lewat header.
+          * Dikirim saat urutannya diganti lewat header. Isinya nilai `sort` yang baru.
          */
-        "onTacSort"?: (event: TacTableCustomEvent<string>) => void;
+        "onTacChange"?: (event: TacTableCustomEvent<string>) => void;
         /**
           * Isi tabel, satu object per baris. Diisi lewat JavaScript.
           * @default []
@@ -1734,6 +1731,7 @@ declare namespace LocalJSX {
           * @min 1000
           * @max 10000
           * @step 500
+          * @unit ms
           * @default 4000
          */
         "duration"?: number;
@@ -1742,13 +1740,10 @@ declare namespace LocalJSX {
           * @min 0
           * @max 6000
           * @step 500
+          * @unit ms
           * @default 3000
          */
         "hintAfter"?: number;
-        /**
-          * Dikirim saat toast terakhir ditutup lewat keyboard. Pakai ini untuk mengembalikan fokus.
-         */
-        "onTacEmpty"?: (event: TacToasterCustomEvent<void>) => void;
     }
     interface TacToggle {
         /**
@@ -1838,6 +1833,7 @@ declare namespace LocalJSX {
         "open": boolean;
     }
     interface TacDockAttributes {
+        "label": string;
         "scale": number;
         "spread": number;
     }
@@ -1846,7 +1842,7 @@ declare namespace LocalJSX {
         "tilt": number;
     }
     interface TacGridAttributes {
-        "min": number;
+        "columnWidth": number;
         "gap": number;
     }
     interface TacIconAttributes {
@@ -1884,7 +1880,7 @@ declare namespace LocalJSX {
     interface TacMenuItemAttributes {
         "icon": string;
         "value": string;
-        "danger": boolean;
+        "variant": 'default' | 'danger';
         "disabled": boolean;
     }
     interface TacMubazirAttributes {

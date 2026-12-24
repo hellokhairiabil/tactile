@@ -20,7 +20,7 @@ export class TacSegmented {
   /** Teks di atas pilihan. */
   @Prop() label = '';
 
-  /** Daftar pilihan. Sebagai atribut, pisahkan dengan koma. */
+  /** Daftar pilihan. Sebagai atribut, pisahkan dengan koma. Lewat JavaScript bisa juga array berisi teks atau `{ value, label }`. */
   @Prop() options: string | (string | Option)[] = [];
 
   /** Pilihan yang aktif. */

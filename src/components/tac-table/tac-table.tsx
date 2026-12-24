@@ -26,8 +26,8 @@ export class TacTable {
   /** Urutan sekarang: `harga` naik, `-harga` turun, kosong berarti urutan asli. */
   @Prop({ mutable: true, reflect: true }) sort = '';
 
-  /** Dikirim saat urutannya diganti lewat header. */
-  @Event() tacSort!: EventEmitter<string>;
+  /** Dikirim saat urutannya diganti lewat header. Isinya nilai `sort` yang baru. */
+  @Event() tacChange!: EventEmitter<string>;
 
   @Element() el!: HTMLElement;
 
@@ -77,7 +77,7 @@ export class TacTable {
     tick();
     this.byKeyboard = event.detail === 0;
     this.sort = nextSort(this.sort, key);
-    this.tacSort.emit(this.sort);
+    this.tacChange.emit(this.sort);
   }
 
   private renderHeader(column: Column) {

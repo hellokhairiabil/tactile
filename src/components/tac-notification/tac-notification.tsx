@@ -17,7 +17,7 @@ export class TacNotification {
   /** Belum dibaca. */
   @Prop({ mutable: true, reflect: true }) unread = false;
 
-  /** Dikirim saat notifikasinya ditandai terbaca lewat tap. */
+  /** Dikirim saat notifikasinya ditandai terbaca lewat tap. Isinya nilai `unread` yang baru, jadi selalu `false`. */
   @Event() tacChange!: EventEmitter<boolean>;
 
   private byKeyboard = false;
