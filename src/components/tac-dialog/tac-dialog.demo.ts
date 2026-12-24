@@ -4,6 +4,7 @@ export const demo: Demo = {
   tag: 'tac-dialog',
   name: 'Dialog',
   group: 'Overlay',
+  width: 'small',
   summary: 'Dialog di layar lebar, bottom sheet yang bisa ditarik di HP.',
   html: `<tac-button variant="secondary">Hapus catatan</tac-button>
 <tac-dialog heading="Hapus catatan ini?">
@@ -11,7 +12,7 @@ export const demo: Demo = {
   <tac-button slot="actions" variant="secondary">Batal</tac-button>
   <tac-button slot="actions" variant="danger">Hapus</tac-button>
 </tac-dialog>
-<p data-demo role="status" style="margin: 0; min-height: 1.5em"></p>`,
+<p data-demo role="status" style="margin: 0 0 -2.5rem; min-height: 1.5rem"></p>`,
   setup(stage) {
     const dialog = stage.querySelector('tac-dialog')!;
     const status = stage.querySelector('[role=status]')!;

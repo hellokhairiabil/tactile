@@ -4,7 +4,7 @@ export const demo: Demo = {
   tag: 'tac-menu',
   name: 'Menu',
   group: 'Overlay',
-  fill: true,
+  width: 'small',
   summary: 'Tekan, geser ke pilihan, lepas. Atau tap seperti biasa.',
   html: `<div style="overflow: hidden; opacity: 0.99; padding: 1rem; border-radius: var(--tac-radius-l); background: var(--tac-layer-2)">
   <p style="margin: 0 0 0.75rem; overflow-wrap: anywhere">Kuitansi kos Desember.pdf</p>
@@ -16,7 +16,7 @@ export const demo: Demo = {
     <tac-menu-item icon="download" disabled>Unduh</tac-menu-item>
     <tac-menu-item icon="trash" danger>Hapus</tac-menu-item>
   </tac-menu>
-  <p data-demo role="status" style="margin: 0.75rem 0 0; min-height: 1.5em; color: var(--tac-ink-2)"></p>
+  <p data-demo role="status" style="margin: 0.75rem 0 0; min-height: 1.5em; color: var(--tac-ink-2)">Belum ada yang dipilih.</p>
 </div>`,
   setup(stage) {
     const status = stage.querySelector('[role=status]')!;

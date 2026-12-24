@@ -26,7 +26,7 @@ export const demo: Demo = {
     <p>Saat musim hujan, simpan payung lipat di tas. Hati-hati, ubin yang basah itu licin.</p>
   </tac-tab>
 </tac-tabs>
-<style data-demo>tac-tabs { margin-bottom: auto } tac-tab img { display: block; width: 100%; aspect-ratio: 2; object-fit: cover; object-position: 50% 40%; margin-bottom: 0.75rem; border-radius: var(--tac-radius-s); outline: 1px solid color-mix(in srgb, var(--tac-ink) 10%, transparent); outline-offset: -1px } tac-tab p { margin: 0; text-wrap: pretty } tac-tab p + p { margin-top: 0.75em }</style>`,
+<style data-demo>tac-tab img { display: block; width: 100%; aspect-ratio: 2; object-fit: cover; object-position: 50% 40%; margin-bottom: 0.75rem; border-radius: var(--tac-radius-s); outline: 1px solid color-mix(in srgb, var(--tac-ink) 10%, transparent); outline-offset: -1px } tac-tab p { margin: 0; text-wrap: pretty } tac-tab p + p { margin-top: 0.75em }</style>`,
   setup: drawScenes,
   notes: [
     {

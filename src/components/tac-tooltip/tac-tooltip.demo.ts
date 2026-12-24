@@ -4,6 +4,7 @@ export const demo: Demo = {
   tag: 'tac-tooltip',
   name: 'Tooltip',
   group: 'Overlay',
+  width: 'small',
   summary: 'Menunggu sebentar di awal, lalu tetangganya langsung muncul.',
   html: `<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem">
   <tac-tooltip text="Simpan buat dibaca nanti">

@@ -12,13 +12,9 @@ const columns: Column[] = [
 
 const rows: Row[] = [
   { menu: 'Kopi Susu Tetangga', jenis: 'Kopi', harga: 18000, terjual: 212 },
-  { menu: 'Kopi Tubruk Pak RT', jenis: 'Kopi', harga: 8000, terjual: 147 },
   { menu: 'Es Kopi Gang Senggol', jenis: 'Kopi', harga: 20000, terjual: 186 },
-  { menu: 'Teh Tarik Tanggal Tua', jenis: 'Teh', harga: 10000, terjual: 98 },
   { menu: 'Es Teh Jumbo Sabar', jenis: 'Teh', harga: 6000, terjual: 264 },
-  { menu: 'Cokelat Hujan Sore', jenis: 'Cokelat', harga: 17000, terjual: 74 },
   { menu: 'Pisang Goreng Bu Haji', jenis: 'Camilan', harga: 12000, terjual: 131 },
-  { menu: 'Tahu Isi Ronda Malam', jenis: 'Camilan', harga: 10000, terjual: 89 },
   { menu: 'Roti Bakar Kesiangan', jenis: 'Camilan', harga: 15000, terjual: 63 },
   { menu: 'Mi Rebus Begadang', jenis: 'Makanan', harga: 14000, terjual: 118 },
 ];
@@ -28,7 +24,7 @@ export const demo: Demo = {
   name: 'Table',
   group: 'Data',
   fill: true,
-  width: 'full',
+  width: 'wide',
   summary: 'Tap judul kolom untuk mengurutkan, lalu ikuti barisnya pindah.',
   html: `<tac-table caption="Warung Kopi Tikungan, minggu ini"></tac-table>
 <script type="module">

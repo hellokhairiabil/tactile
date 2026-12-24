@@ -7,9 +7,9 @@ export const demo: Demo = {
   fill: true,
   summary: 'Langsung pindah, disimpan di belakang, balik sendiri kalau gagal.',
   html: `<tac-toggle label="Notifikasi email"></tac-toggle>
-<label data-demo class="demo-check"><input type="checkbox" /> Pura-pura server gagal</label>`,
+<tac-checkbox data-demo label="Pura-pura server gagal"></tac-checkbox>`,
   setup(stage) {
-    const fail = stage.querySelector('input')!;
+    const fail = stage.querySelector('tac-checkbox')!;
     // A made-up server. It only fails when the visitor asks for it.
     stage.querySelector('tac-toggle')!.save = () => {
       const shouldFail = fail.checked;

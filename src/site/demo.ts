@@ -1,4 +1,4 @@
-export const groups = ['Kontrol', 'Icon', 'Overlay', 'Data', 'Layout', 'Form'] as const;
+export const groups = ['Kontrol', 'Icon', 'Layout', 'Overlay', 'Data', 'Form'] as const;
 
 /** One component as the playground shows it. Lives next to the component, in `<tag>.demo.ts`. */
 export interface Demo {
@@ -16,7 +16,7 @@ export interface Demo {
   /** Let it fill the width of the stage, the way a form field would. */
   fill?: true;
   /** How much room it needs on the home page. */
-  width?: 'wide' | 'full';
+  width?: 'small' | 'wide';
 }
 
 export const slugOf = ({ name }: Demo): string => name.toLowerCase().replaceAll(' ', '-');

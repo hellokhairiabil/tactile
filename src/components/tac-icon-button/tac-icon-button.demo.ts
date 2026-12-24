@@ -3,7 +3,7 @@ import { speedOf } from '../../utils/motion';
 
 // The buttons sit so that their icons line up with the text above, and the yellow stays 6px from the edge.
 const style = [
-  '.post { max-width: 19rem; border-radius: var(--tac-radius-l); background: var(--tac-layer-2); }',
+  '.post { max-width: 20rem; border-radius: var(--tac-radius-l); background: var(--tac-layer-2); }',
   '.post p { margin: 0; padding: 1rem 1rem 0.25rem; text-wrap: pretty; }',
   '.post div { display: flex; flex-wrap: wrap; padding: 4px; }',
 ].join(' ');
@@ -11,7 +11,7 @@ const style = [
 export const demo: Demo = {
   tag: 'tac-icon-button',
   name: 'Icon Button',
-  group: 'Icon',
+  group: 'Kontrol',
   summary: 'Icon-nya kecil, area tap-nya selebar jempol.',
   html: `<style data-demo>${style}</style>
 <article class="post" data-demo>
