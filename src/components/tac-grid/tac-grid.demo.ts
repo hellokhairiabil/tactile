@@ -1,4 +1,5 @@
 import type { Demo } from '../../site/demo';
+import { followPointer } from '../../utils/pointer';
 
 const districts = [
   ['Menteng', 'Pusat'],
@@ -43,14 +44,15 @@ function resizable(content: HTMLElement): void {
     report();
   };
 
+  let held = false;
   handle.addEventListener('pointerdown', down => {
-    if (down.button !== 0 || handle.onpointermove) return; // a second finger is ignored
-    const { pointerId, clientX } = down;
+    if (down.button !== 0 || held) return; // a second finger is ignored
+    held = true;
+    down.preventDefault(); // or Safari on a Mac selects all the text the mouse passes
+    handle.focus({ preventScroll: true });
     const start = box.offsetWidth;
-    handle.setPointerCapture(pointerId);
     // The box is centred, so it grows on both sides: twice the distance keeps the handle under the finger.
-    handle.onpointermove = move => move.pointerId === pointerId && resize(start + (move.clientX - clientX) * 2);
-    handle.onlostpointercapture = () => (handle.onpointermove = null);
+    followPointer(down, { move: dx => resize(start + dx * 2), end: () => (held = false) });
   });
   handle.addEventListener('keydown', event => {
     const to: Record<string, number> = {
@@ -79,7 +81,7 @@ export const demo: Demo = {
   html: `<tac-grid min="7" gap="8">
 ${districts.map(([name, city]) => `  <div class="district"><b>${name}</b><small>Jakarta ${city}</small></div>`).join('\n')}
 </tac-grid>
-<style data-demo>.demo-resize{position:relative;box-sizing:border-box;margin-inline:auto;padding:.5rem 1.75rem .5rem .5rem;border:1.5px dashed var(--tac-outline);border-radius:calc(var(--tac-radius) + .5rem)}.demo-handle{position:absolute;top:0;bottom:0;right:-8px;display:grid;place-items:center;width:44px;border-radius:var(--tac-radius);cursor:ew-resize;touch-action:none}.demo-handle::after{content:'';width:12px;height:56px;border:1.5px solid var(--tac-yellow-edge);border-radius:6px;background:var(--tac-yellow);transition:scale var(--tac-fast) ease-out}.demo-handle:active::after{scale:1.15}@media (prefers-reduced-motion:reduce){.demo-handle::after{transition:none}}tac-grid>.district{display:flex;flex-direction:column;justify-content:end;min-height:4.25rem;padding:.5rem;font-size:.9375rem;border-radius:var(--tac-radius);background:var(--tac-layer-2);line-height:1.3}tac-grid>.district small{color:var(--tac-ink-2);font-size:.75rem}</style>`,
+<style data-demo>.demo-resize{position:relative;box-sizing:border-box;margin-inline:auto;padding:.5rem 1.75rem .5rem .5rem;border:1.5px dashed var(--tac-outline);border-radius:calc(var(--tac-radius) + .5rem)}.demo-handle{position:absolute;top:0;bottom:0;right:-8px;display:grid;place-items:center;width:44px;border-radius:var(--tac-radius);cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}.demo-handle::after{content:'';width:12px;height:56px;border:1.5px solid var(--tac-yellow-edge);border-radius:6px;background:var(--tac-yellow);transition:scale var(--tac-fast) ease-out}.demo-handle:active::after{scale:1.15}@media (prefers-reduced-motion:reduce){.demo-handle::after{transition:none}}tac-grid>.district{display:flex;flex-direction:column;justify-content:end;min-height:4.25rem;padding:.5rem;font-size:.9375rem;border-radius:var(--tac-radius);background:var(--tac-layer-2);line-height:1.3}tac-grid>.district small{color:var(--tac-ink-2);font-size:.75rem}</style>`,
   setup(stage) {
     resizable(stage.querySelector('tac-grid')!);
   },

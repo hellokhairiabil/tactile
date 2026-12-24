@@ -21,6 +21,7 @@ button {
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 :host([size='sm']) button {

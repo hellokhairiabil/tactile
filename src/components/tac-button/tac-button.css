@@ -36,6 +36,7 @@ button {
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 /* Only the face goes down. The button itself stays put, so its edge can't slip from under the pointer. */

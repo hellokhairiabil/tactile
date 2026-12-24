@@ -8,6 +8,8 @@
   background: var(--tac-layer-3);
   box-shadow: inset 0 0 0 1px var(--tac-outline);
   touch-action: pan-y;
+  user-select: none; /* or pulling the handle selects the page around it */
+  -webkit-user-select: none;
   cursor: pointer;
 }
 

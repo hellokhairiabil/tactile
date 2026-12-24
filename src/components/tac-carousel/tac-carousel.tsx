@@ -193,6 +193,8 @@ export class TacCarousel {
   private onTrackPress(event: PointerEvent) {
     if (this.held || event.button !== 0) return;
     const track = event.currentTarget as HTMLElement;
+    event.preventDefault(); // or Safari on a Mac selects all the text the mouse passes
+    track.focus({ preventScroll: true });
     const handle = this.handle!.getBoundingClientRect();
     const slidesPerPixel = this.end / (track.clientWidth - handle.width);
     this.take();

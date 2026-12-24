@@ -9,6 +9,7 @@
   line-height: 1.3;
   cursor: pointer;
   user-select: none;
+  -webkit-user-select: none;
   /* !important: the item sits in the page, whose focus ring would otherwise follow the mouse too. */
   outline: none !important;
   overflow-wrap: anywhere;
