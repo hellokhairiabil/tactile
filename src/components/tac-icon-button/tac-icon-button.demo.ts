@@ -11,7 +11,7 @@ const style = [
 export const demo: Demo = {
   tag: 'tac-icon-button',
   name: 'Icon Button',
-  group: 'Kontrol',
+  group: 'Dasar',
   summary: 'Icon-nya kecil, area tap-nya selebar jempol.',
   html: `<style data-demo>${style}</style>
 <article class="post" data-demo>

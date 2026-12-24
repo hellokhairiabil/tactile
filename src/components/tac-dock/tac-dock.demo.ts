@@ -3,7 +3,7 @@ import type { Demo } from '../../site/demo';
 export const demo: Demo = {
   tag: 'tac-dock',
   name: 'Dock',
-  group: 'Icon',
+  group: 'Dasar',
   width: 'wide',
   summary: 'Icon membesar mengikuti pointer, atau mengikuti jari di HP.',
   html: `<style data-demo>.stage > tac-dock { width: calc(100% + 1.75rem); margin-inline: -0.875rem; }</style>

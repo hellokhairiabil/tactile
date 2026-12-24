@@ -2,6 +2,7 @@
 
 ## 0.9.3
 - Menu di desktop sekarang seperti sidebar dokumentasi pada umumnya, dan judul grupnya jelas beda dari isinya.
+- Grup Kontrol dan Icon digabung jadi Dasar, supaya nggak ada grup yang namanya sama dengan isinya.
 - Jalur ubin kuning dilepas dari semua halaman, karena bikin bingung. Tinggal jadi logo di sebelah nama.
 - Halaman Button punya bagian baru: Anatomi, Variasi, State, Ukuran, dan Aksesibilitas. Angkanya diukur langsung dari komponennya.
 - Button: tombol danger nggak memudar lagi saat hover, jadi teksnya tetap terbaca.

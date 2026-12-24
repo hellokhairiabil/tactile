@@ -18,8 +18,7 @@ Panel di bawah halaman demo dipakai untuk membuktikannya: slow motion 5×, area 
 
 23 komponen:
 
-- **Kontrol:** Button, Toggle, Icon Button
-- **Icon:** Icon, Dock
+- **Dasar:** Button, Toggle, Icon Button, Icon, Dock
 - **Layout:** Carousel, Accordion, Tabs, Fold
 - **Overlay:** Toast, Dialog, Menu, Tooltip
 - **Data:** Grid, Skeleton, Notification, Table

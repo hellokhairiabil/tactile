@@ -3,7 +3,7 @@ import type { Demo } from '../../site/demo';
 export const demo: Demo = {
   tag: 'tac-toggle',
   name: 'Toggle',
-  group: 'Kontrol',
+  group: 'Dasar',
   fill: true,
   summary: 'Langsung pindah saat di-tap, dan balik sendiri kalau gagal disimpan.',
   html: `<tac-toggle label="Notifikasi email"></tac-toggle>

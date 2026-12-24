@@ -20,7 +20,7 @@ const style = [
 export const demo: Demo = {
   tag: 'tac-icon',
   name: 'Icon',
-  group: 'Icon',
+  group: 'Dasar',
   fill: true,
   width: 'wide',
   summary: 'Empat cara bergerak, tergantung apa yang berubah.',

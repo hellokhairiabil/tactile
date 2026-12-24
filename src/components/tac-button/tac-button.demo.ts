@@ -14,7 +14,7 @@ const wordsOf = (el: HTMLElement) => {
 export const demo: Demo = {
   tag: 'tac-button',
   name: 'Button',
-  group: 'Kontrol',
+  group: 'Dasar',
   summary: 'Turun saat ditekan, seperti tombol sungguhan.',
   html: '<tac-button>Simpan</tac-button>',
   setup(stage) {

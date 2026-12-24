@@ -1,4 +1,4 @@
-export const groups = ['Kontrol', 'Icon', 'Layout', 'Overlay', 'Data', 'Form'] as const;
+export const groups = ['Dasar', 'Layout', 'Overlay', 'Data', 'Form'] as const;
 
 /** One component as the playground shows it. Lives next to the component, in `<tag>.demo.ts`. */
 export interface Demo {
