@@ -71,7 +71,7 @@ export class TacInput {
     if (this.selection) input.setSelectionRange(...this.selection);
     this.selection = undefined;
 
-    this.internals.setFormValue(this.rupiah ? digitsOf(this.value) : this.value);
+    this.submitValue();
     const problem = this.problem;
     if (this.error) this.internals.setValidity({ customError: true }, this.error, input);
     else if (problem) this.internals.setValidity({ [problem.flag]: true }, problem.message, input);
@@ -99,9 +99,14 @@ export class TacInput {
     return problemWith(this.value, this.rupiah ? 'text' : this.type, this.required);
   }
 
+  private submitValue() {
+    this.internals.setFormValue(this.rupiah ? digitsOf(this.value) : this.value);
+  }
+
   private change(value: string) {
     if (value === this.value) return;
     this.value = value;
+    this.submitValue(); // before the event, whose listeners may read the form
     this.tacChange.emit(value);
   }
 

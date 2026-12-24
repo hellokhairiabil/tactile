@@ -154,6 +154,7 @@ export class TacSegmented {
   private choose(value: string) {
     if (value === this.value) return;
     this.value = value;
+    this.internals.setFormValue(value); // before the event, whose listeners may read the form
     this.tacChange.emit(value);
   }
 

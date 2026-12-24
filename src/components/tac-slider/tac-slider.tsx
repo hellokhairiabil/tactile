@@ -111,6 +111,7 @@ export class TacSlider {
     const value = Number(this.input!.value);
     if (value === this.value) return;
     this.value = value;
+    this.internals.setFormValue(String(value)); // before the event, whose listeners may read the form
     if (detentsOf(this.min, this.max, this.step)) tick();
     this.tacChange.emit(value);
   }
