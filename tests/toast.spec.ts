@@ -1,28 +1,28 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const toasts = (page: Page) => page.locator('pamer-toaster li');
+const toasts = (page: Page) => page.locator('tac-toaster li');
 const trigger = (page: Page) => page.getByRole('button', { name: 'Tampilkan toast' });
+const slowMotion = (page: Page) => page.getByRole('button', { name: 'Slow motion' }).click();
 let errors: string[] = [];
 
 test.beforeEach(async ({ page }) => {
   errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => m.type() === 'error' && !m.text().includes('favicon') && !m.location().url.includes('favicon') && errors.push(m.text()));
-  await page.goto('/');
-  await page.locator('pamer-toaster.hydrated').waitFor({ state: 'attached' });
+  await page.goto('/toast');
+  await page.locator('tac-toaster.hydrated').waitFor({ state: 'attached' });
 });
 
 test.afterEach(() => expect(errors).toEqual([]));
 
 const setDuration = (page: Page, ms: number) =>
-  page.locator('pamer-toaster').evaluate((el, value) => {
+  page.locator('tac-toaster').evaluate((el, value) => {
     Object.assign(el, { duration: value, hintAfter: 0 }); // timer tests are not about the hint
   }, ms);
 
 async function settled(page: Page) {
   await toasts(page).first().waitFor();
-  await page.locator('pamer-toaster').evaluate(el =>
+  await page.locator('tac-toaster').evaluate(el =>
     Promise.allSettled(el.shadowRoot!.getAnimations().map(a => a.finished)),
   );
 }
@@ -72,7 +72,7 @@ test('half swipe snaps back', async ({ page }) => {
 });
 
 test('can be swiped while still entering', async ({ page }) => {
-  await page.getByLabel('Slow motion (5×)').check();
+  await slowMotion(page);
   await trigger(page).click();
   await page.waitForTimeout(500);
   expect(await toasts(page).evaluate(el => el.getAnimations().length)).toBeGreaterThan(0);
@@ -121,10 +121,6 @@ test('keyboard can focus, hold and close toasts, and focus lands somewhere usefu
   await page.keyboard.press('Enter');
   await page.keyboard.press('Enter');
   await expect(toasts(page)).toHaveCount(2);
-  await page.keyboard.press('Tab'); // slow motion checkbox
-  await page.keyboard.press('Tab'); // email switch
-  await page.keyboard.press('Tab'); // pretend-failure checkbox
-  await page.keyboard.press('Tab'); // repo link
   await page.keyboard.press('Tab'); // newest toast
   await expect(toasts(page).first()).toBeFocused();
   await page.waitForTimeout(1300);
@@ -141,23 +137,6 @@ test('close button works', async ({ page }) => {
   await trigger(page).click();
   await page.getByRole('button', { name: 'Tutup: Perubahan disimpan' }).click();
   await expect(toasts(page)).toHaveCount(0);
-});
-
-test('reduced motion has no sliding', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await trigger(page).click();
-  await trigger(page).click();
-  const moving = await page.locator('pamer-toaster').evaluate(el =>
-    el.shadowRoot!.getAnimations().map(a => (a as CSSTransition).transitionProperty ?? 'glide'),
-  );
-  expect(moving.filter(property => property !== 'opacity')).toEqual([]);
-});
-
-test('no accessibility violations with toasts open', async ({ page }) => {
-  await trigger(page).click();
-  await settled(page);
-  const result = await new AxeBuilder({ page }).analyze();
-  expect(result.violations).toEqual([]);
 });
 
 test.describe('touch screen', () => {
@@ -184,7 +163,7 @@ test.describe('touch screen', () => {
 });
 
 const listHeight = (page: Page) =>
-  page.locator('pamer-toaster ol').evaluate(el => el.getBoundingClientRect().height);
+  page.locator('tac-toaster ol').evaluate(el => el.getBoundingClientRect().height);
 
 test.describe('stack', () => {
   test('toasts overlap until hovered, then fan out', async ({ page }) => {
@@ -198,9 +177,9 @@ test.describe('stack', () => {
   });
 
   test('the oldest fades out instead of vanishing', async ({ page }) => {
-    await page.getByLabel('Slow motion (5×)').check();
+    await slowMotion(page);
     for (let i = 0; i < 4; i++) await trigger(page).click();
-    await expect(page.locator('pamer-toaster li[data-leaving]')).toHaveCount(1);
+    await expect(page.locator('tac-toaster li[data-leaving]')).toHaveCount(1);
     await expect(toasts(page)).toHaveCount(3);
   });
 });
@@ -223,7 +202,7 @@ const hinting = (page: Page) =>
 const left = async (page: Page) => (await toasts(page).first().boundingBox())!.x;
 
 test('left alone, the toast peeks after a few seconds and only then closes', async ({ page }) => {
-  await page.locator('pamer-toaster').evaluate(el => ((el as any).duration = 2000));
+  await page.locator('tac-toaster').evaluate(el => ((el as any).duration = 2000));
   await trigger(page).click();
   await toasts(page).first().waitFor();
   await page.waitForTimeout(2000);
@@ -261,8 +240,8 @@ test('no peek for someone who has already swiped', async ({ page }) => {
 });
 
 test('grabbing the toast mid-peek does not make it jump', async ({ page }) => {
-  await page.locator('pamer-toaster').evaluate(el => ((el as any).duration = 60_000));
-  await page.getByLabel('Slow motion (5×)').check();
+  await page.locator('tac-toaster').evaluate(el => ((el as any).duration = 60_000));
+  await slowMotion(page);
   await trigger(page).click();
   await toasts(page).first().waitFor();
   const resting = await (async () => {
@@ -285,7 +264,7 @@ test('no peek with reduced motion', async ({ page }) => {
 });
 
 test('keeps peeking on later toasts until the visitor swipes', async ({ page }) => {
-  await page.locator('pamer-toaster').evaluate(el => ((el as any).duration = 1000));
+  await page.locator('tac-toaster').evaluate(el => ((el as any).duration = 1000));
   for (let round = 0; round < 2; round++) {
     await trigger(page).click();
     await expect.poll(() => hinting(page), { timeout: 4500, intervals: [50] }).toBe(true);
@@ -295,8 +274,8 @@ test('keeps peeking on later toasts until the visitor swipes', async ({ page }) 
 
 for (const kind of ['closing it', 'adding another'] as const) {
   test(`${kind} mid-peek does not make the toast jump`, async ({ page }) => {
-    await page.locator('pamer-toaster').evaluate(el => Object.assign(el, { duration: 60_000, hintAfter: 2000 }));
-    await page.getByLabel('Slow motion (5×)').check();
+    await page.locator('tac-toaster').evaluate(el => Object.assign(el, { duration: 60_000, hintAfter: 2000 }));
+    await slowMotion(page);
     await trigger(page).click();
     await toasts(page).first().waitFor();
     await page.waitForTimeout(1800); // entrance is over, peek not yet started
@@ -305,7 +284,7 @@ for (const kind of ['closing it', 'adding another'] as const) {
     const moved = await toasts(page).first().evaluate(async (li, kind) => {
       const before = li.getBoundingClientRect().left;
       if (kind === 'closing it') li.querySelector('button')!.click();
-      else (document.querySelector('#show') as HTMLElement).click();
+      else document.querySelector<HTMLElement>('site-stage tac-button')!.click();
       for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
       return li.getBoundingClientRect().left - before;
     }, kind);
@@ -318,7 +297,7 @@ test('follows the browser font size without clipping the message', async ({ page
   await cdp.send('Page.enable');
   await cdp.send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 32 } });
   await page.reload();
-  await page.locator('pamer-toaster.hydrated').waitFor({ state: 'attached' });
+  await page.locator('tac-toaster.hydrated').waitFor({ state: 'attached' });
   await trigger(page).click();
   await settled(page);
   const toast = await toasts(page).evaluate(li => {
@@ -329,30 +308,13 @@ test('follows the browser font size without clipping the message', async ({ page
     };
   });
   expect(toast).toEqual({ font: '28px', clipped: false });
-  const status = page.locator('pamer-toggle').getByRole('status');
-  expect(await status.evaluate(el => getComputedStyle(el).fontSize)).toBe('28px');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
-});
-
-test('everything tappable is at least 44px tall', async ({ page }) => {
-  await trigger(page).click();
-  await settled(page);
-  const targets = [
-    trigger(page),
-    page.locator('label').first(),
-    page.locator('label').last(),
-    page.getByRole('switch'),
-    page.getByRole('button', { name: /^Tutup/ }),
-    page.getByRole('link', { name: 'Lihat source code' }),
-  ];
-  for (const target of targets) expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });
 
 test.describe('tap without a stack', () => {
   test.use({ hasTouch: true, isMobile: true });
 
   test('tapping a lone toast does not freeze it: it still peeks and closes', async ({ page }) => {
-    await page.locator('pamer-toaster').evaluate(el => ((el as any).duration = 1500));
+    await page.locator('tac-toaster').evaluate(el => ((el as any).duration = 1500));
     await trigger(page).tap();
     await settled(page);
     await toasts(page).tap({ position: { x: 20, y: 20 } });
@@ -361,7 +323,7 @@ test.describe('tap without a stack', () => {
   });
 
   test('an opened stack lets go once only one toast is left', async ({ page }) => {
-    await page.locator('pamer-toaster').evaluate(el => Object.assign(el, { duration: 2000, hintAfter: 0 }));
+    await page.locator('tac-toaster').evaluate(el => Object.assign(el, { duration: 2000, hintAfter: 0 }));
     await trigger(page).tap();
     await trigger(page).tap();
     await expect(toasts(page)).toHaveCount(2); // the second one renders a moment later

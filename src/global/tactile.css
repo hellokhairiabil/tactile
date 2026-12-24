@@ -1,0 +1,154 @@
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../assets/fonts/plus-jakarta-sans.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Colours are named after what they do. Yellow means one thing: you can touch this. */
+:root {
+  color-scheme: light;
+  --tac-ground: #cdd0cb;
+  --tac-layer-1: #eceeea; /* each layer sits on the one before it */
+  --tac-layer-2: #fafbf9;
+  --tac-layer-3: #ffffff;
+  --tac-ink: #1b1e1f;
+  --tac-ink-2: #4e5456;
+  --tac-line: #d2d6d0; /* decoration only */
+  --tac-outline: #757c78; /* edges people must see, 3:1 or more on every layer */
+  --tac-yellow: #ffc21a;
+  --tac-yellow-edge: #c98a00;
+  --tac-on-yellow: #1b1e1f;
+  --tac-on: #1b1e1f; /* a control that is switched on, with a yellow handle inside */
+  --tac-on-ring: #1b1e1f;
+  --tac-off: #757c78;
+  --tac-handle: #ffffff; /* the handle while off */
+  --tac-inverse: #1b1e1f;
+  --tac-on-inverse: #ffffff;
+  --tac-danger: #b3261e;
+  --tac-success: #17693f;
+  --tac-shadow: 0 1px 2px rgb(27 30 31 / 0.12), 0 12px 32px rgb(27 30 31 / 0.16);
+
+  --tac-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --tac-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --tac-radius-s: 6px;
+  --tac-radius: 10px;
+  --tac-radius-l: 16px;
+  --tac-depth: 3px; /* how far a key goes down */
+
+  /* Set --tac-speed to 5 and everything runs five times slower. */
+  --tac-speed: 1;
+  --tac-fast: calc(120ms * var(--tac-speed));
+  --tac-mid: calc(220ms * var(--tac-speed));
+  --tac-slow: calc(360ms * var(--tac-speed));
+  --tac-spring-time: calc(560ms * var(--tac-speed));
+  --tac-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --tac-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --tac-spring: linear(0, 0.057, 0.192, 0.359, 0.527, 0.68, 0.806, 0.903, 0.972, 1.016, 1.042, 1.053, 1.054, 1.049, 1.041, 1.031, 1.022, 1.015, 1.008, 1.004, 1, 0.998, 0.997, 0.997, 0.997, 0.998, 1);
+}
+
+/* In the dark, shadows disappear. Each layer is a little lighter than the one below instead. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --tac-ground: #0f1112;
+    --tac-layer-1: #1a1d1e;
+    --tac-layer-2: #26292b;
+    --tac-layer-3: #33383a;
+    --tac-ink: #f0f2ef;
+    --tac-ink-2: #b4bab6;
+    --tac-line: #3a4042;
+    --tac-outline: #8a928e;
+    --tac-yellow: #ffc530;
+    --tac-yellow-edge: #a87400;
+    --tac-on: #0f1112;
+    --tac-on-ring: #ffc530;
+    --tac-off: #6f7874;
+    --tac-handle: #f0f2ef;
+    --tac-inverse: #3f4648;
+    --tac-danger: #ff8f80;
+    --tac-success: #6fd79b;
+    --tac-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 32px rgb(0 0 0 / 0.5);
+  }
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --tac-ground: #0f1112;
+  --tac-layer-1: #1a1d1e;
+  --tac-layer-2: #26292b;
+  --tac-layer-3: #33383a;
+  --tac-ink: #f0f2ef;
+  --tac-ink-2: #b4bab6;
+  --tac-line: #3a4042;
+  --tac-outline: #8a928e;
+  --tac-yellow: #ffc530;
+  --tac-yellow-edge: #a87400;
+  --tac-on: #0f1112;
+  --tac-on-ring: #ffc530;
+  --tac-off: #6f7874;
+  --tac-handle: #f0f2ef;
+  --tac-inverse: #3f4648;
+  --tac-danger: #ff8f80;
+  --tac-success: #6fd79b;
+  --tac-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+/* Stencil adds this file to every shadow root. Rules that start with :host only work there,
+   so a page that links it for the tokens keeps its own styles. Being in a layer, they always
+   give way to a component's own styles. */
+@layer tactile {
+  :host {
+    font-family: var(--tac-font);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :host([hidden]) {
+    display: none;
+  }
+
+  :host *,
+  :host *::before,
+  :host *::after {
+    box-sizing: border-box;
+  }
+
+  :host button,
+  :host input {
+    font: inherit;
+    color: inherit;
+  }
+
+  :host :focus-visible {
+    outline: 3px solid var(--tac-ink);
+    outline-offset: 2px;
+  }
+
+  /* The part of a control that catches a finger, at least 44px, without changing how it looks.
+     The playground sets --tac-xray to show it. */
+  :host .hit {
+    position: relative;
+  }
+
+  :host .hit::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    translate: -50% -50%;
+    background: color-mix(in srgb, var(--tac-xray, transparent) 18%, transparent);
+    box-shadow: inset 0 0 0 1.5px var(--tac-xray, transparent);
+  }
+
+  :host .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

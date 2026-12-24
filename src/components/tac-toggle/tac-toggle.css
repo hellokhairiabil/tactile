@@ -1,0 +1,91 @@
+:host {
+  display: block;
+}
+
+button {
+  --x: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tac-radius-s);
+  background: none;
+  text-align: left;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: pointer;
+}
+
+button[aria-checked='true'] {
+  --x: 20px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.track {
+  flex: none;
+  width: 52px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--tac-off);
+  box-shadow: inset 0 0 0 2px transparent;
+  transition:
+    background-color var(--tac-mid) ease-out,
+    box-shadow var(--tac-mid) ease-out;
+}
+
+button[aria-checked='true'] .track {
+  background: var(--tac-on);
+  box-shadow: inset 0 0 0 2px var(--tac-on-ring);
+}
+
+.knob {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 4px;
+  border-radius: 12px;
+  background: var(--tac-handle);
+  translate: var(--x) 0;
+  transition:
+    translate var(--tac-spring-time) var(--tac-spring),
+    scale var(--tac-fast) ease-out,
+    background-color var(--tac-mid) ease-out;
+}
+
+button[aria-checked='true'] .knob {
+  background: var(--tac-yellow);
+}
+
+button:active:enabled .knob {
+  scale: 1.12;
+}
+
+button[data-dragging] .knob {
+  transition-property: scale, background-color;
+}
+
+p {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--tac-danger);
+}
+
+p:empty {
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knob,
+  button[data-dragging] .knob {
+    transition-property: background-color;
+  }
+}

@@ -1,8 +1,8 @@
-node_modules/
-www/
-dist/
-loader/
-.stencil/
-test-results/
-src/components.d.ts
-.wrangler/
+node_modules
+www
+.stencil
+.wrangler
+test-results
+playwright-report
+# generated before every build
+src/site/registry.ts

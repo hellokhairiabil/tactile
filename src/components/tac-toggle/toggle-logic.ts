@@ -28,6 +28,13 @@ export class OptimisticSwitch {
     this.onChange();
   }
 
+  /** Takes over a value decided outside, which is already saved. */
+  reset(value: boolean): void {
+    this.value = this.saved = value;
+    this.failed = false;
+    this.onChange();
+  }
+
   // One save at a time, so a slow old request can never overwrite a newer choice.
   private async flush(): Promise<void> {
     this.pending = true;

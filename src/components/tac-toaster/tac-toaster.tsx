@@ -1,4 +1,5 @@
-import { Component, Element, h, Host, Method, Prop, State } from '@stencil/core';
+import { Component, Element, Event, type EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
+import { prefersLessMotion, speedOf } from '../../utils/motion';
 import { PausableTimer, shouldDismiss } from './toast-logic';
 
 interface Toast {
@@ -29,15 +30,28 @@ const HINT_MS = 700;
 // A tap or click also focuses a toast; only keyboard focus should hold the timer.
 const isKeyboardFocus = (element: Element | null) => !!element?.matches(':focus-visible');
 
-@Component({ tag: 'pamer-toaster', styleUrl: 'pamer-toaster.css', shadow: true })
-export class PamerToaster {
+@Component({ tag: 'tac-toaster', styleUrl: 'tac-toaster.css', shadow: true })
+export class TacToaster {
   @Element() el!: HTMLElement;
 
-  /** How long a toast stays when nobody is touching it, in ms. */
+  /**
+   * Berapa lama toast tampil kalau tidak disentuh, dalam ms.
+   * @min 1000
+   * @max 10000
+   * @step 500
+   */
   @Prop() duration = 4000;
 
-  /** Idle time before a toast peeks sideways to suggest swiping, in ms. 0 turns it off. */
+  /**
+   * Jeda sebelum toast bergeser sedikit sebagai petunjuk swipe, dalam ms. Isi 0 untuk mematikannya.
+   * @min 0
+   * @max 6000
+   * @step 500
+   */
   @Prop() hintAfter = 3000;
+
+  /** Dikirim saat toast terakhir ditutup lewat keyboard. Pakai ini untuk mengembalikan fokus. */
+  @Event() tacEmpty!: EventEmitter<void>;
 
   @State() toasts: Toast[] = [];
 
@@ -76,7 +90,7 @@ export class PamerToaster {
   // Until the visitor has swiped once, a new toast waits a while, peeks, then gets its full time.
   private startTimer(id: number) {
     const close = () => this.dismiss(id);
-    const canHint = !this.swiped && this.hintAfter > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canHint = !this.swiped && this.hintAfter > 0 && !prefersLessMotion();
     if (!canHint) return this.arm(id, this.duration, close);
     this.arm(id, this.hintAfter, () => {
       // Covered by a newer toast: nothing to show, so just finish its normal time.
@@ -93,10 +107,9 @@ export class PamerToaster {
 
   // Suggests that a toast can be moved sideways.
   private peek(item: HTMLElement) {
-    const speed = Number(getComputedStyle(this.el).getPropertyValue('--speed')) || 1;
     this.hint = item.animate(
       [{ translate: '0 0' }, { translate: `${HINT_SHIFT}px 0` }, { translate: '0 0' }],
-      { id: 'hint', duration: HINT_MS * speed, easing: 'ease-in-out' },
+      { id: 'hint', duration: HINT_MS * speedOf(this.el), easing: 'ease-in-out' },
     );
   }
 
@@ -112,10 +125,11 @@ export class PamerToaster {
     item.removeAttribute('data-dragging');
   }
 
-  /** Show a new toast. Returns its id. */
+  /** Menampilkan toast baru. */
   @Method()
   async show(message: string): Promise<number> {
     const id = this.nextId++;
+    this.raise();
     this.startTimer(id);
     const next = [{ id, message }, ...this.toasts];
     this.toasts = next;
@@ -124,6 +138,13 @@ export class PamerToaster {
     // Direction 0: fade at the back of the stack instead of sliding sideways.
     overflow.forEach(toast => this.dismiss(toast.id, 0));
     return id;
+  }
+
+  // The top layer sits above everything, whatever z-index or overflow the page around it uses.
+  private raise() {
+    if (!this.el.showPopover || this.focused) return; // hiding it would steal the focus
+    if (this.el.matches(':popover-open')) this.el.hidePopover();
+    this.el.showPopover();
   }
 
   private forget(id: number) {
@@ -171,7 +192,7 @@ export class PamerToaster {
     const index = open.findIndex(toast => toast.id === id);
     const neighbour = open[index + 1] ?? open[index - 1];
     if (neighbour) this.toastEl(neighbour.id)?.focus();
-    else this.el.dispatchEvent(new CustomEvent('pamerEmpty', { bubbles: true, composed: true }));
+    else this.tacEmpty.emit();
     this.dismiss(id);
   }
 
@@ -246,9 +267,9 @@ export class PamerToaster {
     const height = shown ? `calc(var(--toast-height) + ${shown - 1} * ${step})` : '0px';
     let slot = 0;
     return (
-      <Host role="region" aria-label="Notifikasi">
+      <Host role="region" aria-label="Notifikasi" popover="manual">
         {/* Always in the DOM, so screen readers notice text added to it. */}
-        <div class="announcer" role="log" aria-live="polite">
+        <div class="sr-only" role="log" aria-live="polite">
           {[...this.toasts].reverse().map(toast => (
             <p key={toast.id}>{toast.message}</p>
           ))}
@@ -285,9 +306,11 @@ export class PamerToaster {
               onPointerUp={e => this.onPointerEnd(e)}
               onPointerCancel={e => this.onPointerEnd(e)}
             >
+              <i class="grip" aria-hidden="true" />
               <span>{toast.message}</span>
               <button
                 type="button"
+                class="hit"
                 aria-label={`Tutup: ${toast.message}`}
                 onClick={e => (e.detail === 0 ? this.dismissByKeyboard(toast.id) : this.dismiss(toast.id))}
               >

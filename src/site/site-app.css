@@ -1,0 +1,584 @@
+:root {
+  /* Yellow tactile paving leads down the page: bars mean go on, dots mean stop here. */
+  --bars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23ffc21a'/%3E%3Cg fill='%23c98a00'%3E%3Crect x='6' y='4' width='9' height='40' rx='4.5'/%3E%3Crect x='20.5' y='4' width='9' height='40' rx='4.5'/%3E%3Crect x='35' y='4' width='9' height='40' rx='4.5'/%3E%3C/g%3E%3Cg fill='%23ffd966'%3E%3Crect x='5' y='3' width='9' height='40' rx='4.5'/%3E%3Crect x='19.5' y='3' width='9' height='40' rx='4.5'/%3E%3Crect x='34' y='3' width='9' height='40' rx='4.5'/%3E%3C/g%3E%3Cpath d='M0 47.5h48' stroke='%23c98a00'/%3E%3C/svg%3E");
+  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23ffc21a'/%3E%3Cpath d='M0 .5h48' stroke='%23c98a00'/%3E%3Cg fill='%23c98a00'%3E%3Ccircle cx='10.5' cy='10' r='5.4'/%3E%3Ccircle cx='10.5' cy='24.5' r='5.4'/%3E%3Ccircle cx='10.5' cy='39' r='5.4'/%3E%3Ccircle cx='25' cy='10' r='5.4'/%3E%3Ccircle cx='25' cy='24.5' r='5.4'/%3E%3Ccircle cx='25' cy='39' r='5.4'/%3E%3Ccircle cx='39.5' cy='10' r='5.4'/%3E%3Ccircle cx='39.5' cy='24.5' r='5.4'/%3E%3Ccircle cx='39.5' cy='39' r='5.4'/%3E%3C/g%3E%3Cg fill='%23ffd966'%3E%3Ccircle cx='9.5' cy='9' r='5.4'/%3E%3Ccircle cx='9.5' cy='23.5' r='5.4'/%3E%3Ccircle cx='9.5' cy='38' r='5.4'/%3E%3Ccircle cx='24' cy='9' r='5.4'/%3E%3Ccircle cx='24' cy='23.5' r='5.4'/%3E%3Ccircle cx='24' cy='38' r='5.4'/%3E%3Ccircle cx='38.5' cy='9' r='5.4'/%3E%3Ccircle cx='38.5' cy='23.5' r='5.4'/%3E%3Ccircle cx='38.5' cy='38' r='5.4'/%3E%3C/g%3E%3Cpath d='M0 47.5h48' stroke='%23c98a00'/%3E%3C/svg%3E");
+  --path: 1.25rem;
+  --gutter: 0.875rem;
+  --joint: 3px;
+  --tac-toaster-bottom: 5.75rem;
+  background: var(--tac-layer-1);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --bars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23ffc21a'/%3E%3Cg fill='%23c98a00'%3E%3Crect x='5' y='4' width='7' height='40' rx='3.5'/%3E%3Crect x='16' y='4' width='7' height='40' rx='3.5'/%3E%3Crect x='27' y='4' width='7' height='40' rx='3.5'/%3E%3Crect x='38' y='4' width='7' height='40' rx='3.5'/%3E%3C/g%3E%3Cg fill='%23ffd966'%3E%3Crect x='4' y='3' width='7' height='40' rx='3.5'/%3E%3Crect x='15' y='3' width='7' height='40' rx='3.5'/%3E%3Crect x='26' y='3' width='7' height='40' rx='3.5'/%3E%3Crect x='37' y='3' width='7' height='40' rx='3.5'/%3E%3C/g%3E%3Cpath d='M0 47.5h48' stroke='%23c98a00'/%3E%3C/svg%3E");
+    --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23ffc21a'/%3E%3Cpath d='M0 .5h48' stroke='%23c98a00'/%3E%3Cg fill='%23c98a00'%3E%3Ccircle cx='8.5' cy='8' r='3.9'/%3E%3Ccircle cx='8.5' cy='19' r='3.9'/%3E%3Ccircle cx='8.5' cy='30' r='3.9'/%3E%3Ccircle cx='8.5' cy='41' r='3.9'/%3E%3Ccircle cx='19.5' cy='8' r='3.9'/%3E%3Ccircle cx='19.5' cy='19' r='3.9'/%3E%3Ccircle cx='19.5' cy='30' r='3.9'/%3E%3Ccircle cx='19.5' cy='41' r='3.9'/%3E%3Ccircle cx='30.5' cy='8' r='3.9'/%3E%3Ccircle cx='30.5' cy='19' r='3.9'/%3E%3Ccircle cx='30.5' cy='30' r='3.9'/%3E%3Ccircle cx='30.5' cy='41' r='3.9'/%3E%3Ccircle cx='41.5' cy='8' r='3.9'/%3E%3Ccircle cx='41.5' cy='19' r='3.9'/%3E%3Ccircle cx='41.5' cy='30' r='3.9'/%3E%3Ccircle cx='41.5' cy='41' r='3.9'/%3E%3C/g%3E%3Cg fill='%23ffd966'%3E%3Ccircle cx='7.5' cy='7' r='3.9'/%3E%3Ccircle cx='7.5' cy='18' r='3.9'/%3E%3Ccircle cx='7.5' cy='29' r='3.9'/%3E%3Ccircle cx='7.5' cy='40' r='3.9'/%3E%3Ccircle cx='18.5' cy='7' r='3.9'/%3E%3Ccircle cx='18.5' cy='18' r='3.9'/%3E%3Ccircle cx='18.5' cy='29' r='3.9'/%3E%3Ccircle cx='18.5' cy='40' r='3.9'/%3E%3Ccircle cx='29.5' cy='7' r='3.9'/%3E%3Ccircle cx='29.5' cy='18' r='3.9'/%3E%3Ccircle cx='29.5' cy='29' r='3.9'/%3E%3Ccircle cx='29.5' cy='40' r='3.9'/%3E%3Ccircle cx='40.5' cy='7' r='3.9'/%3E%3Ccircle cx='40.5' cy='18' r='3.9'/%3E%3Ccircle cx='40.5' cy='29' r='3.9'/%3E%3Ccircle cx='40.5' cy='40' r='3.9'/%3E%3C/g%3E%3Cpath d='M0 47.5h48' stroke='%23c98a00'/%3E%3C/svg%3E");
+    --path: 3rem;
+    --gutter: 2rem;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--tac-layer-1);
+  color: var(--tac-ink);
+  font: 1rem/1.55 var(--tac-font);
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tac-ink);
+  outline-offset: 2px;
+}
+
+site-app {
+  display: block;
+  position: relative;
+  min-height: 100svh;
+  padding: 0 1rem 7rem calc(var(--path) + var(--gutter));
+}
+
+site-app::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--path);
+  background: var(--bars) top / 100% auto;
+}
+
+/* A stop on the path, next to whatever it belongs to. */
+.brand i,
+site-app h1::before,
+.group > h2::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * (var(--path) + var(--gutter)));
+  width: var(--path);
+  aspect-ratio: 1;
+  background: var(--dots) center / 100% 100%;
+}
+
+site-app > header {
+  display: flex;
+  align-items: baseline;
+  gap: 0 1rem;
+  flex-wrap: wrap;
+  padding-block: 0.625rem;
+  font-weight: 600;
+}
+
+site-app > header span {
+  color: var(--tac-ink-2);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.brand {
+  position: relative;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.brand i {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+site-app > header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+site-app > header a:last-child {
+  margin-left: auto;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+main {
+  outline: none;
+}
+
+site-app h1 {
+  position: relative;
+  max-width: 12ch;
+  margin: clamp(1rem, 6vw, 4rem) 0 0;
+  font-size: clamp(2.5rem, 11vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  font-size: clamp(1.0625rem, 2.4vw, 1.25rem);
+  color: var(--tac-ink-2);
+  text-wrap: pretty;
+}
+
+.group > h2 {
+  position: relative;
+  margin: clamp(2.5rem, 8vw, 5rem) 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* Slabs lie side by side with a thin joint in between. The last row stretches, so there are no holes. */
+.slabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--joint);
+  margin: 0 -1rem 0 calc(-1 * var(--gutter));
+  padding-block: var(--joint);
+  background: var(--tac-ground);
+}
+
+.slab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 17rem;
+  min-width: 0;
+  background: var(--tac-layer-1);
+}
+
+.slab.wide {
+  flex: 2 1 30rem;
+}
+
+.slab.full {
+  flex: 1 1 100%;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 10rem;
+  padding: 1.75rem 1rem;
+}
+
+.stage.fill > * {
+  width: 100%;
+}
+
+.stage.fill > *:not([popover]) {
+  max-width: 22rem;
+}
+
+.wide .stage.fill > *,
+.full .stage.fill > *,
+.roomy .stage.fill > * {
+  max-width: none;
+}
+
+.about {
+  padding: 0 var(--gutter) 1.25rem;
+}
+
+.about h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.about a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--tac-yellow-edge);
+  text-underline-offset: 0.25em;
+}
+
+.about p {
+  margin: 0;
+  color: var(--tac-ink-2);
+  text-wrap: pretty;
+}
+
+.demo-check {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--tac-ink);
+}
+
+/* One component */
+.crumbs a,
+.next a,
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+site-detail {
+  display: block;
+}
+
+site-detail h1 {
+  margin-top: 0.5rem;
+  max-width: none;
+  font-size: clamp(2.25rem, 9vw, 4.5rem);
+}
+
+site-detail h2 {
+  margin: 3rem 0 0.75rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+site-detail h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+site-detail p {
+  max-width: 40rem;
+}
+
+.bench {
+  display: grid;
+  gap: var(--joint);
+  margin: 1.5rem -1rem 0 calc(-1 * var(--gutter));
+  padding-block: var(--joint);
+  background: var(--tac-ground);
+}
+
+.bench > * {
+  min-width: 0;
+  background: var(--tac-layer-1);
+}
+
+.bench .stage {
+  min-height: 17rem;
+}
+
+.knobs {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem 1.25rem var(--gutter);
+}
+
+@media (min-width: 60rem) {
+  .bench {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+
+  .bench .stage {
+    min-height: 24rem;
+  }
+
+  .bench.stacked {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bench .knobs {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+.knob {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.9375rem;
+}
+
+.knob > label,
+.knob legend {
+  flex: 1 1 6rem;
+  padding: 0;
+  font-weight: 600;
+  line-height: 2.75rem;
+}
+
+.knob legend {
+  float: left;
+}
+
+.knob input[type='range'] {
+  flex: 3 1 9rem;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: var(--tac-ink);
+}
+
+.knob output {
+  min-width: 4ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.knob input[type='text'] {
+  flex: 3 1 9rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--tac-outline);
+  border-radius: var(--tac-radius-s);
+  background: var(--tac-layer-3);
+  color: inherit;
+  font: inherit;
+}
+
+.knob input[type='checkbox'] {
+  margin: 0.75rem;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.choices label {
+  position: relative;
+  cursor: pointer;
+}
+
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choices span {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--tac-outline);
+  border-radius: var(--tac-radius-s);
+  background: var(--tac-layer-3);
+}
+
+.choices input:checked + span {
+  border-color: var(--tac-yellow-edge);
+  background: var(--tac-yellow);
+  color: var(--tac-on-yellow);
+  font-weight: 700;
+}
+
+.choices input:focus-visible + span {
+  outline: 3px solid var(--tac-ink);
+  outline-offset: 2px;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.notes p {
+  margin: 0.25rem 0 0;
+  color: var(--tac-ink-2);
+}
+
+pre {
+  max-width: 100%;
+  margin: 1rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: var(--tac-radius);
+  background: var(--tac-inverse);
+  color: var(--tac-on-inverse);
+  font: 0.875rem/1.6 var(--tac-mono);
+}
+
+pre .install {
+  opacity: 0.72;
+}
+
+.api {
+  margin: 0 0 1.5rem;
+}
+
+.api > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 1.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--tac-line);
+}
+
+@media (min-width: 48rem) {
+  .api > div {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+
+.api dt {
+  font-weight: 700;
+}
+
+.api dd {
+  margin: 0;
+  color: var(--tac-ink-2);
+}
+
+.api code {
+  font: 0.875rem var(--tac-mono);
+  overflow-wrap: anywhere;
+}
+
+.api dt code {
+  color: var(--tac-ink);
+  font-weight: 700;
+}
+
+.api .type,
+.api .default {
+  display: block;
+  font-size: 0.8125rem;
+}
+
+.next {
+  margin-top: 3rem;
+  font-size: 1.25rem;
+}
+
+footer {
+  margin-top: 4rem;
+  color: var(--tac-ink-2);
+}
+
+/* The test tools stay within reach of a thumb. */
+site-tools {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  container-type: inline-size;
+  width: min(26rem, 100vw - 1.5rem);
+  padding: 0.3125rem;
+  border-radius: var(--tac-radius-l);
+  background: var(--tac-inverse);
+  color: var(--tac-on-inverse);
+  box-shadow: var(--tac-shadow);
+  font-size: 0.75rem;
+}
+
+site-tools > div {
+  display: flex;
+  gap: 0.25rem;
+}
+
+site-tools button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  flex: 1;
+  min-height: 3.375rem;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    background-color var(--tac-fast) ease-out,
+    scale var(--tac-mid) var(--tac-spring);
+}
+
+site-tools tac-icon {
+  font-size: 1.125rem;
+}
+
+@media (hover: hover) {
+  site-tools button:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+}
+
+site-tools button:active {
+  scale: 0.95;
+}
+
+site-tools button[aria-pressed='true'] {
+  background: var(--tac-yellow);
+  color: var(--tac-on-yellow);
+}
+
+site-tools button:focus-visible {
+  outline-color: var(--tac-yellow);
+}
+
+/* em here is the text size, so this asks "is the text too big for this bar?", not "is the screen narrow?" */
+@container (width < 22em) {
+  site-tools span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: calc(320ms * var(--tac-speed));
+  animation-timing-function: var(--tac-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  site-tools button {
+    transition: none;
+  }
+}

@@ -1,0 +1,42 @@
+import { expect, test } from '@playwright/test';
+
+test('the first component can be played without scrolling', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('site-stage').first().getByRole('button').first()).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
+
+test('opening a component and going back returns to the same place', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('tac-toggle.hydrated').waitFor();
+  const link = page.getByRole('link', { name: 'Toggle' });
+  await link.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  await link.click();
+  await expect(page).toHaveURL('/toggle');
+  await expect(page.getByRole('heading', { level: 1, name: 'Toggle' })).toBeVisible();
+  await expect(page).toHaveTitle('Toggle | tactile');
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Yang kuning');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(before, -1);
+});
+
+test('controls change the component and the code sample together', async ({ page }) => {
+  await page.goto('/button');
+  await page.getByRole('radio', { name: 'danger' }).check();
+  await expect(page.locator('site-stage tac-button')).toHaveAttribute('variant', 'danger');
+  await expect(page.getByLabel('Contoh kode')).toContainText('<tac-button variant="danger">Simpan</tac-button>');
+});
+
+test('the test tools reach every component', async ({ page }) => {
+  await page.goto('/button');
+  const root = page.locator('html');
+  await page.getByRole('button', { name: 'Slow motion' }).click();
+  await expect(page.locator('site-stage tac-button .face')).toHaveCSS('transition-duration', /^1\.1s/);
+  await page.getByRole('button', { name: 'Teks 100%' }).click();
+  await expect(root).toHaveCSS('font-size', '24px');
+  await page.getByRole('button', { name: 'Gelap' }).click();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+});

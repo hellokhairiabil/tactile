@@ -1,0 +1,5 @@
+# Let other sites use the components straight from here.
+/build/*
+  Access-Control-Allow-Origin: *
+/assets/*
+  Access-Control-Allow-Origin: *

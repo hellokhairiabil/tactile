@@ -1,11 +1,11 @@
 {
   "name": "tactile",
-  "version": "0.3.8",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "stencil build --dev --watch --serve",
-    "build": "stencil build",
+    "dev": "node scripts/prepare.mjs && stencil build --dev --watch --serve --docs",
+    "build": "node scripts/prepare.mjs && stencil build",
     "test:unit": "vitest run",
     "test:e2e": "npm run build && playwright test",
     "test": "npm run test:unit && npm run test:e2e"
@@ -13,7 +13,8 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
-    "@stencil/core": "^4.45.7",
+    "@stencil/core": "^4.45.8",
+    "lucide-static": "^1.96.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"

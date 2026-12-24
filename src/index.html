@@ -3,74 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>tactile · eksperimen micro-interaction</title>
+    <title>tactile, design system yang bisa dimainkan</title>
+    <meta name="description" content="Design system kecil dari web component. Semua komponennya bisa langsung dicoba. Dibuat oleh Abil dengan Stencil." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tactile.hello-khairiabil.workers.dev/" />
-    <meta property="og:title" content="tactile: eksperimen micro-interaction" />
-    <meta property="og:description" content="Eksperimen toast dan toggle, lengkap dengan slow motion. Dibuat oleh Abil." />
+    <meta property="og:title" content="tactile, design system yang bisa dimainkan" />
+    <meta property="og:description" content="Semua komponennya bisa langsung dicoba, lengkap dengan slow motion. Dibuat oleh Abil dengan Stencil." />
     <meta property="og:image" content="https://tactile.hello-khairiabil.workers.dev/assets/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="data:," />
-    <meta name="description" content="Eksperimen toast dan toggle, lengkap dengan slow motion. Dibuat oleh Abil." />
-    <script type="module" src="/build/pamer.esm.js"></script>
-    <style>
-      :root { font-family: system-ui, sans-serif; color: #1c1c1f; background: #fafaf8; line-height: 1.5; }
-      body { margin: 0; }
-      main { max-width: 480px; margin: 0 auto; padding: 32px 20px 260px; }
-      h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 8px; overflow-wrap: anywhere; }
-      h2 { font-size: 1rem; margin: 24px 0 4px; }
-      p a { padding-block: 14px; } /* a bigger target, same layout */
-      #show { width: 100%; min-height: 56px; border: 0; border-radius: 14px; background: #2450d6; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: scale 120ms ease-out; }
-      #show:active { scale: 0.97; }
-      label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
-      input { width: 20px; height: 20px; }
-      :focus-visible { outline: 3px solid #2450d6; outline-offset: 2px; }
-      @media (prefers-reduced-motion: reduce) { #show { transition: none; } }
-    </style>
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/build/tactile.css" />
+    <script>
+      // Before the first paint, so a saved theme never flashes.
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <script type="module" src="/build/tactile.esm.js"></script>
   </head>
   <body>
-    <main>
-      <h1>Eks&shy;pe&shy;ri&shy;men micro-in&shy;ter&shy;ac&shy;tion</h1>
-      <p>Tampilkan beberapa toast, lalu swipe untuk menutupnya.</p>
-      <button id="show" type="button">Tampilkan toast</button>
-      <label><input id="slow" type="checkbox" /> Slow motion (5×)</label>
-
-      <h2>Layar tetap lega</h2>
-      <p>Toast terbaru ada di depan. Tap atau hover untuk melihat semuanya.</p>
-      <h2>Swipe pendek juga bisa</h2>
-      <p>Tidak perlu digeser jauh. Swipe pendek yang cepat sudah cukup untuk menutup toast.</p>
-      <h2>Tidak hilang saat dibaca</h2>
-      <p>Timer berhenti selama stack terbuka, toast sedang ditahan, atau kamu pindah tab.</p>
-      <h2>Toggle yang jujur</h2>
-      <p>Langsung pindah begitu disentuh, lalu disimpan di belakang. Kalau gagal, balik sendiri. Bisa di-tap atau digeser.</p>
-      <pamer-toggle id="email" label="Notifikasi email"></pamer-toggle>
-      <label><input type="checkbox" id="fail" /> Pura-pura server gagal</label>
-
-      <p>Dibuat oleh Abil · <a href="https://github.com/hellokhairiabil/tactile">Lihat source code</a></p>
-    </main>
-    <pamer-toaster></pamer-toaster>
-    <script>
-      const toaster = document.querySelector('pamer-toaster');
-      const show = document.querySelector('#show');
-      const messages = ['Perubahan disimpan', 'Link disalin', 'Undangan terkirim', 'File diarsipkan'];
-      let count = 0;
-      show.addEventListener('click', async () => {
-        await customElements.whenDefined('pamer-toaster');
-        toaster.show(messages[count++ % messages.length]);
-      });
-      // Server bohongan: gagal hanya kalau pengunjung minta.
-      const wait = () => new Promise(resolve => setTimeout(resolve, 900));
-      const fail = document.querySelector('#fail');
-      document.querySelector('#email').save = () => {
-        const shouldFail = fail.checked;
-        return wait().then(() => (shouldFail ? Promise.reject(new Error('server')) : undefined));
-      };
-      toaster.addEventListener('pamerEmpty', () => show.focus());
-      document.querySelector('#slow').addEventListener('change', event => {
-        for (const el of [toaster, ...document.querySelectorAll('pamer-toggle')]) {
-          el.style.setProperty('--motion-speed', event.target.checked ? '5' : '1');
-        }
-      });
-    </script>
+    <site-app></site-app>
+    <noscript>Halaman ini berisi komponen interaktif, jadi butuh JavaScript.</noscript>
   </body>
 </html>

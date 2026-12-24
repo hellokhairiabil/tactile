@@ -1,0 +1,43 @@
+import type { ApiProp } from './demo';
+
+export type Value = string | number | boolean;
+
+export type Knob =
+  | { kind: 'switch'; prop: ApiProp }
+  | { kind: 'choice'; prop: ApiProp; options: string[] }
+  | { kind: 'range'; prop: ApiProp; min: number; max: number; step: number }
+  | { kind: 'text'; prop: ApiProp };
+
+/** Which control suits a prop, going by its type. Undefined when it can't be edited by hand, like a function. */
+export function knobFor(prop: ApiProp): Knob | undefined {
+  if (prop.name === 'name') return undefined; // only matters inside a form
+  const values = prop.values.filter(({ type }) => type !== 'undefined' && type !== 'null');
+  const all = (type: string) => values.length > 0 && values.every(v => v.type === type);
+  if (all('boolean')) return { kind: 'switch', prop };
+  if (all('number') && prop.min && prop.max) {
+    return { kind: 'range', prop, min: Number(prop.min), max: Number(prop.max), step: Number(prop.step ?? 1) };
+  }
+  if (!all('string')) return undefined;
+  const options = values.flatMap(({ value }) => (value === undefined ? [] : [value]));
+  return options.length ? { kind: 'choice', prop, options } : { kind: 'text', prop };
+}
+
+const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+
+/**
+ * The demo markup with the visitor's changes written into the first `tag`.
+ * Lines with a `data-demo` element only serve the stage, so they are left out.
+ */
+export function sampleOf(html: string, tag: string, changes: { attr: string; value: Value; initial: Value }[]): string {
+  const lines = html.split('\n').filter(line => !line.includes('data-demo'));
+  return lines.join('\n').replace(new RegExp(`<${tag}((?:\\s[^>]*)?)>`), (_, attrs: string) => {
+    for (const { attr, value, initial } of changes) {
+      if (value === initial) continue;
+      attrs = attrs.replace(new RegExp(`\\s${attr}(="[^"]*")?(?=\\s|$)`), '');
+      if (value === true) attrs += ` ${attr}`;
+      else if (value !== false) attrs += ` ${attr}="${escape(String(value))}"`;
+      else if (initial === true) attrs += ` ${attr}="false"`;
+    }
+    return `<${tag}${attrs}>`;
+  });
+}

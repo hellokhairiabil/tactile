@@ -1,10 +1,16 @@
 :host {
-  --speed: var(--motion-speed, 1);
   --toast-height: 3rem; /* two lines of text at any font size */
+  /* It is a popover, so undo the browser's popover box. */
+  display: block;
   position: fixed;
-  z-index: 10;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
   left: 50%;
-  bottom: max(16px, env(safe-area-inset-bottom));
+  bottom: max(var(--tac-toaster-bottom, 16px), env(safe-area-inset-bottom));
   translate: -50% 0;
   width: min(18.75rem, calc(100vw - 48px));
 }
@@ -22,7 +28,6 @@ li {
   bottom: 0;
   left: 0;
   right: 0;
-  box-sizing: border-box;
   height: var(--toast-height);
   transform: translateY(var(--y, 0px)) scale(var(--scale, 1));
   font-size: 0.875rem;
@@ -31,20 +36,20 @@ li {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 2px 0 14px;
+  padding: 0 2px 0 10px;
   border: 1px solid rgb(255 255 255 / 0.22); /* separates the edges of a stack */
-  border-radius: 10px;
-  background: #1c1c1f;
-  color: #fff;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  border-radius: var(--tac-radius);
+  background: var(--tac-inverse);
+  color: var(--tac-on-inverse);
+  box-shadow: var(--tac-shadow);
   touch-action: pan-y; /* page still scrolls; sideways drag belongs to the toast */
   user-select: none;
   cursor: grab;
   translate: var(--drag) 0;
   transition:
-    translate calc(320ms * var(--speed)) cubic-bezier(0.2, 0.9, 0.3, 1.2),
-    transform calc(320ms * var(--speed)) cubic-bezier(0.2, 0.9, 0.3, 1),
-    opacity calc(200ms * var(--speed)) ease-out;
+    translate var(--tac-slow) cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    transform var(--tac-slow) cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity var(--tac-mid) ease-out;
 }
 
 /* Entrance uses transform, drag uses translate, so a swipe can start mid-entrance. */
@@ -56,6 +61,7 @@ li {
 }
 
 span {
+  flex: 1;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -64,7 +70,7 @@ span {
 
 /* Older toasts in a stack show only their edge. */
 li > * {
-  transition: opacity calc(200ms * var(--speed)) ease-out;
+  transition: opacity var(--tac-mid) ease-out;
 }
 
 li[data-back] > * {
@@ -86,8 +92,16 @@ li[data-leaving] {
 
 li:focus-visible,
 button:focus-visible {
-  outline: 3px solid #7aa7ff;
-  outline-offset: 2px;
+  outline-color: var(--tac-yellow);
+}
+
+/* The yellow part is what you grab. */
+.grip {
+  flex: none;
+  width: 4px;
+  height: 1.25rem;
+  border-radius: 2px;
+  background: var(--tac-yellow);
 }
 
 button {
@@ -100,15 +114,6 @@ button {
   color: inherit;
   font-size: 1.25rem;
   cursor: pointer;
-}
-
-.announcer {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,13 +1,12 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const email = (page: Page) => page.getByRole('switch', { name: 'Notifikasi email' });
 const pretendFailure = (page: Page) => page.getByRole('checkbox', { name: 'Pura-pura server gagal' });
-const status = (page: Page, index: number) => page.locator('pamer-toggle').nth(index).getByRole('status');
+const status = (page: Page, index: number) => page.locator('tac-toggle').nth(index).getByRole('status');
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
-  await page.locator('pamer-toggle.hydrated').first().waitFor();
+  await page.goto('/toggle');
+  await page.locator('tac-toggle.hydrated').first().waitFor();
 });
 
 async function drag(page: Page, dx: number) {
@@ -68,14 +67,21 @@ test('keyboard works, also right after a drag', async ({ page }) => {
   await expect(email(page)).toHaveAttribute('aria-checked', 'true');
 });
 
-test('reduced motion stops the sliding', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await email(page).click();
-  const duration = await email(page).locator('.knob').evaluate(el => getComputedStyle(el).transitionDuration);
-  expect(duration).toBe('0s');
-});
-
-test('no accessibility violations', async ({ page }) => {
-  await email(page).click();
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+test('works inside a form, and follows a value set from outside', async ({ page }) => {
+  const sent = await page.locator('site-stage tac-toggle').evaluate(async el => {
+    const toggle = el as HTMLTacToggleElement;
+    const form = document.createElement('form');
+    toggle.before(form);
+    form.append(toggle);
+    toggle.name = 'email';
+    const read = () => new FormData(form).get('email');
+    const values = [read()];
+    toggle.checked = true;
+    await new Promise(requestAnimationFrame);
+    values.push(read());
+    form.reset();
+    await new Promise(requestAnimationFrame);
+    return [...values, read()];
+  });
+  expect(sent).toEqual([null, 'on', null]);
 });
