@@ -30,7 +30,7 @@ export const demo: Demo = {
   notes: [
     {
       title: 'Garis menekuk jadi centang',
-      text: 'Garis “sebagian” dan tanda centang sama-sama punya tiga titik. Jadi yang satu bisa menekuk jadi yang lain, tanpa ganti gambar.',
+      text: 'Garis “sebagian dicentang” dan tanda centang sama-sama punya tiga titik. Jadi yang satu bisa menekuk jadi yang lain, tanpa ganti gambar.',
     },
     {
       title: 'Bisa dibalik kapan saja',

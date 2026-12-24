@@ -48,7 +48,7 @@ export const demo: Demo = {
   notes: [
     {
       title: 'Judul kolom tetap menempel',
-      text: 'Judulnya tetap di atas layar selama kamu scroll. Sudut tabelnya dibulatkan dengan overflow clip, karena overflow hidden membuat sticky tidak jalan.',
+      text: 'Judulnya tetap di bagian atas layar selama kamu scroll. Sudut tabelnya dibulatkan dengan overflow clip, karena overflow hidden membuat sticky tidak jalan.',
     },
     {
       title: 'Barisnya terlihat pindah',

@@ -41,7 +41,7 @@ ${scenes
     },
     {
       title: 'Swipe pendek sudah cukup',
-      text: 'Dengan mouse pun, swipe pendek yang cepat sudah pindah ke slide berikutnya. Link di dalam slide tidak ikut terbuka setelah digeser.',
+      text: 'Dengan mouse pun, swipe pendek yang cepat langsung pindah slide. Link di dalam slide tidak ikut terbuka setelah digeser.',
     },
   ],
 };

@@ -9,7 +9,7 @@ Namanya dari *tactile paving*, ubin kuning bertekstur di trotoar. Garis artinya 
 ## Prinsip
 
 1. **Yang kuning bisa disentuh.** Kuning nggak pernah dipakai buat hiasan, jadi orang tahu mana yang bisa ditekan atau digeser.
-2. **Semua animasi bisa dibalik kapan aja.** Kalau di-tap lagi sebelum selesai, gerakannya berbalik dari posisi terakhir. Nggak ada tap yang diabaikan karena animasi belum selesai.
+2. **Nggak perlu nunggu animasi selesai.** Kalau arahnya berubah di tengah jalan, gerakannya lanjut dari posisi terakhir. Nggak ada tap yang diabaikan karena animasi belum selesai.
 3. **Tetap jalan tanpa mouse, tanpa animasi, dan dengan teks besar.** Reduced motion dan teks 200% dites di semua komponen, keyboard di sebagian besar.
 
 Panel di bawah halaman demo dipakai untuk membuktikannya: slow motion 5×, area tap yang biasanya nggak kelihatan, ukuran teks, dan mode gelap.
