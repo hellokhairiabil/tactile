@@ -38,6 +38,25 @@ test('a page opens at once, both ways, even with slow motion on', async ({ page 
   expect(errors).toEqual([]);
 });
 
+test('swiping back on an iPhone does not move the page a second time', async ({ page }) => {
+  await page.goto('/toggle');
+  await page.locator('site-stage tac-toggle.hydrated').waitFor();
+  const back = (alreadyMoved: boolean) =>
+    page.evaluate(async hasUAVisualTransition => {
+      let moves = 0;
+      const start = document.startViewTransition.bind(document);
+      document.startViewTransition = update => (moves++, start(update));
+      history.pushState(null, '', hasUAVisualTransition ? '/' : '/toggle');
+      dispatchEvent(new PopStateEvent('popstate', { hasUAVisualTransition }));
+      const name = hasUAVisualTransition ? '' : 'toggle';
+      while (!document.querySelector(`[data-view="${name}"]:not([hidden]):not(.waiting)`)) await new Promise(requestAnimationFrame);
+      document.startViewTransition = start;
+      return moves;
+    }, alreadyMoved);
+  expect(await back(true)).toBe(0);
+  expect(await back(false)).toBe(1);
+});
+
 test('controls change the component and the code sample together', async ({ page }) => {
   await page.goto('/button');
   await page.locator('.knobs label', { hasText: 'danger' }).click();
