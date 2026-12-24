@@ -1,0 +1,23 @@
+name: debug
+on: push
+permissions:
+  contents: read
+jobs:
+  blank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [dfb798643b0224cd16a6023968006a9b468e0220, 2e8e1d92c1e9fb1f8a6b51d1174f044b61a025d2]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tool }
+      - uses: actions/checkout@v4
+        with: { path: site, ref: '${{ matrix.ref }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: site/.nvmrc, cache: npm, cache-dependency-path: site/package-lock.json }
+      - run: npm ci && npx playwright install --with-deps chromium && npm run build
+        working-directory: site
+      - run: (node tests/serve.mjs &) ; sleep 2; for x in 1 3; do node ../tool/ci-blank.mjs $x; done
+        working-directory: site
