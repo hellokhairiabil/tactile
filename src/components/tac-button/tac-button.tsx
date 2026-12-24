@@ -1,4 +1,4 @@
-import { AttachInternals, Component, Element, h, Host, Prop, State } from '@stencil/core';
+import { AttachInternals, Component, Element, h, Prop, State } from '@stencil/core';
 import { speedOf } from '../../utils/motion';
 
 const MIN_PRESS_MS = 90; // a quick tap is shorter than one frame of animation
@@ -30,6 +30,12 @@ export class TacButton {
   @State() private blocked = false; // by a <fieldset disabled> around it
 
   private pressedAt = 0;
+  private timer = 0;
+
+  componentDidLoad() {
+    // click() from a script only reaches the host, never the button inside.
+    this.el.addEventListener('click', event => this.onClick(event));
+  }
 
   formDisabledCallback(disabled: boolean) {
     this.blocked = disabled;
@@ -37,16 +43,18 @@ export class TacButton {
 
   private press(button: HTMLElement) {
     if (this.busy) return;
+    clearTimeout(this.timer); // of a quick press just before this one
     this.pressedAt = performance.now();
     button.setAttribute('data-pressed', '');
   }
 
   private release(button: HTMLElement) {
     const left = MIN_PRESS_MS * speedOf(button) - (performance.now() - this.pressedAt);
-    setTimeout(() => button.removeAttribute('data-pressed'), Math.max(0, left));
+    clearTimeout(this.timer);
+    this.timer = window.setTimeout(() => button.removeAttribute('data-pressed'), Math.max(0, left));
   }
 
-  /** On the inner button, to stop a busy click before the page hears it, and on the host, which also gets click() from a script. */
+  /** First on the inner button, where a busy click stops before the page hears it. Then on the host. */
   private onClick(event: MouseEvent) {
     if (this.busy) {
       event.preventDefault();
@@ -61,26 +69,24 @@ export class TacButton {
   render() {
     const isPressKey = (event: KeyboardEvent) => event.key === ' ' || event.key === 'Enter';
     return (
-      <Host onClick={(e: MouseEvent) => this.onClick(e)}>
-        <button
-          type="button"
-          class="hit"
-          disabled={this.disabled || this.blocked}
-          aria-busy={this.busy ? 'true' : undefined}
-          onClick={e => this.onClick(e)}
-          onPointerDown={e => e.button === 0 && this.press(e.currentTarget as HTMLElement)}
-          onPointerUp={e => this.release(e.currentTarget as HTMLElement)}
-          onPointerLeave={e => this.release(e.currentTarget as HTMLElement)}
-          onPointerCancel={e => this.release(e.currentTarget as HTMLElement)}
-          onKeyDown={e => isPressKey(e) && !e.repeat && this.press(e.currentTarget as HTMLElement)}
-          onKeyUp={e => isPressKey(e) && this.release(e.currentTarget as HTMLElement)}
-          onBlur={e => this.release(e.currentTarget as HTMLElement)}
-        >
-          <span class="face">
-            <slot />
-          </span>
-        </button>
-      </Host>
+      <button
+        type="button"
+        class="hit"
+        disabled={this.disabled || this.blocked}
+        aria-busy={this.busy ? 'true' : undefined}
+        onClick={e => this.onClick(e)}
+        onPointerDown={e => e.button === 0 && this.press(e.currentTarget as HTMLElement)}
+        onPointerUp={e => this.release(e.currentTarget as HTMLElement)}
+        onPointerLeave={e => this.release(e.currentTarget as HTMLElement)}
+        onPointerCancel={e => this.release(e.currentTarget as HTMLElement)}
+        onKeyDown={e => isPressKey(e) && !e.repeat && this.press(e.currentTarget as HTMLElement)}
+        onKeyUp={e => isPressKey(e) && this.release(e.currentTarget as HTMLElement)}
+        onBlur={e => this.release(e.currentTarget as HTMLElement)}
+      >
+        <span class="face">
+          <slot />
+        </span>
+      </button>
     );
   }
 }
