@@ -194,7 +194,7 @@ site-app h1 {
 }
 
 .slab.small {
-  flex-basis: 17rem;
+  flex-basis: max(17rem, min(40%, (74rem - 100%) * 999)); /* four in a row or two, never three */
 }
 
 .slab.wide {
@@ -458,7 +458,6 @@ footer::after {
 .index {
   display: grid;
   gap: 0.875rem;
-  padding-bottom: 1.25rem;
 }
 
 .index > div {

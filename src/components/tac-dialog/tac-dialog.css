@@ -127,6 +127,15 @@ h2 {
   padding: 1.25rem;
 }
 
+/* Without buttons there is no empty strip below, the content runs on to the edge. */
+.actions[hidden] {
+  display: none;
+}
+
+.body:has(+ .actions[hidden]) {
+  padding-bottom: 1.25rem;
+}
+
 @media (max-width: 40em) {
   dialog {
     --leave: var(--tac-slow);
