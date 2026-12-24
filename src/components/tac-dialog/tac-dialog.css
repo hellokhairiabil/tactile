@@ -115,6 +115,11 @@ h2 {
   overscroll-behavior: contain;
 }
 
+/* A long text can be scrolled with the keyboard. Its ring lies inside, or the panel would cut off the sides. */
+.body:focus-visible {
+  outline-offset: -3px;
+}
+
 ::slotted(p) {
   margin: 0;
 }

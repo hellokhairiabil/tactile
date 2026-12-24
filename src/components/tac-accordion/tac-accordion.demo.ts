@@ -23,7 +23,7 @@ export const demo: Demo = {
 <style data-demo>tac-accordion { margin-bottom: auto }</style>`,
   setup(stage) {
     // On its own page the questions come right after the h1.
-    stage.querySelectorAll('tac-accordion-item').forEach(item => (item.level = 2));
+    if (stage.closest('site-detail')) stage.querySelectorAll('tac-accordion-item').forEach(item => (item.level = 2));
   },
   notes: [
     {

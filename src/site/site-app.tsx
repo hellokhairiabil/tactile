@@ -184,6 +184,10 @@ export class SiteApp {
             </div>
           ))}
         </nav>
+        {/* Escape and swiping down need a keyboard or a steady finger. */}
+        <tac-button variant="secondary" onClick={() => void this.index.close()}>
+          Tutup
+        </tac-button>
       </tac-dialog>
     );
   }
