@@ -5,7 +5,7 @@ export const demo: Demo = {
   name: 'Toggle',
   group: 'Kontrol',
   fill: true,
-  summary: 'Langsung pindah, disimpan di belakang, balik sendiri kalau gagal.',
+  summary: 'Langsung pindah saat di-tap, dan balik sendiri kalau gagal disimpan.',
   html: `<tac-toggle label="Notifikasi email"></tac-toggle>
 <label data-demo class="demo-check"><input type="checkbox" /> Pura-pura server gagal</label>`,
   setup(stage) {
@@ -19,15 +19,15 @@ export const demo: Demo = {
   notes: [
     {
       title: 'Tidak menunggu server',
-      text: 'Posisinya pindah saat itu juga. Kalau server menolak, switch balik ke semula dan memberi tahu alasannya.',
+      text: 'Posisinya langsung pindah, baru disimpan ke server. Kalau gagal, toggle balik ke posisi semula dan muncul pesan gagal.',
     },
     {
-      title: 'Satu request dalam satu waktu',
-      text: 'Tap berkali-kali tidak mengirim banyak request. Setelah yang pertama selesai, yang dikirim cuma pilihan terakhir.',
+      title: 'Request tidak menumpuk',
+      text: 'Walau di-tap berkali-kali, request-nya dikirim satu per satu. Setelah yang pertama selesai, yang dikirim cuma pilihan terakhir.',
     },
     {
       title: 'Tap atau geser',
-      text: 'Geseran pendek yang cepat dihitung dari kecepatannya, bukan cuma dari jaraknya.',
+      text: 'Tidak harus digeser sampai ujung. Swipe pendek yang cepat sudah cukup untuk memindahkannya.',
     },
   ],
 };

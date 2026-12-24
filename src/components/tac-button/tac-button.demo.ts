@@ -4,7 +4,7 @@ export const demo: Demo = {
   tag: 'tac-button',
   name: 'Button',
   group: 'Kontrol',
-  summary: 'Turun saat ditekan seperti tombol sungguhan.',
+  summary: 'Turun saat ditekan, seperti tombol sungguhan.',
   html: '<tac-button>Simpan</tac-button>',
   setup(stage) {
     const button = stage.querySelector('tac-button')!;
@@ -20,14 +20,14 @@ export const demo: Demo = {
   notes: [
     {
       title: 'Yang turun cuma permukaannya',
-      text: 'Kalau seluruh tombol ikut turun, tepi atasnya lepas dari pointer dan tombolnya bergetar. Di sini area tap-nya diam.',
+      text: 'Kalau seluruh tombol ikut turun, klik di tepi atasnya bisa tidak terhitung, karena tombolnya sudah pindah dari bawah pointer. Di sini area tap-nya diam.',
     },
     {
-      title: 'Tap sekilat apa pun tetap terlihat',
-      text: 'Tap cepat bisa selesai sebelum animasinya mulai. Posisi tertekan ditahan minimal 90ms.',
+      title: 'Tap cepat tetap terlihat',
+      text: 'Tap yang sangat cepat bisa selesai sebelum tombolnya sempat terlihat turun. Jadi posisi tertekannya ditahan minimal 90ms.',
     },
     {
-      title: 'Selama menunggu, tombolnya tetap tertekan',
+      title: 'Tetap tertekan selama proses',
       text: 'Teksnya tidak diganti spinner, jadi kamu tetap tahu apa yang sedang diproses. Begitu selesai, tombolnya naik lagi.',
     },
   ],
