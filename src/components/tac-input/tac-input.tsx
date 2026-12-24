@@ -62,7 +62,7 @@ export class TacInput {
   private selection?: [number, number];
 
   componentWillLoad() {
-    this.initial = this.value;
+    this.initial = this.value ??= '';
   }
 
   componentDidRender() {
@@ -83,6 +83,7 @@ export class TacInput {
   @Watch('type')
   @Watch('required')
   onFixed() {
+    this.value ??= ''; // what a framework passes while there is nothing yet
     if (!this.problem) this.complaining = false;
   }
 

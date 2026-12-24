@@ -4,6 +4,7 @@ const decimalsOf = (n: number): number => String(n).split('.')[1]?.length ?? 0;
 
 /** The nearest reachable value, the same way a native range input rounds. */
 export function snap(value: number, min: number, max: number, step: number): number {
+  [min, max] = [min ?? 0, max ?? Infinity]; // a framework passes undefined for a limit nobody set
   if (!Number.isFinite(value) || max <= min) return min;
   const clamped = Math.min(max, Math.max(min, value));
   if (!(step > 0)) return clamped;

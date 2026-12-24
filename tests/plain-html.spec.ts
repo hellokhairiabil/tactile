@@ -67,6 +67,25 @@ test('every field is sent, reset without an event, and switched off by its field
   await expect.poll(usable).toEqual([]);
 });
 
+test('data that is not there yet breaks nothing, and shows once it arrives', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => message.type() === 'error' && errors.push(message.text()));
+  await embed(page, '<tac-input label="Nama"></tac-input><tac-segmented label="Jadwal"></tac-segmented><tac-table></tac-table>');
+  errors.length = 0; // the empty page has no icon
+  const give = (data: Record<string, unknown>) =>
+    page.locator('tac-input, tac-segmented, tac-table').evaluateAll(async (all, given) => {
+      all.forEach(el => Object.assign(el, given));
+      await new Promise(resolve => setTimeout(resolve, 60));
+    }, data);
+  await give({ value: undefined, options: undefined, columns: undefined, rows: undefined });
+  expect(errors).toEqual([]);
+  await give({ value: 'Siang', options: ['Siang', 'Malam'], columns: [{ key: 'menu', label: 'Menu' }], rows: [{ menu: 'Kopi' }] });
+  await expect(page.getByRole('textbox', { name: 'Nama' })).toHaveValue('Siang');
+  await expect(page.getByRole('radio', { name: 'Siang' })).toBeChecked();
+  await expect(page.getByRole('rowheader', { name: 'Kopi' })).toBeVisible();
+});
+
 test('a submit button answers click() from a script, but not while it is busy', async ({ page }) => {
   await embed(page, '<form><tac-button type="submit">Kirim</tac-button></form>');
   const submits = await page.locator('tac-button').evaluate(async (button: HTMLTacButtonElement) => {

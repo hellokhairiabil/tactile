@@ -11,8 +11,8 @@ export interface Rect {
 }
 
 /** "Hari, Minggu" and ['Hari', 'Minggu'] both become value and label pairs. */
-export function parseOptions(options: string | (string | Option)[]): Option[] {
-  const list = typeof options === 'string' ? options.split(',') : options;
+export function parseOptions(options?: string | (string | Option)[] | null): Option[] {
+  const list = typeof options === 'string' ? options.split(',') : (options ?? []);
   return list.flatMap(option => {
     if (typeof option !== 'string') return [option];
     const text = option.trim();
