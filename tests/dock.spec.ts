@@ -28,6 +28,9 @@ test('grows under the mouse, neighbours make room, and all goes back', async ({ 
     expect(row[0].left).toBeGreaterThan(20); // stays on the slab
     expect(row.at(-1)!.right).toBeLessThan(360);
   }
+  await page.mouse.click(x, y);
+  await page.mouse.click(x + 60, y); // moves the focus from one item to the next
+  await expect(tip(page)).toHaveAttribute('data-shown'); // still pointing, so still grown
   await page.mouse.move(x, y - 200);
   await expect.poll(() => boxes(page)).toEqual(rest);
 });

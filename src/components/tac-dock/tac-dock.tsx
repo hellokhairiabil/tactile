@@ -6,6 +6,7 @@ import { fit, layOut, type Slot } from './dock-logic';
 const TAP_SLOP = 8; // px a finger may move and still be tapping
 const REACH = 56; // px above or below the bar where a sliding finger still counts
 const MARGIN = 8; // px the grown bar keeps from the sides of the component
+const STANDS_AT = 0.85; // where items grow from, matches the CSS
 
 const nameOf = (item: HTMLElement) => (item as { label?: string }).label || item.ariaLabel || item.textContent!.trim();
 
@@ -38,11 +39,11 @@ export class TacDock {
   private bar!: HTMLElement;
   private face!: HTMLElement;
   private tip!: HTMLElement;
-  private tipName = '';
   private items: HTMLElement[] = [];
-  private slots: Slot[] = [];
+  private slots: (Slot & { height: number })[] = [];
   private finger?: { id: number; startX: number };
   private slid = false;
+  private walking = false; // the keyboard is pointing, not a hand
 
   private readonly pointer = new Spring(0, 0, 1600, 70); // stiff, so the wave stays with the hand
   private readonly power = new Spring(0, 0, 400, 36); // 0 is at rest, 1 is fully grown
@@ -75,17 +76,18 @@ export class TacDock {
     this.resizes.observe(this.bar);
   }
 
-  // offsetLeft and offsetWidth ignore transforms. Measuring the grown boxes would feed the growth back into itself.
+  // The offset sizes ignore transforms. Measuring the grown boxes would feed the growth back into itself.
   private measure() {
     this.items = Array.from(this.el.children) as HTMLElement[];
-    this.slots = this.items.map(({ offsetLeft, offsetWidth }) => ({ left: offsetLeft, width: offsetWidth }));
+    this.slots = this.items.map(({ offsetLeft: left, offsetWidth: width, offsetHeight: height }) => ({ left, width, height }));
     this.place();
   }
 
   private place() {
     const width = this.bar.offsetWidth;
-    const room = this.el.offsetWidth - width - 2 * MARGIN;
-    const { grow, spread } = fit(this.scale, this.spread, room);
+    const fullWidth = this.el.offsetWidth;
+    const tipHalf = this.tip.offsetWidth / 2;
+    const { grow, spread } = fit(this.scale, this.spread, fullWidth - width - 2 * MARGIN);
     const { items, left, right } = layOut(this.slots, this.pointer.value, grow * this.power.value, spread);
     this.items.forEach(({ style }, i) => {
       style.translate = `${items[i].shift}px`;
@@ -95,10 +97,9 @@ export class TacDock {
 
     const at = this.items.indexOf(this.aimed!);
     if (at < 0) return;
-    const { left: x, width: size } = this.slots[at];
-    const half = this.tip.offsetWidth / 2;
-    this.tipX.target = Math.min(this.el.offsetWidth - half, Math.max(half, x + size / 2 + items[at].shift));
-    const lift = Math.max(0, (items[at].scale - 1) * this.items[at].offsetHeight - 4);
+    const slot = this.slots[at];
+    this.tipX.target = Math.min(fullWidth - tipHalf, Math.max(tipHalf, slot.left + slot.width / 2 + items[at].shift));
+    const lift = Math.max(0, (items[at].scale - 1) * slot.height * STANDS_AT - MARGIN);
     this.tip.style.translate = `calc(${this.tipX.value}px - 50%) ${-lift}px`;
   }
 
@@ -123,8 +124,7 @@ export class TacDock {
     const appears = !this.aimed;
     this.aimed = item;
     if (!item) return;
-    this.tipName = nameOf(item);
-    this.tip.textContent = this.tipName;
+    this.tip.textContent = nameOf(item);
     this.place();
     if (appears || prefersLessMotion()) this.tipX.jump(this.tipX.target);
   }
@@ -141,13 +141,15 @@ export class TacDock {
   }
 
   private onPointerDown(event: PointerEvent) {
-    if (event.pointerType === 'mouse' || this.finger) return;
+    if (this.finger) return; // one finger at a time
     this.slid = false;
+    if (event.pointerType === 'mouse') return;
     this.finger = { id: event.pointerId, startX: event.clientX };
     this.pointAt(event.clientX - this.el.getBoundingClientRect().left);
   }
 
   private onPointerMove(event: PointerEvent) {
+    this.walking = false;
     const { left, top, bottom } = this.el.getBoundingClientRect();
     if (event.pointerType === 'mouse') return this.pointAt(event.clientX - left);
     if (event.pointerId !== this.finger?.id) return;
@@ -168,18 +170,24 @@ export class TacDock {
   @Listen('click', { capture: true })
   onClick(event: MouseEvent) {
     // A very short slide can still count as a tap for the browser, on the item where it began.
-    if (this.slid && event.isTrusted && event.detail) event.stopImmediatePropagation();
+    if (!this.slid || !event.isTrusted || !event.detail) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
   }
 
   @Listen('focusin')
   onFocusIn(event: FocusEvent) {
     const item = this.items.find(other => other.contains(event.target as Node));
-    if (item && (event.composedPath()[0] as Element).matches(':focus-visible')) this.pointAt(this.centreOf(item));
+    if (!item || !(event.composedPath()[0] as Element).matches(':focus-visible')) return;
+    this.walking = true;
+    this.pointAt(this.centreOf(item));
   }
 
   @Listen('focusout')
   onFocusOut() {
-    this.rest();
+    // A click moves the focus too, but the mouse is still there.
+    if (this.walking) this.rest();
+    this.walking = false;
   }
 
   @Listen('keydown')

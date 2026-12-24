@@ -24,13 +24,13 @@
   box-shadow: var(--tac-shadow);
 }
 
-/* Items stand on the bar and grow upwards. */
+/* Items stand on the bar and grow upwards, from just above their lower edge so the icons stay inside it. */
 ::slotted(*) {
   position: relative;
   flex: 0 1 auto;
   min-width: 44px;
   min-height: 44px;
-  transform-origin: 50% 100%;
+  transform-origin: 50% 85%;
   --tac-icon-button-hover: transparent; /* growing says enough */
 }
 
@@ -38,6 +38,8 @@
   position: absolute;
   bottom: calc(100% + 0.5rem);
   left: 0;
+  max-width: 100%;
+  overflow: hidden;
   padding: 0.25rem 0.625rem;
   border-radius: var(--tac-radius-s);
   background: var(--tac-inverse);
@@ -46,6 +48,7 @@
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
+  text-overflow: ellipsis;
   pointer-events: none;
   opacity: 0;
   scale: 0.95;
