@@ -1,0 +1,112 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+/* --fold goes from 0 (open) to 1 (folded). It is the only thing that changes while anything moves. */
+.photos {
+  --columns: 3;
+  --gap: 0.5rem;
+  --slot: calc((100cqw - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  --thumb: min(50cqw, 11rem);
+  --margin: 1rem; /* room for the corners that stick out of the pile */
+  --rows: round(up, var(--count) / var(--columns), 1);
+  --open-height: calc(var(--rows) * (var(--slot) + var(--gap)) - var(--gap));
+  --pile-height: calc(var(--thumb) + 2 * var(--margin));
+  --settled: clamp(0, var(--fold), 1); /* the page below has no part in the bounce */
+  position: relative;
+  height: calc(var(--open-height) * (1 - var(--settled)) + var(--pile-height) * var(--settled));
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@container (width >= 38em) {
+  .photos {
+    --columns: 6;
+    --gap: 0.75rem;
+  }
+}
+
+::slotted(*) {
+  --x: calc((var(--slot) + var(--gap)) * mod(var(--i), var(--columns)));
+  --y: calc((var(--slot) + var(--gap)) * round(down, var(--i) / var(--columns), 1));
+  --size: calc(var(--slot) * (1 - var(--fold)) + var(--thumb) * var(--fold));
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: calc(var(--count) - var(--i));
+  width: var(--size);
+  height: var(--size);
+  object-fit: cover;
+  border-radius: calc(var(--tac-radius) + 4px * var(--fold));
+  outline: 1px solid color-mix(in srgb, var(--tac-ink) 10%, transparent);
+  outline-offset: -1px;
+  box-shadow:
+    0 0 0 calc(3px * var(--fold)) var(--tac-layer-3),
+    0 calc(6px * var(--fold)) calc(14px * var(--fold)) rgb(0 0 0 / calc(0.22 * var(--fold)));
+  translate: calc(var(--x) * (1 - var(--fold)) + (50cqw - var(--thumb) / 2 + var(--dx, 0px)) * var(--fold))
+    calc(var(--y) * (1 - var(--fold)) + (var(--margin) + var(--dy, 0px)) * var(--fold));
+  rotate: calc(var(--turn, 0) * var(--tilt) * var(--fold));
+}
+
+/* The same pile every time: the first photo lies straight on top, the others stick out in their own direction. */
+::slotted(:nth-child(6n + 2)) {
+  --turn: 1;
+  --dx: 5px;
+  --dy: -2px;
+}
+
+::slotted(:nth-child(6n + 3)) {
+  --turn: -0.75;
+  --dx: -6px;
+  --dy: 1px;
+}
+
+::slotted(:nth-child(6n + 4)) {
+  --turn: 0.5;
+  --dx: -3px;
+  --dy: 6px;
+}
+
+::slotted(:nth-child(6n + 5)) {
+  --turn: -1;
+  --dx: 4px;
+  --dy: 4px;
+}
+
+::slotted(:nth-child(6n)) {
+  --turn: 1.4;
+  --dx: -2px;
+  --dy: -5px;
+}
+
+:host([folded]) .photos {
+  cursor: pointer;
+  transition: scale var(--tac-fast) var(--tac-out);
+}
+
+:host([folded]) .photos:active {
+  scale: 0.98;
+}
+
+/* Position and handle move together: to the right means open. */
+.track {
+  --track: 9rem;
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.handle {
+  translate: calc((var(--track) - 100%) * (1 - var(--fold))) -50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([folded]) .photos {
+    transition: none;
+  }
+
+  :host([folded]) .photos:active {
+    scale: 1;
+  }
+}

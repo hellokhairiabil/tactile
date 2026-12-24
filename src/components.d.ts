@@ -28,6 +28,32 @@ export namespace Components {
      */
     interface SiteTools {
     }
+    interface TacAccordion {
+        /**
+          * Beberapa item boleh terbuka bersamaan.
+          * @default false
+         */
+        "multiple": boolean;
+    }
+    interface TacAccordionItem {
+        /**
+          * Teks yang selalu terlihat, sekaligus tombol untuk membuka isinya.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * Tingkat heading-nya, supaya cocok dengan susunan heading di halaman kamu.
+          * @min 2
+          * @max 6
+          * @default 3
+         */
+        "level": number;
+        /**
+          * Isinya sedang terbuka.
+          * @default false
+         */
+        "open": boolean;
+    }
     interface TacButton {
         /**
           * Prosesnya masih jalan. Tombol tetap tertekan dan tap berikutnya diabaikan.
@@ -54,6 +80,30 @@ export namespace Components {
           * @default 'primary'
          */
         "variant": 'primary' | 'secondary' | 'ghost' | 'danger';
+    }
+    interface TacCarousel {
+        /**
+          * Jarak antar slide.
+          * @min 0
+          * @max 32
+          * @unit px
+          * @default 12
+         */
+        "gap": number;
+        /**
+          * Nama deretan gambarnya, dibacakan oleh screen reader.
+          * @default 'Galeri'
+         */
+        "label": string;
+        /**
+          * Seberapa banyak slide berikutnya mengintip di tepi. Isi 0 untuk mematikannya.
+          * @min 0
+          * @max 64
+          * @step 4
+          * @unit px
+          * @default 28
+         */
+        "peek": number;
     }
     interface TacCheckbox {
         /**
@@ -124,6 +174,21 @@ export namespace Components {
           * @default 110
          */
         "spread": number;
+    }
+    interface TacFold {
+        /**
+          * Semua foto terkumpul jadi satu tumpukan.
+          * @default false
+         */
+        "folded": boolean;
+        /**
+          * Miringnya foto di dalam tumpukan. Isi 0 untuk tumpukan yang lurus.
+          * @min 0
+          * @max 12
+          * @unit °
+          * @default 7
+         */
+        "tilt": number;
     }
     interface TacGrid {
         /**
@@ -454,6 +519,13 @@ export namespace Components {
          */
         "value": number;
     }
+    interface TacTab {
+        /**
+          * Teks di tab-nya.
+          * @default ''
+         */
+        "heading": string;
+    }
     interface TacTable {
         /**
           * Judul tabel yang terlihat.
@@ -475,6 +547,20 @@ export namespace Components {
           * @default ''
          */
         "sort": string;
+    }
+    interface TacTabs {
+        /**
+          * Nama kumpulan tab-nya, dibacakan oleh screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Tab yang sedang terbuka, mulai dari 0.
+          * @min 0
+          * @max 3
+          * @default 0
+         */
+        "selected": number;
     }
     interface TacToaster {
         /**
@@ -549,6 +635,14 @@ export interface SiteToolsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSiteToolsElement;
 }
+export interface TacAccordionItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacAccordionItemElement;
+}
+export interface TacCarouselCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacCarouselElement;
+}
 export interface TacCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLTacCheckboxElement;
@@ -556,6 +650,10 @@ export interface TacCheckboxCustomEvent<T> extends CustomEvent<T> {
 export interface TacDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLTacDialogElement;
+}
+export interface TacFoldCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacFoldElement;
 }
 export interface TacIconButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -588,6 +686,10 @@ export interface TacStepperCustomEvent<T> extends CustomEvent<T> {
 export interface TacTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLTacTableElement;
+}
+export interface TacTabsCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacTabsElement;
 }
 export interface TacToasterCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -639,11 +741,51 @@ declare global {
         prototype: HTMLSiteToolsElement;
         new (): HTMLSiteToolsElement;
     };
+    interface HTMLTacAccordionElement extends Components.TacAccordion, HTMLStencilElement {
+    }
+    var HTMLTacAccordionElement: {
+        prototype: HTMLTacAccordionElement;
+        new (): HTMLTacAccordionElement;
+    };
+    interface HTMLTacAccordionItemElementEventMap {
+        "tacChange": boolean;
+    }
+    interface HTMLTacAccordionItemElement extends Components.TacAccordionItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacAccordionItemElementEventMap>(type: K, listener: (this: HTMLTacAccordionItemElement, ev: TacAccordionItemCustomEvent<HTMLTacAccordionItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacAccordionItemElementEventMap>(type: K, listener: (this: HTMLTacAccordionItemElement, ev: TacAccordionItemCustomEvent<HTMLTacAccordionItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacAccordionItemElement: {
+        prototype: HTMLTacAccordionItemElement;
+        new (): HTMLTacAccordionItemElement;
+    };
     interface HTMLTacButtonElement extends Components.TacButton, HTMLStencilElement {
     }
     var HTMLTacButtonElement: {
         prototype: HTMLTacButtonElement;
         new (): HTMLTacButtonElement;
+    };
+    interface HTMLTacCarouselElementEventMap {
+        "tacChange": number;
+    }
+    interface HTMLTacCarouselElement extends Components.TacCarousel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacCarouselElementEventMap>(type: K, listener: (this: HTMLTacCarouselElement, ev: TacCarouselCustomEvent<HTMLTacCarouselElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacCarouselElementEventMap>(type: K, listener: (this: HTMLTacCarouselElement, ev: TacCarouselCustomEvent<HTMLTacCarouselElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacCarouselElement: {
+        prototype: HTMLTacCarouselElement;
+        new (): HTMLTacCarouselElement;
     };
     interface HTMLTacCheckboxElementEventMap {
         "tacChange": boolean;
@@ -684,6 +826,23 @@ declare global {
     var HTMLTacDockElement: {
         prototype: HTMLTacDockElement;
         new (): HTMLTacDockElement;
+    };
+    interface HTMLTacFoldElementEventMap {
+        "tacChange": boolean;
+    }
+    interface HTMLTacFoldElement extends Components.TacFold, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacFoldElementEventMap>(type: K, listener: (this: HTMLTacFoldElement, ev: TacFoldCustomEvent<HTMLTacFoldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacFoldElementEventMap>(type: K, listener: (this: HTMLTacFoldElement, ev: TacFoldCustomEvent<HTMLTacFoldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacFoldElement: {
+        prototype: HTMLTacFoldElement;
+        new (): HTMLTacFoldElement;
     };
     interface HTMLTacGridElement extends Components.TacGrid, HTMLStencilElement {
     }
@@ -834,6 +993,12 @@ declare global {
         prototype: HTMLTacStepperElement;
         new (): HTMLTacStepperElement;
     };
+    interface HTMLTacTabElement extends Components.TacTab, HTMLStencilElement {
+    }
+    var HTMLTacTabElement: {
+        prototype: HTMLTacTabElement;
+        new (): HTMLTacTabElement;
+    };
     interface HTMLTacTableElementEventMap {
         "tacSort": string;
     }
@@ -850,6 +1015,23 @@ declare global {
     var HTMLTacTableElement: {
         prototype: HTMLTacTableElement;
         new (): HTMLTacTableElement;
+    };
+    interface HTMLTacTabsElementEventMap {
+        "tacChange": number;
+    }
+    interface HTMLTacTabsElement extends Components.TacTabs, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacTabsElementEventMap>(type: K, listener: (this: HTMLTacTabsElement, ev: TacTabsCustomEvent<HTMLTacTabsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacTabsElementEventMap>(type: K, listener: (this: HTMLTacTabsElement, ev: TacTabsCustomEvent<HTMLTacTabsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacTabsElement: {
+        prototype: HTMLTacTabsElement;
+        new (): HTMLTacTabsElement;
     };
     interface HTMLTacToasterElementEventMap {
         "tacEmpty": void;
@@ -896,10 +1078,14 @@ declare global {
         "site-detail": HTMLSiteDetailElement;
         "site-stage": HTMLSiteStageElement;
         "site-tools": HTMLSiteToolsElement;
+        "tac-accordion": HTMLTacAccordionElement;
+        "tac-accordion-item": HTMLTacAccordionItemElement;
         "tac-button": HTMLTacButtonElement;
+        "tac-carousel": HTMLTacCarouselElement;
         "tac-checkbox": HTMLTacCheckboxElement;
         "tac-dialog": HTMLTacDialogElement;
         "tac-dock": HTMLTacDockElement;
+        "tac-fold": HTMLTacFoldElement;
         "tac-grid": HTMLTacGridElement;
         "tac-icon": HTMLTacIconElement;
         "tac-icon-button": HTMLTacIconButtonElement;
@@ -912,7 +1098,9 @@ declare global {
         "tac-skeleton": HTMLTacSkeletonElement;
         "tac-slider": HTMLTacSliderElement;
         "tac-stepper": HTMLTacStepperElement;
+        "tac-tab": HTMLTacTabElement;
         "tac-table": HTMLTacTableElement;
+        "tac-tabs": HTMLTacTabsElement;
         "tac-toaster": HTMLTacToasterElement;
         "tac-toggle": HTMLTacToggleElement;
         "tac-tooltip": HTMLTacTooltipElement;
@@ -937,6 +1125,36 @@ declare namespace LocalJSX {
      */
     interface SiteTools {
         "onOpenIndex"?: (event: SiteToolsCustomEvent<void>) => void;
+    }
+    interface TacAccordion {
+        /**
+          * Beberapa item boleh terbuka bersamaan.
+          * @default false
+         */
+        "multiple"?: boolean;
+    }
+    interface TacAccordionItem {
+        /**
+          * Teks yang selalu terlihat, sekaligus tombol untuk membuka isinya.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * Tingkat heading-nya, supaya cocok dengan susunan heading di halaman kamu.
+          * @min 2
+          * @max 6
+          * @default 3
+         */
+        "level"?: number;
+        /**
+          * Dikirim saat item dibuka atau ditutup lewat tombolnya. Isinya `true` kalau terbuka.
+         */
+        "onTacChange"?: (event: TacAccordionItemCustomEvent<boolean>) => void;
+        /**
+          * Isinya sedang terbuka.
+          * @default false
+         */
+        "open"?: boolean;
     }
     interface TacButton {
         /**
@@ -972,6 +1190,34 @@ declare namespace LocalJSX {
           * @default 'primary'
          */
         "variant"?: 'primary' | 'secondary' | 'ghost' | 'danger';
+    }
+    interface TacCarousel {
+        /**
+          * Jarak antar slide.
+          * @min 0
+          * @max 32
+          * @unit px
+          * @default 12
+         */
+        "gap"?: number;
+        /**
+          * Nama deretan gambarnya, dibacakan oleh screen reader.
+          * @default 'Galeri'
+         */
+        "label"?: string;
+        /**
+          * Dikirim saat slide lain sampai di posisi utama. Isinya urutan slide itu, mulai dari 0.
+         */
+        "onTacChange"?: (event: TacCarouselCustomEvent<number>) => void;
+        /**
+          * Seberapa banyak slide berikutnya mengintip di tepi. Isi 0 untuk mematikannya.
+          * @min 0
+          * @max 64
+          * @step 4
+          * @unit px
+          * @default 28
+         */
+        "peek"?: number;
     }
     interface TacCheckbox {
         /**
@@ -1046,6 +1292,25 @@ declare namespace LocalJSX {
           * @default 110
          */
         "spread"?: number;
+    }
+    interface TacFold {
+        /**
+          * Semua foto terkumpul jadi satu tumpukan.
+          * @default false
+         */
+        "folded"?: boolean;
+        /**
+          * Dikirim setelah dilipat atau dibuka lewat pegangan, tap, atau keyboard. Isinya `true` kalau terlipat.
+         */
+        "onTacChange"?: (event: TacFoldCustomEvent<boolean>) => void;
+        /**
+          * Miringnya foto di dalam tumpukan. Isi 0 untuk tumpukan yang lurus.
+          * @min 0
+          * @max 12
+          * @unit °
+          * @default 7
+         */
+        "tilt"?: number;
     }
     interface TacGrid {
         /**
@@ -1412,6 +1677,13 @@ declare namespace LocalJSX {
          */
         "value"?: number;
     }
+    interface TacTab {
+        /**
+          * Teks di tab-nya.
+          * @default ''
+         */
+        "heading"?: string;
+    }
     interface TacTable {
         /**
           * Judul tabel yang terlihat.
@@ -1437,6 +1709,24 @@ declare namespace LocalJSX {
           * @default ''
          */
         "sort"?: string;
+    }
+    interface TacTabs {
+        /**
+          * Nama kumpulan tab-nya, dibacakan oleh screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Dikirim saat tab lain dipilih lewat tap, swipe, atau keyboard. Isinya urutan tab itu, mulai dari 0.
+         */
+        "onTacChange"?: (event: TacTabsCustomEvent<number>) => void;
+        /**
+          * Tab yang sedang terbuka, mulai dari 0.
+          * @min 0
+          * @max 3
+          * @default 0
+         */
+        "selected"?: number;
     }
     interface TacToaster {
         /**
@@ -1515,12 +1805,25 @@ declare namespace LocalJSX {
         "text"?: string;
     }
 
+    interface TacAccordionAttributes {
+        "multiple": boolean;
+    }
+    interface TacAccordionItemAttributes {
+        "heading": string;
+        "open": boolean;
+        "level": number;
+    }
     interface TacButtonAttributes {
         "variant": 'primary' | 'secondary' | 'ghost' | 'danger';
         "size": 'sm' | 'md' | 'lg';
         "busy": boolean;
         "disabled": boolean;
         "type": 'button' | 'submit' | 'reset';
+    }
+    interface TacCarouselAttributes {
+        "label": string;
+        "peek": number;
+        "gap": number;
     }
     interface TacCheckboxAttributes {
         "label": string;
@@ -1537,6 +1840,10 @@ declare namespace LocalJSX {
     interface TacDockAttributes {
         "scale": number;
         "spread": number;
+    }
+    interface TacFoldAttributes {
+        "folded": boolean;
+        "tilt": number;
     }
     interface TacGridAttributes {
         "min": number;
@@ -1621,9 +1928,16 @@ declare namespace LocalJSX {
         "name": string;
         "disabled": boolean;
     }
+    interface TacTabAttributes {
+        "heading": string;
+    }
     interface TacTableAttributes {
         "caption": string;
         "sort": string;
+    }
+    interface TacTabsAttributes {
+        "label": string;
+        "selected": number;
     }
     interface TacToasterAttributes {
         "duration": number;
@@ -1646,10 +1960,14 @@ declare namespace LocalJSX {
         "site-detail": SiteDetail;
         "site-stage": SiteStage;
         "site-tools": SiteTools;
+        "tac-accordion": Omit<TacAccordion, keyof TacAccordionAttributes> & { [K in keyof TacAccordion & keyof TacAccordionAttributes]?: TacAccordion[K] } & { [K in keyof TacAccordion & keyof TacAccordionAttributes as `attr:${K}`]?: TacAccordionAttributes[K] } & { [K in keyof TacAccordion & keyof TacAccordionAttributes as `prop:${K}`]?: TacAccordion[K] };
+        "tac-accordion-item": Omit<TacAccordionItem, keyof TacAccordionItemAttributes> & { [K in keyof TacAccordionItem & keyof TacAccordionItemAttributes]?: TacAccordionItem[K] } & { [K in keyof TacAccordionItem & keyof TacAccordionItemAttributes as `attr:${K}`]?: TacAccordionItemAttributes[K] } & { [K in keyof TacAccordionItem & keyof TacAccordionItemAttributes as `prop:${K}`]?: TacAccordionItem[K] };
         "tac-button": Omit<TacButton, keyof TacButtonAttributes> & { [K in keyof TacButton & keyof TacButtonAttributes]?: TacButton[K] } & { [K in keyof TacButton & keyof TacButtonAttributes as `attr:${K}`]?: TacButtonAttributes[K] } & { [K in keyof TacButton & keyof TacButtonAttributes as `prop:${K}`]?: TacButton[K] };
+        "tac-carousel": Omit<TacCarousel, keyof TacCarouselAttributes> & { [K in keyof TacCarousel & keyof TacCarouselAttributes]?: TacCarousel[K] } & { [K in keyof TacCarousel & keyof TacCarouselAttributes as `attr:${K}`]?: TacCarouselAttributes[K] } & { [K in keyof TacCarousel & keyof TacCarouselAttributes as `prop:${K}`]?: TacCarousel[K] };
         "tac-checkbox": Omit<TacCheckbox, keyof TacCheckboxAttributes> & { [K in keyof TacCheckbox & keyof TacCheckboxAttributes]?: TacCheckbox[K] } & { [K in keyof TacCheckbox & keyof TacCheckboxAttributes as `attr:${K}`]?: TacCheckboxAttributes[K] } & { [K in keyof TacCheckbox & keyof TacCheckboxAttributes as `prop:${K}`]?: TacCheckbox[K] };
         "tac-dialog": Omit<TacDialog, keyof TacDialogAttributes> & { [K in keyof TacDialog & keyof TacDialogAttributes]?: TacDialog[K] } & { [K in keyof TacDialog & keyof TacDialogAttributes as `attr:${K}`]?: TacDialogAttributes[K] } & { [K in keyof TacDialog & keyof TacDialogAttributes as `prop:${K}`]?: TacDialog[K] };
         "tac-dock": Omit<TacDock, keyof TacDockAttributes> & { [K in keyof TacDock & keyof TacDockAttributes]?: TacDock[K] } & { [K in keyof TacDock & keyof TacDockAttributes as `attr:${K}`]?: TacDockAttributes[K] } & { [K in keyof TacDock & keyof TacDockAttributes as `prop:${K}`]?: TacDock[K] };
+        "tac-fold": Omit<TacFold, keyof TacFoldAttributes> & { [K in keyof TacFold & keyof TacFoldAttributes]?: TacFold[K] } & { [K in keyof TacFold & keyof TacFoldAttributes as `attr:${K}`]?: TacFoldAttributes[K] } & { [K in keyof TacFold & keyof TacFoldAttributes as `prop:${K}`]?: TacFold[K] };
         "tac-grid": Omit<TacGrid, keyof TacGridAttributes> & { [K in keyof TacGrid & keyof TacGridAttributes]?: TacGrid[K] } & { [K in keyof TacGrid & keyof TacGridAttributes as `attr:${K}`]?: TacGridAttributes[K] } & { [K in keyof TacGrid & keyof TacGridAttributes as `prop:${K}`]?: TacGrid[K] };
         "tac-icon": Omit<TacIcon, keyof TacIconAttributes> & { [K in keyof TacIcon & keyof TacIconAttributes]?: TacIcon[K] } & { [K in keyof TacIcon & keyof TacIconAttributes as `attr:${K}`]?: TacIconAttributes[K] } & { [K in keyof TacIcon & keyof TacIconAttributes as `prop:${K}`]?: TacIcon[K] } & OneOf<"name", TacIcon["name"], TacIconAttributes["name"]>;
         "tac-icon-button": Omit<TacIconButton, keyof TacIconButtonAttributes> & { [K in keyof TacIconButton & keyof TacIconButtonAttributes]?: TacIconButton[K] } & { [K in keyof TacIconButton & keyof TacIconButtonAttributes as `attr:${K}`]?: TacIconButtonAttributes[K] } & { [K in keyof TacIconButton & keyof TacIconButtonAttributes as `prop:${K}`]?: TacIconButton[K] } & OneOf<"icon", TacIconButton["icon"], TacIconButtonAttributes["icon"]> & OneOf<"label", TacIconButton["label"], TacIconButtonAttributes["label"]>;
@@ -1662,7 +1980,9 @@ declare namespace LocalJSX {
         "tac-skeleton": Omit<TacSkeleton, keyof TacSkeletonAttributes> & { [K in keyof TacSkeleton & keyof TacSkeletonAttributes]?: TacSkeleton[K] } & { [K in keyof TacSkeleton & keyof TacSkeletonAttributes as `attr:${K}`]?: TacSkeletonAttributes[K] } & { [K in keyof TacSkeleton & keyof TacSkeletonAttributes as `prop:${K}`]?: TacSkeleton[K] };
         "tac-slider": Omit<TacSlider, keyof TacSliderAttributes> & { [K in keyof TacSlider & keyof TacSliderAttributes]?: TacSlider[K] } & { [K in keyof TacSlider & keyof TacSliderAttributes as `attr:${K}`]?: TacSliderAttributes[K] } & { [K in keyof TacSlider & keyof TacSliderAttributes as `prop:${K}`]?: TacSlider[K] };
         "tac-stepper": Omit<TacStepper, keyof TacStepperAttributes> & { [K in keyof TacStepper & keyof TacStepperAttributes]?: TacStepper[K] } & { [K in keyof TacStepper & keyof TacStepperAttributes as `attr:${K}`]?: TacStepperAttributes[K] } & { [K in keyof TacStepper & keyof TacStepperAttributes as `prop:${K}`]?: TacStepper[K] };
+        "tac-tab": Omit<TacTab, keyof TacTabAttributes> & { [K in keyof TacTab & keyof TacTabAttributes]?: TacTab[K] } & { [K in keyof TacTab & keyof TacTabAttributes as `attr:${K}`]?: TacTabAttributes[K] } & { [K in keyof TacTab & keyof TacTabAttributes as `prop:${K}`]?: TacTab[K] };
         "tac-table": Omit<TacTable, keyof TacTableAttributes> & { [K in keyof TacTable & keyof TacTableAttributes]?: TacTable[K] } & { [K in keyof TacTable & keyof TacTableAttributes as `attr:${K}`]?: TacTableAttributes[K] } & { [K in keyof TacTable & keyof TacTableAttributes as `prop:${K}`]?: TacTable[K] };
+        "tac-tabs": Omit<TacTabs, keyof TacTabsAttributes> & { [K in keyof TacTabs & keyof TacTabsAttributes]?: TacTabs[K] } & { [K in keyof TacTabs & keyof TacTabsAttributes as `attr:${K}`]?: TacTabsAttributes[K] } & { [K in keyof TacTabs & keyof TacTabsAttributes as `prop:${K}`]?: TacTabs[K] };
         "tac-toaster": Omit<TacToaster, keyof TacToasterAttributes> & { [K in keyof TacToaster & keyof TacToasterAttributes]?: TacToaster[K] } & { [K in keyof TacToaster & keyof TacToasterAttributes as `attr:${K}`]?: TacToasterAttributes[K] } & { [K in keyof TacToaster & keyof TacToasterAttributes as `prop:${K}`]?: TacToaster[K] };
         "tac-toggle": Omit<TacToggle, keyof TacToggleAttributes> & { [K in keyof TacToggle & keyof TacToggleAttributes]?: TacToggle[K] } & { [K in keyof TacToggle & keyof TacToggleAttributes as `attr:${K}`]?: TacToggleAttributes[K] } & { [K in keyof TacToggle & keyof TacToggleAttributes as `prop:${K}`]?: TacToggle[K] };
         "tac-tooltip": Omit<TacTooltip, keyof TacTooltipAttributes> & { [K in keyof TacTooltip & keyof TacTooltipAttributes]?: TacTooltip[K] } & { [K in keyof TacTooltip & keyof TacTooltipAttributes as `attr:${K}`]?: TacTooltipAttributes[K] } & { [K in keyof TacTooltip & keyof TacTooltipAttributes as `prop:${K}`]?: TacTooltip[K] };
@@ -1682,10 +2002,14 @@ declare module "@stencil/core" {
              * Always at hand: ways to put every component on the page to the test.
              */
             "site-tools": LocalJSX.IntrinsicElements["site-tools"] & JSXBase.HTMLAttributes<HTMLSiteToolsElement>;
+            "tac-accordion": LocalJSX.IntrinsicElements["tac-accordion"] & JSXBase.HTMLAttributes<HTMLTacAccordionElement>;
+            "tac-accordion-item": LocalJSX.IntrinsicElements["tac-accordion-item"] & JSXBase.HTMLAttributes<HTMLTacAccordionItemElement>;
             "tac-button": LocalJSX.IntrinsicElements["tac-button"] & JSXBase.HTMLAttributes<HTMLTacButtonElement>;
+            "tac-carousel": LocalJSX.IntrinsicElements["tac-carousel"] & JSXBase.HTMLAttributes<HTMLTacCarouselElement>;
             "tac-checkbox": LocalJSX.IntrinsicElements["tac-checkbox"] & JSXBase.HTMLAttributes<HTMLTacCheckboxElement>;
             "tac-dialog": LocalJSX.IntrinsicElements["tac-dialog"] & JSXBase.HTMLAttributes<HTMLTacDialogElement>;
             "tac-dock": LocalJSX.IntrinsicElements["tac-dock"] & JSXBase.HTMLAttributes<HTMLTacDockElement>;
+            "tac-fold": LocalJSX.IntrinsicElements["tac-fold"] & JSXBase.HTMLAttributes<HTMLTacFoldElement>;
             "tac-grid": LocalJSX.IntrinsicElements["tac-grid"] & JSXBase.HTMLAttributes<HTMLTacGridElement>;
             "tac-icon": LocalJSX.IntrinsicElements["tac-icon"] & JSXBase.HTMLAttributes<HTMLTacIconElement>;
             "tac-icon-button": LocalJSX.IntrinsicElements["tac-icon-button"] & JSXBase.HTMLAttributes<HTMLTacIconButtonElement>;
@@ -1698,7 +2022,9 @@ declare module "@stencil/core" {
             "tac-skeleton": LocalJSX.IntrinsicElements["tac-skeleton"] & JSXBase.HTMLAttributes<HTMLTacSkeletonElement>;
             "tac-slider": LocalJSX.IntrinsicElements["tac-slider"] & JSXBase.HTMLAttributes<HTMLTacSliderElement>;
             "tac-stepper": LocalJSX.IntrinsicElements["tac-stepper"] & JSXBase.HTMLAttributes<HTMLTacStepperElement>;
+            "tac-tab": LocalJSX.IntrinsicElements["tac-tab"] & JSXBase.HTMLAttributes<HTMLTacTabElement>;
             "tac-table": LocalJSX.IntrinsicElements["tac-table"] & JSXBase.HTMLAttributes<HTMLTacTableElement>;
+            "tac-tabs": LocalJSX.IntrinsicElements["tac-tabs"] & JSXBase.HTMLAttributes<HTMLTacTabsElement>;
             "tac-toaster": LocalJSX.IntrinsicElements["tac-toaster"] & JSXBase.HTMLAttributes<HTMLTacToasterElement>;
             "tac-toggle": LocalJSX.IntrinsicElements["tac-toggle"] & JSXBase.HTMLAttributes<HTMLTacToggleElement>;
             "tac-tooltip": LocalJSX.IntrinsicElements["tac-tooltip"] & JSXBase.HTMLAttributes<HTMLTacTooltipElement>;

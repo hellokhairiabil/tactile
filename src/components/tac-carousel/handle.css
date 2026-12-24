@@ -1,0 +1,45 @@
+/* A track with a yellow handle to pull along, shared by the components in this group. */
+.track {
+  --track: min(100cqw, 18rem);
+  width: var(--track);
+  height: 0.75rem;
+  margin: 1.5rem auto 0.625rem;
+  border-radius: var(--tac-radius-s);
+  background: var(--tac-layer-3);
+  box-shadow: inset 0 0 0 1px var(--tac-outline);
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 3.5rem;
+  height: 1.75rem;
+  border: 2px solid var(--tac-on-yellow);
+  border-radius: 0.875rem;
+  background: var(--tac-yellow);
+  translate: 0 -50%;
+  cursor: grab;
+  transition: scale var(--tac-mid) var(--tac-out);
+}
+
+.track[data-held] .handle {
+  scale: 1.06 1.12;
+}
+
+.track[data-held],
+.track[data-held] .handle {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handle {
+    transition: none;
+  }
+
+  .track[data-held] .handle {
+    scale: 1;
+  }
+}
