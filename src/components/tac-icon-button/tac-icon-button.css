@@ -1,0 +1,106 @@
+/* The component takes up as much room as its target, so neighbours touch but never overlap. */
+:host {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  min-width: 44px;
+  aspect-ratio: 1;
+  vertical-align: middle;
+}
+
+button {
+  --tac-icon-fill: transparent;
+  width: min(100%, 2.5rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tac-radius);
+  background: none;
+  color: var(--tac-ink-2);
+  font-size: 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+:host([size='sm']) button {
+  width: min(100%, 2rem);
+  border-radius: var(--tac-radius-s);
+  font-size: 0.8rem;
+}
+
+/* Only the face gives way. The target stays put under the finger. */
+.face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transition:
+    scale var(--tac-mid) var(--tac-spring),
+    background-color var(--tac-fast) ease-out;
+}
+
+.face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tac-yellow);
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity var(--tac-fast) ease-out,
+    scale var(--tac-fast) ease-out;
+}
+
+/* Bounded, so the icon still fits when large text meets a tight row. */
+tac-icon {
+  position: relative;
+  width: min(1.25em, 62%);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+button[aria-pressed='true'] {
+  --tac-icon-fill: currentColor;
+  color: var(--tac-on-yellow);
+}
+
+button[aria-pressed='true'] .face::before {
+  opacity: 1;
+  scale: 1;
+  transition-duration: var(--tac-fast), var(--tac-spring-time);
+  transition-timing-function: ease-out, var(--tac-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:hover:enabled:not([aria-pressed='true']) {
+    color: var(--tac-ink);
+  }
+
+  button:hover:enabled .face {
+    background: color-mix(in srgb, var(--tac-ink) 8%, transparent);
+  }
+}
+
+button:active:enabled .face {
+  scale: 0.9;
+  transition-duration: calc(50ms * var(--tac-speed));
+  transition-timing-function: ease-out;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face,
+  .face::before,
+  button[aria-pressed='true'] .face::before {
+    transition: opacity var(--tac-fast) ease-out;
+    scale: 1;
+  }
+}
