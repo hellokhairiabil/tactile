@@ -18,6 +18,9 @@ dialog {
   background: none;
   color: var(--tac-ink);
   overflow: hidden;
+  align-items: center; /* here and not under [open], or it changes shape the moment it starts leaving */
+  justify-content: center;
+  z-index: 9999; /* Safari takes a closing dialog out of the top layer at once */
   overscroll-behavior: contain;
   transition:
     display var(--leave),
@@ -27,8 +30,6 @@ dialog {
 
 dialog[open] {
   display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 dialog:not([open]) {
@@ -133,9 +134,6 @@ h2 {
     --leave: var(--tac-slow);
     --enter: calc(var(--tac-slow) * 1.4);
     padding: 2.5rem 0 0;
-  }
-
-  dialog[open] {
     align-items: flex-end;
   }
 
@@ -170,6 +168,7 @@ h2 {
     cursor: grab;
     touch-action: none;
     user-select: none;
+    -webkit-user-select: none;
   }
 
   .grip {
