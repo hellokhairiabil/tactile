@@ -5,7 +5,7 @@ export const demo: Demo = {
   name: 'Input',
   group: 'Form',
   fill: true,
-  summary: 'Error baru muncul setelah kamu selesai mengisi.',
+  summary: 'Error muncul setelah kamu selesai mengisi, bukan saat mengetik.',
   html: `<form style="display: grid; gap: 1rem">
   <tac-input label="Harga sepeda lipat" name="harga" format="rupiah" value="750000" hint="Pembeli masih bisa menawar." required clearable></tac-input>
   <tac-input label="Email kamu" name="email" type="email" placeholder="nama@contoh.id…" required></tac-input>

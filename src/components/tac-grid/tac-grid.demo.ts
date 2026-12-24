@@ -90,7 +90,7 @@ ${districts.map(([name, city]) => `  <div class="district"><b>${name}</b><small>
     },
     {
       title: 'Bergerak cuma kalau perlu',
-      text: 'Item baru bergeser kalau jumlah kolomnya berubah. Selama jumlahnya sama, item langsung mengikuti lebar grid, jadi tidak terasa tertinggal saat di-resize.',
+      text: 'Item cuma bergeser kalau jumlah kolomnya berubah. Selama jumlahnya sama, item langsung mengikuti lebar grid, jadi resize tidak terasa tertinggal.',
     },
     {
       title: 'Teksnya tidak gepeng',

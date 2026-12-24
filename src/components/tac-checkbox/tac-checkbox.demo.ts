@@ -5,7 +5,7 @@ export const demo: Demo = {
   name: 'Checkbox',
   group: 'Form',
   fill: true,
-  summary: 'Centangnya digambar dalam satu goresan, dan mundur lagi kalau di-tap ulang.',
+  summary: 'Centangnya digambar dalam satu goresan. Tap lagi, goresannya mundur.',
   html: `<div role="group" aria-label="Bawaan kalau hujan">
   <tac-checkbox label="Semua" indeterminate></tac-checkbox>
   <div style="padding-inline-start: 2.25rem">

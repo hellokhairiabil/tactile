@@ -5,13 +5,13 @@ export const demo: Demo = {
   name: 'Notification',
   group: 'Data',
   fill: true,
-  summary: 'Satu tap menandai terbaca, dan layout-nya menyesuaikan ukuran teks.',
+  summary: 'Satu tap menandai terbaca, dan layout menyesuaikan ukuran teks.',
   html: `<tac-notification heading="Paket di pos satpam" time="10.42" unread>
   <tac-icon slot="icon" name="house"></tac-icon>
   Kardus cokelat atas namamu, dititip ke Pak Darto.
   <tac-button slot="actions" variant="secondary" size="sm">Sudah diambil</tac-button>
 </tac-notification>
-<tac-notification heading="Badminton pindah jam" time="08.15" unread>
+<tac-notification heading="Futsal pindah jam" time="08.15" unread>
   <tac-icon slot="icon" name="calendar"></tac-icon>
   Malam ini mulai 19.30 di GOR RW 05, bukan 19.00.
 </tac-notification>

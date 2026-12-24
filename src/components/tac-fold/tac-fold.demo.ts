@@ -10,7 +10,7 @@ export const demo: Demo = {
   group: 'Layout',
   fill: true,
   width: 'wide',
-  summary: 'Geser pegangannya untuk menyebar foto, atau mengumpulkannya lagi.',
+  summary: 'Geser pegangannya untuk menyebar foto, lalu kumpulkan lagi.',
   html: `<tac-fold folded>
 ${latestFirst.map(({ file, alt }, i) => `  <img${i < IN_SAMPLE ? '' : ' data-demo'} src="${file}" alt="${alt}" />`).join('\n')}
 </tac-fold>`,
@@ -30,7 +30,7 @@ ${latestFirst.map(({ file, alt }, i) => `  <img${i < IN_SAMPLE ? '' : ' data-dem
     },
     {
       title: 'Memantul cuma setelah swipe',
-      text: 'Kalau di-tap, foto berhenti tanpa pantulan. Pantulan kecil baru muncul setelah swipe cepat, karena ada kecepatan yang diteruskan.',
+      text: 'Kalau di-tap, foto berhenti tanpa pantulan. Pantulan kecil cuma muncul setelah swipe cepat, karena ada kecepatan yang diteruskan.',
     },
   ],
 };

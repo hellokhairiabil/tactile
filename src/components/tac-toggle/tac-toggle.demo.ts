@@ -19,7 +19,7 @@ export const demo: Demo = {
   notes: [
     {
       title: 'Tidak menunggu server',
-      text: 'Posisinya langsung pindah, baru disimpan ke server. Kalau gagal, toggle balik ke posisi semula dan muncul pesan gagal.',
+      text: 'Posisinya langsung pindah, baru disimpan ke server. Kalau gagal, toggle balik ke posisi semula dan pesannya muncul di bawah.',
     },
     {
       title: 'Request tidak menumpuk',
@@ -27,7 +27,7 @@ export const demo: Demo = {
     },
     {
       title: 'Tap atau geser',
-      text: 'Tidak harus digeser sampai ujung. Swipe pendek yang cepat sudah cukup untuk memindahkannya.',
+      text: 'Tidak harus digeser sampai ujung, swipe pendek yang cepat sudah cukup.',
     },
   ],
 };
