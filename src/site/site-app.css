@@ -152,6 +152,7 @@ site-app h1 {
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.04em;
+  word-spacing: 0.07em; /* tight letters pull the words together too */
   text-wrap: balance;
   overflow-wrap: break-word;
 }
@@ -227,8 +228,12 @@ site-app h1 {
   width: 100%;
 }
 
-.bench:not(.roomy) .stage.fill > *:not([popover]) {
+.bench .stage.fill > *:not([popover]) {
   max-width: 26rem;
+}
+
+.bench.roomy .stage.fill > *:not([popover]) {
+  max-width: 44rem; /* about as wide as at home, so it keeps its size on the way here */
 }
 
 .about {
@@ -349,7 +354,7 @@ site-detail p {
   }
 
   .bench .stage.fill {
-    margin-block: 3rem;
+    margin-block: 2rem;
   }
 
   .bench .knobs {
@@ -528,6 +533,7 @@ site-tools button {
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
+  -webkit-tap-highlight-color: transparent; /* it has its own pressed look */
   transition:
     background-color var(--tac-fast) ease-out,
     scale var(--tac-fast) var(--tac-out);
@@ -544,6 +550,7 @@ site-tools tac-icon {
 }
 
 site-tools button:active {
+  background: rgb(255 255 255 / 0.12);
   scale: 0.96;
 }
 
