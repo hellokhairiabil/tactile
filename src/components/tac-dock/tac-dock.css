@@ -65,8 +65,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   ::slotted([data-aimed]) {
-    border-radius: var(--tac-radius);
+    border-radius: calc(var(--tac-radius) + 2px);
     background: color-mix(in srgb, var(--tac-ink) 10%, transparent);
+    box-shadow: inset 0 0 0 2px var(--tac-layer-3); /* as big as the button inside it */
   }
 
   .tip {

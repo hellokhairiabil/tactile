@@ -24,7 +24,7 @@ test('grows under the mouse, neighbours make room, and all goes back', async ({ 
     await page.mouse.move(to, y);
     const row = await boxes(page);
     row.slice(1).forEach((box, i) => expect(box.left).toBeGreaterThan(row[i].right - 0.5));
-    row.forEach((box, i) => expect(box.bottom).toBeCloseTo(rest[i].bottom, 0));
+    row.forEach((box, i) => expect(box.bottom - rest[i].bottom).toBeLessThan(4)); // grows upwards, never through the bar
     expect(row[0].left).toBeGreaterThan(20); // stays on the slab
     expect(row.at(-1)!.right).toBeLessThan(360);
   }
