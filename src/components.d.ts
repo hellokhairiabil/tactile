@@ -1559,7 +1559,7 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
-          * Dikirim saat notifikasinya ditandai terbaca lewat tap. Isinya nilai `unread` yang baru, jadi selalu `false`.
+          * Dikirim saat user menandai notifikasinya terbaca. Isinya nilai `unread` yang baru, yaitu `false`.
          */
         "onTacChange"?: (event: TacNotificationCustomEvent<boolean>) => void;
         /**
@@ -1742,7 +1742,7 @@ declare namespace LocalJSX {
          */
         "columns"?: Column[];
         /**
-          * Dikirim saat urutannya diganti lewat header. Isinya nilai `sort` yang baru.
+          * Dikirim saat user mengurutkan lewat judul kolom. Isinya nilai `sort` yang baru.
          */
         "onTacChange"?: (event: TacTableCustomEvent<string>) => void;
         /**
