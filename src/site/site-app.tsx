@@ -261,7 +261,7 @@ export class SiteApp {
         <div class="side">
           <header>
             <a class="brand" href="/">
-              <i aria-hidden="true" />
+              <img src="/assets/icon.svg" alt="" width="22" height="22" />
               tactile
             </a>
             <span>{Env.version}</span>

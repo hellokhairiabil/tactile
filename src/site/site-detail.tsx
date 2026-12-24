@@ -178,6 +178,8 @@ export class SiteDetail {
           </div>
         </section>
 
+        {demo.guide && <site-guide guide={demo.guide} />}
+
         <section>
           <h2>Kode</h2>
           <p>Tempel di file HTML mana pun. Atributnya ikut berubah sesuai pengaturan di atas.</p>

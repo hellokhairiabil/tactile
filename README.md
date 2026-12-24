@@ -4,7 +4,7 @@ Design system kecil dari web component, dibuat dengan [Stencil](https://stencilj
 
 **Demo:** https://tactile.hello-khairiabil.workers.dev
 
-Namanya dari *tactile paving*, ubin kuning bertekstur di trotoar. Garis artinya jalan terus, titik artinya berhenti dulu. Jalur yang sama menuntun halaman demonya.
+Namanya dari *tactile paving*, ubin kuning bertekstur di trotoar yang menuntun tunanetra. Logonya potongan ubin itu, dan warnanya jadi aturan pertama di bawah.
 
 ## Prinsip
 

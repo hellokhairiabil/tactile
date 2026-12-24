@@ -5,10 +5,10 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { Demo } from "./site/demo";
+import { Demo, Guide } from "./site/demo";
 import { Option } from "./components/tac-segmented/segmented-logic";
 import { Column, Row } from "./components/tac-table/table-logic";
-export { Demo } from "./site/demo";
+export { Demo, Guide } from "./site/demo";
 export { Option } from "./components/tac-segmented/segmented-logic";
 export { Column, Row } from "./components/tac-table/table-logic";
 export namespace Components {
@@ -16,6 +16,12 @@ export namespace Components {
     }
     interface SiteDetail {
         "demo": Demo;
+    }
+    /**
+     * How a component is built, what it can look like and how it works without a mouse.
+     */
+    interface SiteGuide {
+        "guide": Guide;
     }
     /**
      * Shows one demo, live. The markup is managed by hand so the demo can change it freely.
@@ -720,6 +726,15 @@ declare global {
         new (): HTMLSiteDetailElement;
     };
     /**
+     * How a component is built, what it can look like and how it works without a mouse.
+     */
+    interface HTMLSiteGuideElement extends Components.SiteGuide, HTMLStencilElement {
+    }
+    var HTMLSiteGuideElement: {
+        prototype: HTMLSiteGuideElement;
+        new (): HTMLSiteGuideElement;
+    };
+    /**
      * Shows one demo, live. The markup is managed by hand so the demo can change it freely.
      */
     interface HTMLSiteStageElement extends Components.SiteStage, HTMLStencilElement {
@@ -1083,6 +1098,7 @@ declare global {
     interface HTMLElementTagNameMap {
         "site-app": HTMLSiteAppElement;
         "site-detail": HTMLSiteDetailElement;
+        "site-guide": HTMLSiteGuideElement;
         "site-stage": HTMLSiteStageElement;
         "site-tools": HTMLSiteToolsElement;
         "tac-accordion": HTMLTacAccordionElement;
@@ -1120,6 +1136,12 @@ declare namespace LocalJSX {
     }
     interface SiteDetail {
         "demo": Demo;
+    }
+    /**
+     * How a component is built, what it can look like and how it works without a mouse.
+     */
+    interface SiteGuide {
+        "guide": Guide;
     }
     /**
      * Shows one demo, live. The markup is managed by hand so the demo can change it freely.
@@ -1973,6 +1995,7 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "site-app": SiteApp;
         "site-detail": SiteDetail;
+        "site-guide": SiteGuide;
         "site-stage": SiteStage;
         "site-tools": SiteTools;
         "tac-accordion": Omit<TacAccordion, keyof TacAccordionAttributes> & { [K in keyof TacAccordion & keyof TacAccordionAttributes]?: TacAccordion[K] } & { [K in keyof TacAccordion & keyof TacAccordionAttributes as `attr:${K}`]?: TacAccordionAttributes[K] } & { [K in keyof TacAccordion & keyof TacAccordionAttributes as `prop:${K}`]?: TacAccordion[K] };
@@ -2009,6 +2032,10 @@ declare module "@stencil/core" {
         interface IntrinsicElements {
             "site-app": LocalJSX.IntrinsicElements["site-app"] & JSXBase.HTMLAttributes<HTMLSiteAppElement>;
             "site-detail": LocalJSX.IntrinsicElements["site-detail"] & JSXBase.HTMLAttributes<HTMLSiteDetailElement>;
+            /**
+             * How a component is built, what it can look like and how it works without a mouse.
+             */
+            "site-guide": LocalJSX.IntrinsicElements["site-guide"] & JSXBase.HTMLAttributes<HTMLSiteGuideElement>;
             /**
              * Shows one demo, live. The markup is managed by hand so the demo can change it freely.
              */

@@ -1,11 +1,7 @@
 :root {
-  /* Yellow tactile paving leads down the page: bars mean go on, dots mean stop here. */
-  --bars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23ffc21a'/%3E%3Cg fill='%23c98a00'%3E%3Crect x='6' y='4' width='9' height='40' rx='4.5'/%3E%3Crect x='20.5' y='4' width='9' height='40' rx='4.5'/%3E%3Crect x='35' y='4' width='9' height='40' rx='4.5'/%3E%3C/g%3E%3Cg fill='%23ffd966'%3E%3Crect x='5' y='3' width='9' height='40' rx='4.5'/%3E%3Crect x='19.5' y='3' width='9' height='40' rx='4.5'/%3E%3Crect x='34' y='3' width='9' height='40' rx='4.5'/%3E%3C/g%3E%3Cpath d='M0 47.5h48' stroke='%23c98a00'/%3E%3C/svg%3E");
-  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23ffc21a'/%3E%3Cpath d='M0 .5h48' stroke='%23c98a00'/%3E%3Cg fill='%23c98a00'%3E%3Ccircle cx='10.5' cy='10' r='5.4'/%3E%3Ccircle cx='10.5' cy='24.5' r='5.4'/%3E%3Ccircle cx='10.5' cy='39' r='5.4'/%3E%3Ccircle cx='25' cy='10' r='5.4'/%3E%3Ccircle cx='25' cy='24.5' r='5.4'/%3E%3Ccircle cx='25' cy='39' r='5.4'/%3E%3Ccircle cx='39.5' cy='10' r='5.4'/%3E%3Ccircle cx='39.5' cy='24.5' r='5.4'/%3E%3Ccircle cx='39.5' cy='39' r='5.4'/%3E%3C/g%3E%3Cg fill='%23ffd966'%3E%3Ccircle cx='9.5' cy='9' r='5.4'/%3E%3Ccircle cx='9.5' cy='23.5' r='5.4'/%3E%3Ccircle cx='9.5' cy='38' r='5.4'/%3E%3Ccircle cx='24' cy='9' r='5.4'/%3E%3Ccircle cx='24' cy='23.5' r='5.4'/%3E%3Ccircle cx='24' cy='38' r='5.4'/%3E%3Ccircle cx='38.5' cy='9' r='5.4'/%3E%3Ccircle cx='38.5' cy='23.5' r='5.4'/%3E%3Ccircle cx='38.5' cy='38' r='5.4'/%3E%3C/g%3E%3Cpath d='M0 47.5h48' stroke='%23c98a00'/%3E%3C/svg%3E");
-  --path: 1.25rem;
-  --gutter: 0.875rem;
+  --gutter: 1.25rem;
   --joint: 3px;
-  --side: 0px; /* the menu, left of the path */
+  --side: 0px; /* the menu on a wide screen */
   --tac-toaster-bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 5rem); /* just above the test tools */
   background: var(--tac-layer-1);
   scroll-padding-block: 1rem 7rem; /* keeps the focused control out from under the test tools */
@@ -15,9 +11,6 @@
 
 @media (min-width: 48rem) {
   :root {
-    --bars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23ffc21a'/%3E%3Cg fill='%23c98a00'%3E%3Crect x='5' y='4' width='7' height='40' rx='3.5'/%3E%3Crect x='16' y='4' width='7' height='40' rx='3.5'/%3E%3Crect x='27' y='4' width='7' height='40' rx='3.5'/%3E%3Crect x='38' y='4' width='7' height='40' rx='3.5'/%3E%3C/g%3E%3Cg fill='%23ffd966'%3E%3Crect x='4' y='3' width='7' height='40' rx='3.5'/%3E%3Crect x='15' y='3' width='7' height='40' rx='3.5'/%3E%3Crect x='26' y='3' width='7' height='40' rx='3.5'/%3E%3Crect x='37' y='3' width='7' height='40' rx='3.5'/%3E%3C/g%3E%3Cpath d='M0 47.5h48' stroke='%23c98a00'/%3E%3C/svg%3E");
-    --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23ffc21a'/%3E%3Cpath d='M0 .5h48' stroke='%23c98a00'/%3E%3Cg fill='%23c98a00'%3E%3Ccircle cx='8.5' cy='8' r='3.9'/%3E%3Ccircle cx='8.5' cy='19' r='3.9'/%3E%3Ccircle cx='8.5' cy='30' r='3.9'/%3E%3Ccircle cx='8.5' cy='41' r='3.9'/%3E%3Ccircle cx='19.5' cy='8' r='3.9'/%3E%3Ccircle cx='19.5' cy='19' r='3.9'/%3E%3Ccircle cx='19.5' cy='30' r='3.9'/%3E%3Ccircle cx='19.5' cy='41' r='3.9'/%3E%3Ccircle cx='30.5' cy='8' r='3.9'/%3E%3Ccircle cx='30.5' cy='19' r='3.9'/%3E%3Ccircle cx='30.5' cy='30' r='3.9'/%3E%3Ccircle cx='30.5' cy='41' r='3.9'/%3E%3Ccircle cx='41.5' cy='8' r='3.9'/%3E%3Ccircle cx='41.5' cy='19' r='3.9'/%3E%3Ccircle cx='41.5' cy='30' r='3.9'/%3E%3Ccircle cx='41.5' cy='41' r='3.9'/%3E%3C/g%3E%3Cg fill='%23ffd966'%3E%3Ccircle cx='7.5' cy='7' r='3.9'/%3E%3Ccircle cx='7.5' cy='18' r='3.9'/%3E%3Ccircle cx='7.5' cy='29' r='3.9'/%3E%3Ccircle cx='7.5' cy='40' r='3.9'/%3E%3Ccircle cx='18.5' cy='7' r='3.9'/%3E%3Ccircle cx='18.5' cy='18' r='3.9'/%3E%3Ccircle cx='18.5' cy='29' r='3.9'/%3E%3Ccircle cx='18.5' cy='40' r='3.9'/%3E%3Ccircle cx='29.5' cy='7' r='3.9'/%3E%3Ccircle cx='29.5' cy='18' r='3.9'/%3E%3Ccircle cx='29.5' cy='29' r='3.9'/%3E%3Ccircle cx='29.5' cy='40' r='3.9'/%3E%3Ccircle cx='40.5' cy='7' r='3.9'/%3E%3Ccircle cx='40.5' cy='18' r='3.9'/%3E%3Ccircle cx='40.5' cy='29' r='3.9'/%3E%3Ccircle cx='40.5' cy='40' r='3.9'/%3E%3C/g%3E%3Cpath d='M0 47.5h48' stroke='%23c98a00'/%3E%3C/svg%3E");
-    --path: 3rem;
     --gutter: 2rem;
   }
 }
@@ -48,37 +41,15 @@ body {
 }
 
 site-app {
-  display: flow-root; /* the path starts at the very top, not where the first margin ends */
+  display: flow-root;
   position: relative;
   min-height: 100svh;
-  padding: 0 var(--gutter) 7rem calc(var(--side) + var(--path) + var(--gutter));
-}
-
-site-app::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 var(--side);
-  width: var(--path);
-  background: var(--bars) top / 100% auto;
-}
-
-/* A stop on the path, next to whatever it belongs to. */
-.brand i,
-site-app h1::before,
-.group > h2::before,
-footer::before {
-  content: '';
-  position: absolute;
-  top: calc((1lh - var(--path)) / 2); /* level with the first line */
-  left: calc(-1 * (var(--path) + var(--gutter)));
-  width: var(--path);
-  aspect-ratio: 1;
-  background: var(--dots) center / 100% 100%;
+  padding: 0 var(--gutter) 7rem calc(var(--side) + var(--gutter));
 }
 
 site-app header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0 1rem;
   flex-wrap: wrap;
   padding-block: 0.625rem;
@@ -92,15 +63,10 @@ site-app header span {
 }
 
 .brand {
-  position: relative;
+  gap: 0.5rem;
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-}
-
-.brand i {
-  top: 50%;
-  translate: 0 -50%;
 }
 
 site-app header a {
@@ -154,7 +120,7 @@ h1:focus-visible {
   position: absolute;
   z-index: 6;
   top: 0.5rem;
-  left: calc(var(--path) + var(--gutter));
+  left: var(--gutter);
   padding: 0.75rem 1rem;
   border-radius: var(--tac-radius-s);
   background: var(--tac-inverse);
@@ -466,17 +432,6 @@ footer {
   color: var(--tac-ink-2);
 }
 
-/* Dots mean stop, so the path ends here. */
-footer::after {
-  content: '';
-  position: absolute;
-  top: calc((1lh + var(--path)) / 2);
-  bottom: -7rem;
-  left: calc(-1 * (var(--path) + var(--gutter)));
-  width: var(--path);
-  background: var(--tac-layer-1);
-}
-
 .index {
   display: grid;
   gap: 0.875rem;
@@ -596,10 +551,10 @@ site-tools button:focus-visible {
   }
 }
 
-/* Wide enough for a menu that is always there. The path runs between the menu and the page, and turns off at the page you are on. */
+/* Wide enough for a menu that is always there. */
 @media (min-width: 64rem) {
   :root {
-    --side: min(14rem, 24vw);
+    --side: min(17rem, 26vw);
   }
 
   .side {
@@ -608,24 +563,21 @@ site-tools button:focus-visible {
     z-index: 4;
     inset: 0 auto 0 0;
     box-sizing: border-box;
-    width: calc(var(--side) + var(--path));
-    padding: 0 var(--path) 1.5rem 0;
+    width: var(--side);
+    padding: 0 0.75rem 2rem;
     overflow: hidden auto;
     overscroll-behavior: contain;
-    scrollbar-width: none;
+    scrollbar-width: thin;
+    border-right: var(--joint) solid var(--tac-ground);
   }
 
   site-app header {
     position: sticky;
     z-index: 1;
     top: 0;
-    padding: 0.75rem 0.75rem 0.25rem 1.25rem;
-    gap: 0 0.625rem;
+    padding: 0.875rem 0.5rem 0.5rem;
+    gap: 0 0.5rem;
     background: var(--tac-layer-1);
-  }
-
-  .brand i {
-    display: none;
   }
 
   .menu {
@@ -633,12 +585,12 @@ site-tools button:focus-visible {
     font-size: 0.9375rem;
   }
 
+  /* A title is heavier, darker and further out than what belongs to it, with more room above than below. */
   .menu p {
-    margin: 0.875rem 0 0.125rem;
-    padding-left: 1.25rem;
-    color: var(--tac-ink-2);
-    font-size: 0.8125rem;
-    font-weight: 600;
+    margin: 1.625rem 0 0.25rem;
+    padding: 0 0.5rem;
+    font-weight: 750;
+    letter-spacing: -0.01em;
   }
 
   .menu ul {
@@ -648,17 +600,21 @@ site-tools button:focus-visible {
   }
 
   .menu a {
-    position: relative;
     display: flex;
     align-items: center;
     min-height: 1.875rem;
-    margin-left: 0.5rem;
+    padding: 0 0.625rem 0 1.25rem;
     scroll-margin-block: 6rem;
-    padding: 0 0.75rem;
-    border-radius: var(--tac-radius-s) 0 0 var(--tac-radius-s);
-    color: var(--tac-ink);
+    border-radius: var(--tac-radius-s);
+    color: var(--tac-ink-2);
     font-weight: 500;
     text-decoration: none;
+  }
+
+  .menu ul:first-child a {
+    padding-left: 0.5rem;
+    color: var(--tac-ink);
+    font-weight: 600;
   }
 
   .menu a:focus-visible {
@@ -669,16 +625,6 @@ site-tools button:focus-visible {
     background: var(--tac-yellow);
     color: var(--tac-on-yellow);
     font-weight: 700;
-  }
-
-  .menu a[aria-current]::after {
-    content: '';
-    position: absolute;
-    top: calc((100% - var(--path)) / 2);
-    left: 100%;
-    width: var(--path);
-    aspect-ratio: 1;
-    background: var(--dots) center / 100% 100%;
   }
 
   site-tools {
@@ -705,6 +651,7 @@ site-tools button:focus-visible {
 @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
   .menu a:not([aria-current]):hover {
     background: color-mix(in srgb, var(--tac-ink) 8%, transparent);
+    color: var(--tac-ink);
   }
 }
 

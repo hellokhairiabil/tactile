@@ -88,6 +88,11 @@ button {
     background: color-mix(in srgb, var(--face), var(--tac-layer-3) 22%);
   }
 
+  /* Lighter would leave its white text too faint. */
+  :host([variant='danger']) button:hover:enabled .face {
+    background: color-mix(in srgb, var(--face), var(--edge) 35%);
+  }
+
   :host([variant='secondary']) button:hover:enabled .face,
   :host([variant='ghost']) button:hover:enabled .face {
     background: color-mix(in srgb, var(--tac-layer-3), var(--tac-ink) 8%);
