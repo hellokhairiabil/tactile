@@ -1,6 +1,5 @@
 import { Component, Element, Event, type EventEmitter, h, Host, Prop, Watch } from '@stencil/core';
 import { speedOf, tick } from '../../utils/motion';
-import type { Align, Side } from '../../utils/place';
 import { followPointer } from '../../utils/pointer';
 import { controlOf, dismiss, mount, placeBeside, reveal } from '../tac-tooltip/top-layer';
 import { matchTyped } from './menu-logic';
@@ -23,10 +22,10 @@ export class TacMenu {
   @Prop() label = 'Menu';
 
   /** Sisi yang diutamakan. Pindah sendiri kalau ruangnya kurang. */
-  @Prop() side: Side = 'bottom';
+  @Prop() side: 'top' | 'bottom' = 'bottom';
 
   /** Sisi mana yang diluruskan dengan tombol. */
-  @Prop() align: Align = 'start';
+  @Prop() align: 'start' | 'center' | 'end' = 'start';
 
   /** Sebuah item dipilih. Isinya `value` item itu. */
   @Event() tacSelect!: EventEmitter<string>;

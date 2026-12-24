@@ -23,7 +23,7 @@ test('opening a component and going back returns to the same place', async ({ pa
 
 test('controls change the component and the code sample together', async ({ page }) => {
   await page.goto('/button');
-  await page.getByRole('radio', { name: 'danger' }).check();
+  await page.locator('.knobs label', { hasText: 'danger' }).click();
   await expect(page.locator('site-stage tac-button')).toHaveAttribute('variant', 'danger');
   await expect(page.getByLabel('Contoh kode')).toContainText('<tac-button variant="danger">Simpan</tac-button>');
   await page.reload(); // the address remembers it, so it can be shared
@@ -32,7 +32,7 @@ test('controls change the component and the code sample together', async ({ page
 
 test('playing with the component moves its controls too', async ({ page }) => {
   await page.goto('/toggle');
-  const control = page.getByRole('checkbox', { name: 'checked' });
+  const control = page.getByRole('switch', { name: 'checked' });
   await expect(control).not.toBeChecked();
   await page.locator('site-stage').getByRole('switch').click();
   await expect(control).toBeChecked();

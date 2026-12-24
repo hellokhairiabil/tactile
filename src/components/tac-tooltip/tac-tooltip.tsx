@@ -1,6 +1,5 @@
 import { Component, Element, h, Host, Prop, Watch } from '@stencil/core';
 import { speedOf, tick } from '../../utils/motion';
-import type { Side } from '../../utils/place';
 import { controlOf, dismiss, mount, placeBeside, reveal } from './top-layer';
 
 const WARM_MS = 300;
@@ -23,7 +22,7 @@ export class TacTooltip {
   @Prop() text = '';
 
   /** Sisi yang diutamakan. Pindah sendiri kalau ruangnya kurang. */
-  @Prop() side: Side = 'top';
+  @Prop() side: 'top' | 'bottom' = 'top';
 
   /**
    * Jeda sebelum muncul saat hover pertama.

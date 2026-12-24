@@ -1,8 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Config } from '@stencil/core';
-import type { JsonDocs } from '@stencil/core/internal';
+import type { JsonDocs, JsonDocsProp, JsonDocsValue } from '@stencil/core/internal';
 
 const versionOf = (file: string) => JSON.parse(readFileSync(file, 'utf8')).version;
+
+const orderIn = (prop: JsonDocsProp, { value }: JsonDocsValue) => prop.complexType?.original.indexOf(`'${value}'`) ?? 0;
 
 // The playground builds its controls and API lists from this, so they can't drift from the code.
 const api = ({ components }: JsonDocs) =>
@@ -15,10 +17,11 @@ const api = ({ components }: JsonDocs) =>
           props: props.map(p => ({
             name: p.name,
             attr: p.attr,
-            type: p.type,
+            type: p.type.replaceAll('"', "'"),
             docs: p.docs,
             default: p.default,
-            values: p.values,
+            // TypeScript sorts unions by name. Keep the order they were written in, like sm, md, lg.
+            values: [...p.values].sort((a, b) => orderIn(p, a) - orderIn(p, b)),
             ...Object.fromEntries(p.docsTags.filter(t => ['min', 'max', 'step', 'unit'].includes(t.name)).map(t => [t.name, t.text])),
           })),
           events: events.map(e => ({ name: e.event, detail: e.detail, docs: e.docs })),

@@ -310,13 +310,13 @@ site-detail p {
 .knobs {
   display: grid;
   align-content: start;
-  gap: 0.25rem;
-  padding: 0.75rem 1rem 1.25rem var(--gutter);
+  gap: 0.875rem;
+  padding: 1.25rem 1rem 1.5rem var(--gutter);
 }
 
 @media (min-width: 60rem) {
   .bench {
-    grid-template-columns: minmax(0, 1fr) 19rem;
+    grid-template-columns: minmax(0, 1fr) 20rem;
   }
 
   .bench .stage {
@@ -330,104 +330,6 @@ site-detail p {
   .bench .knobs {
     padding: 1.25rem 1.5rem;
   }
-}
-
-.knob {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-  min-width: 0;
-  min-height: 2.75rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: 0.9375rem;
-}
-
-.knob > label,
-.knob legend {
-  flex: 1 1 6rem;
-  padding: 0;
-  font-weight: 600;
-  line-height: 2.75rem;
-}
-
-.knob legend {
-  float: left;
-}
-
-.knob input[type='range'] {
-  flex: 3 1 9rem;
-  min-width: 0;
-  height: 2.75rem;
-  margin: 0;
-  accent-color: var(--tac-ink);
-}
-
-.knob output {
-  min-width: 4ch;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.knob input[type='text'] {
-  flex: 3 1 9rem;
-  min-width: 0;
-  min-height: 2.75rem;
-  padding: 0 0.75rem;
-  border: 1.5px solid var(--tac-outline);
-  border-radius: var(--tac-radius-s);
-  background: var(--tac-layer-3);
-  color: inherit;
-  font: inherit;
-}
-
-.knob input[type='checkbox'] {
-  margin: 0.75rem;
-}
-
-.choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-}
-
-.choices label {
-  position: relative;
-  cursor: pointer;
-}
-
-.choices input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.choices span {
-  display: grid;
-  place-items: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0 0.75rem;
-  border: 1.5px solid var(--tac-outline);
-  border-radius: var(--tac-radius-s);
-  background: var(--tac-layer-3);
-}
-
-.choices input:checked + span {
-  border-color: var(--tac-yellow-edge);
-  background: var(--tac-yellow);
-  color: var(--tac-on-yellow);
-  font-weight: 700;
-}
-
-.choices input:focus-visible + span {
-  outline: 3px solid var(--tac-ink);
-  outline-offset: 2px;
 }
 
 .notes {

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0
+Form.
+- Slider: thumb yang pas di bawah jari, detent kalau pilihannya sedikit.
+- Segmented: thumb-nya bisa digeser seperti saklar, dan turun jadi daftar kalau sempit.
+- Input: nggak menegur sebelum kamu selesai, format rupiah yang kursornya nggak loncat.
+- Checkbox: centangnya digambar, dan garis "sebagian" menekuk jadi centang.
+- Stepper: cuma digit yang berubah yang bergulir. Tahan buat mengulang.
+- Playground: pengaturannya sekarang pakai komponen tactile sendiri.
+
 ## 0.6.0
 Overlay.
 - Tooltip: yang pertama menunggu, tetangganya langsung muncul. Di HP, tahan tombolnya.

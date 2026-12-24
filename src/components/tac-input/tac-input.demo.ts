@@ -9,7 +9,6 @@ export const demo: Demo = {
   html: `<form style="display: grid; gap: 1rem">
   <tac-input label="Harga sepeda lipat" name="harga" format="rupiah" value="750000" hint="Pembeli masih bisa menawar." required clearable></tac-input>
   <tac-input label="Email kamu" name="email" type="email" placeholder="nama@contoh.id…" required></tac-input>
-  <tac-input label="Password iklan" name="password" type="password" autocomplete="new-password" hint="Untuk mengubah iklan nanti."></tac-input>
   <tac-button type="submit">Pasang iklan</tac-button>
   <p data-demo role="status" style="margin: 0; overflow-wrap: anywhere"></p>
 </form>`,
@@ -18,10 +17,7 @@ export const demo: Demo = {
     const output = stage.querySelector('p')!;
     const show = (title: string) => {
       const fields: string[] = [];
-      new FormData(form).forEach((value, name) => {
-        const text = name === 'password' ? '•'.repeat(String(value).length) : String(value);
-        fields.push(`${name}=${text || '(kosong)'}`);
-      });
+      new FormData(form).forEach((value, name) => fields.push(`${name}=${value || '(kosong)'}`));
       output.textContent = `${title}: ${fields.join(', ')}`;
     };
     form.addEventListener('tacChange', () => show('Isi form'));

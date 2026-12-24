@@ -6,10 +6,10 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { Demo } from "./site/demo";
-import { Align, Side } from "./utils/place";
+import { Option } from "./components/tac-segmented/segmented-logic";
 import { Column, Row } from "./components/tac-table/table-logic";
 export { Demo } from "./site/demo";
-export { Align, Side } from "./utils/place";
+export { Option } from "./components/tac-segmented/segmented-logic";
 export { Column, Row } from "./components/tac-table/table-logic";
 export namespace Components {
     interface SiteApp {
@@ -54,6 +54,37 @@ export namespace Components {
           * @default 'primary'
          */
         "variant": 'primary' | 'secondary' | 'ghost' | 'danger';
+    }
+    interface TacCheckbox {
+        /**
+          * Sudah dicentang.
+          * @default false
+         */
+        "checked": boolean;
+        /**
+          * Kotak tidak bisa dipakai.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Cuma sebagian yang dicentang. Tampil sebagai garis.
+          * @default false
+         */
+        "indeterminate": boolean;
+        /**
+          * Teks di sebelah kotak.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
+        /**
+          * Nilai yang dikirim form saat dicentang.
+          * @default 'on'
+         */
+        "value": string;
     }
     interface TacDialog {
         /**
@@ -105,12 +136,72 @@ export namespace Components {
          */
         "name": string;
     }
+    interface TacInput {
+        /**
+          * Petunjuk isi otomatis untuk browser. Kalau kosong, mengikuti `type`.
+         */
+        "autocomplete"?: string;
+        /**
+          * Tampilkan tombol untuk mengosongkan isian.
+          * @default false
+         */
+        "clearable": boolean;
+        /**
+          * Isian tidak bisa dipakai.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Pesan error dari luar, misalnya dari server. Menggantikan pesan bawaan.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Format angka selagi diketik.
+          * @default 'none'
+         */
+        "format": 'none' | 'rupiah';
+        /**
+          * Penjelasan di bawah isian.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Teks di atas isian.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
+        /**
+          * Contoh isian yang muncul selagi kosong.
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * Wajib diisi.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Jenis isian.
+          * @default 'text'
+         */
+        "type": 'text' | 'email' | 'password' | 'search';
+        /**
+          * Isinya. Dengan `format="rupiah"`, angka polosnya saja.
+          * @default ''
+         */
+        "value": string;
+    }
     interface TacMenu {
         /**
           * Sisi mana yang diluruskan dengan tombol.
           * @default 'start'
          */
-        "align": Align;
+        "align": 'start' | 'center' | 'end';
         /**
           * Nama menu untuk screen reader.
           * @default 'Menu'
@@ -120,7 +211,7 @@ export namespace Components {
           * Sisi yang diutamakan. Pindah sendiri kalau ruangnya kurang.
           * @default 'bottom'
          */
-        "side": Side;
+        "side": 'top' | 'bottom';
     }
     interface TacMenuItem {
         /**
@@ -176,6 +267,32 @@ export namespace Components {
          */
         "unread": boolean;
     }
+    interface TacSegmented {
+        /**
+          * Pilihan tidak bisa diubah.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Teks di atas pilihan.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
+        /**
+          * Daftar pilihan. Sebagai atribut, pisahkan dengan koma.
+          * @default []
+         */
+        "options": string | (string | Option)[];
+        /**
+          * Pilihan yang aktif.
+          * @default ''
+         */
+        "value": string;
+    }
     interface TacSkeleton {
         /**
           * Jumlah baris placeholder. Samakan dengan isinya supaya layout tidak bergeser.
@@ -189,6 +306,92 @@ export namespace Components {
           * @default false
          */
         "loading": boolean;
+    }
+    interface TacSlider {
+        /**
+          * Slider tidak bisa dipakai.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Teks di atas slider.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Nilai paling besar.
+          * @default 100
+         */
+        "max": number;
+        /**
+          * Nilai paling kecil.
+          * @default 0
+         */
+        "min": number;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
+        /**
+          * Jarak antar nilai. Kalau cuma ada 12 langkah atau kurang, muncul titik-titik detent.
+          * @default 1
+         */
+        "step": number;
+        /**
+          * Satuan di belakang angka, misalnya `%` atau `detik`.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * Nilai sekarang.
+          * @min 0
+          * @max 100
+          * @default 50
+         */
+        "value": number;
+    }
+    interface TacStepper {
+        /**
+          * Stepper tidak bisa dipakai.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Teks di atas angka.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Angka paling besar.
+          * @default 99
+         */
+        "max": number;
+        /**
+          * Angka paling kecil.
+          * @default 0
+         */
+        "min": number;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
+        /**
+          * Besar satu langkah.
+          * @default 1
+         */
+        "step": number;
+        /**
+          * Satuan di sebelah angka, misalnya `piring`.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * Angka sekarang.
+          * @min 0
+          * @max 20
+          * @default 1
+         */
+        "value": number;
     }
     interface TacTable {
         /**
@@ -273,7 +476,7 @@ export namespace Components {
           * Sisi yang diutamakan. Pindah sendiri kalau ruangnya kurang.
           * @default 'top'
          */
-        "side": Side;
+        "side": 'top' | 'bottom';
         /**
           * Isi tooltip. Cukup beberapa kata.
           * @default ''
@@ -285,9 +488,17 @@ export interface SiteToolsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSiteToolsElement;
 }
+export interface TacCheckboxCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacCheckboxElement;
+}
 export interface TacDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLTacDialogElement;
+}
+export interface TacInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacInputElement;
 }
 export interface TacMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -296,6 +507,18 @@ export interface TacMenuCustomEvent<T> extends CustomEvent<T> {
 export interface TacNotificationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLTacNotificationElement;
+}
+export interface TacSegmentedCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacSegmentedElement;
+}
+export interface TacSliderCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacSliderElement;
+}
+export interface TacStepperCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTacStepperElement;
 }
 export interface TacTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -357,6 +580,23 @@ declare global {
         prototype: HTMLTacButtonElement;
         new (): HTMLTacButtonElement;
     };
+    interface HTMLTacCheckboxElementEventMap {
+        "tacChange": boolean;
+    }
+    interface HTMLTacCheckboxElement extends Components.TacCheckbox, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacCheckboxElementEventMap>(type: K, listener: (this: HTMLTacCheckboxElement, ev: TacCheckboxCustomEvent<HTMLTacCheckboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacCheckboxElementEventMap>(type: K, listener: (this: HTMLTacCheckboxElement, ev: TacCheckboxCustomEvent<HTMLTacCheckboxElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacCheckboxElement: {
+        prototype: HTMLTacCheckboxElement;
+        new (): HTMLTacCheckboxElement;
+    };
     interface HTMLTacDialogElementEventMap {
         "tacClose": void;
     }
@@ -385,6 +625,23 @@ declare global {
     var HTMLTacIconElement: {
         prototype: HTMLTacIconElement;
         new (): HTMLTacIconElement;
+    };
+    interface HTMLTacInputElementEventMap {
+        "tacChange": string;
+    }
+    interface HTMLTacInputElement extends Components.TacInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacInputElementEventMap>(type: K, listener: (this: HTMLTacInputElement, ev: TacInputCustomEvent<HTMLTacInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacInputElementEventMap>(type: K, listener: (this: HTMLTacInputElement, ev: TacInputCustomEvent<HTMLTacInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacInputElement: {
+        prototype: HTMLTacInputElement;
+        new (): HTMLTacInputElement;
     };
     interface HTMLTacMenuElementEventMap {
         "tacSelect": string;
@@ -432,11 +689,62 @@ declare global {
         prototype: HTMLTacNotificationElement;
         new (): HTMLTacNotificationElement;
     };
+    interface HTMLTacSegmentedElementEventMap {
+        "tacChange": string;
+    }
+    interface HTMLTacSegmentedElement extends Components.TacSegmented, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacSegmentedElementEventMap>(type: K, listener: (this: HTMLTacSegmentedElement, ev: TacSegmentedCustomEvent<HTMLTacSegmentedElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacSegmentedElementEventMap>(type: K, listener: (this: HTMLTacSegmentedElement, ev: TacSegmentedCustomEvent<HTMLTacSegmentedElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacSegmentedElement: {
+        prototype: HTMLTacSegmentedElement;
+        new (): HTMLTacSegmentedElement;
+    };
     interface HTMLTacSkeletonElement extends Components.TacSkeleton, HTMLStencilElement {
     }
     var HTMLTacSkeletonElement: {
         prototype: HTMLTacSkeletonElement;
         new (): HTMLTacSkeletonElement;
+    };
+    interface HTMLTacSliderElementEventMap {
+        "tacChange": number;
+    }
+    interface HTMLTacSliderElement extends Components.TacSlider, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacSliderElementEventMap>(type: K, listener: (this: HTMLTacSliderElement, ev: TacSliderCustomEvent<HTMLTacSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacSliderElementEventMap>(type: K, listener: (this: HTMLTacSliderElement, ev: TacSliderCustomEvent<HTMLTacSliderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacSliderElement: {
+        prototype: HTMLTacSliderElement;
+        new (): HTMLTacSliderElement;
+    };
+    interface HTMLTacStepperElementEventMap {
+        "tacChange": number;
+    }
+    interface HTMLTacStepperElement extends Components.TacStepper, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTacStepperElementEventMap>(type: K, listener: (this: HTMLTacStepperElement, ev: TacStepperCustomEvent<HTMLTacStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTacStepperElementEventMap>(type: K, listener: (this: HTMLTacStepperElement, ev: TacStepperCustomEvent<HTMLTacStepperElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTacStepperElement: {
+        prototype: HTMLTacStepperElement;
+        new (): HTMLTacStepperElement;
     };
     interface HTMLTacTableElementEventMap {
         "tacSort": string;
@@ -501,14 +809,19 @@ declare global {
         "site-stage": HTMLSiteStageElement;
         "site-tools": HTMLSiteToolsElement;
         "tac-button": HTMLTacButtonElement;
+        "tac-checkbox": HTMLTacCheckboxElement;
         "tac-dialog": HTMLTacDialogElement;
         "tac-grid": HTMLTacGridElement;
         "tac-icon": HTMLTacIconElement;
+        "tac-input": HTMLTacInputElement;
         "tac-menu": HTMLTacMenuElement;
         "tac-menu-item": HTMLTacMenuItemElement;
         "tac-mubazir": HTMLTacMubazirElement;
         "tac-notification": HTMLTacNotificationElement;
+        "tac-segmented": HTMLTacSegmentedElement;
         "tac-skeleton": HTMLTacSkeletonElement;
+        "tac-slider": HTMLTacSliderElement;
+        "tac-stepper": HTMLTacStepperElement;
         "tac-table": HTMLTacTableElement;
         "tac-toaster": HTMLTacToasterElement;
         "tac-toggle": HTMLTacToggleElement;
@@ -570,6 +883,45 @@ declare namespace LocalJSX {
          */
         "variant"?: 'primary' | 'secondary' | 'ghost' | 'danger';
     }
+    interface TacCheckbox {
+        /**
+          * Sudah dicentang.
+          * @default false
+         */
+        "checked"?: boolean;
+        /**
+          * Kotak tidak bisa dipakai.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Cuma sebagian yang dicentang. Tampil sebagai garis.
+          * @default false
+         */
+        "indeterminate"?: boolean;
+        /**
+          * Teks di sebelah kotak.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
+        /**
+          * Dikirim saat kamu mencentang atau melepas centang.
+         */
+        "onTacChange"?: (event: TacCheckboxCustomEvent<boolean>) => void;
+        /**
+          * Nilai yang dikirim form saat dicentang.
+          * @default 'on'
+         */
+        "value"?: string;
+    }
     interface TacDialog {
         /**
           * Judul dialog.
@@ -616,12 +968,80 @@ declare namespace LocalJSX {
          */
         "name": string;
     }
+    interface TacInput {
+        /**
+          * Petunjuk isi otomatis untuk browser. Kalau kosong, mengikuti `type`.
+         */
+        "autocomplete"?: string;
+        /**
+          * Tampilkan tombol untuk mengosongkan isian.
+          * @default false
+         */
+        "clearable"?: boolean;
+        /**
+          * Isian tidak bisa dipakai.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Pesan error dari luar, misalnya dari server. Menggantikan pesan bawaan.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Format angka selagi diketik.
+          * @default 'none'
+         */
+        "format"?: 'none' | 'rupiah';
+        /**
+          * Penjelasan di bawah isian.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Teks di atas isian.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
+        /**
+          * Dikirim setiap isinya kamu ubah.
+         */
+        "onTacChange"?: (event: TacInputCustomEvent<string>) => void;
+        /**
+          * Contoh isian yang muncul selagi kosong.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Wajib diisi.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Jenis isian.
+          * @default 'text'
+         */
+        "type"?: 'text' | 'email' | 'password' | 'search';
+        /**
+          * Isinya. Dengan `format="rupiah"`, angka polosnya saja.
+          * @default ''
+         */
+        "value"?: string;
+    }
     interface TacMenu {
         /**
           * Sisi mana yang diluruskan dengan tombol.
           * @default 'start'
          */
-        "align"?: Align;
+        "align"?: 'start' | 'center' | 'end';
         /**
           * Nama menu untuk screen reader.
           * @default 'Menu'
@@ -635,7 +1055,7 @@ declare namespace LocalJSX {
           * Sisi yang diutamakan. Pindah sendiri kalau ruangnya kurang.
           * @default 'bottom'
          */
-        "side"?: Side;
+        "side"?: 'top' | 'bottom';
     }
     interface TacMenuItem {
         /**
@@ -695,6 +1115,40 @@ declare namespace LocalJSX {
          */
         "unread"?: boolean;
     }
+    interface TacSegmented {
+        /**
+          * Pilihan tidak bisa diubah.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Teks di atas pilihan.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
+        /**
+          * Dikirim saat kamu memilih yang lain.
+         */
+        "onTacChange"?: (event: TacSegmentedCustomEvent<string>) => void;
+        /**
+          * Daftar pilihan. Sebagai atribut, pisahkan dengan koma.
+          * @default []
+         */
+        "options"?: string | (string | Option)[];
+        /**
+          * Pilihan yang aktif.
+          * @default ''
+         */
+        "value"?: string;
+    }
     interface TacSkeleton {
         /**
           * Jumlah baris placeholder. Samakan dengan isinya supaya layout tidak bergeser.
@@ -708,6 +1162,108 @@ declare namespace LocalJSX {
           * @default false
          */
         "loading"?: boolean;
+    }
+    interface TacSlider {
+        /**
+          * Slider tidak bisa dipakai.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Teks di atas slider.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Nilai paling besar.
+          * @default 100
+         */
+        "max"?: number;
+        /**
+          * Nilai paling kecil.
+          * @default 0
+         */
+        "min"?: number;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
+        /**
+          * Dikirim selama digeser atau diubah lewat keyboard.
+         */
+        "onTacChange"?: (event: TacSliderCustomEvent<number>) => void;
+        /**
+          * Jarak antar nilai. Kalau cuma ada 12 langkah atau kurang, muncul titik-titik detent.
+          * @default 1
+         */
+        "step"?: number;
+        /**
+          * Satuan di belakang angka, misalnya `%` atau `detik`.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * Nilai sekarang.
+          * @min 0
+          * @max 100
+          * @default 50
+         */
+        "value"?: number;
+    }
+    interface TacStepper {
+        /**
+          * Stepper tidak bisa dipakai.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Teks di atas angka.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Angka paling besar.
+          * @default 99
+         */
+        "max"?: number;
+        /**
+          * Angka paling kecil.
+          * @default 0
+         */
+        "min"?: number;
+        /**
+          * Nama field saat dikirim lewat form.
+         */
+        "name"?: string;
+        /**
+          * Dikirim setiap angkanya kamu ubah.
+         */
+        "onTacChange"?: (event: TacStepperCustomEvent<number>) => void;
+        /**
+          * Besar satu langkah.
+          * @default 1
+         */
+        "step"?: number;
+        /**
+          * Satuan di sebelah angka, misalnya `piring`.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * Angka sekarang.
+          * @min 0
+          * @max 20
+          * @default 1
+         */
+        "value"?: number;
     }
     interface TacTable {
         /**
@@ -804,7 +1360,7 @@ declare namespace LocalJSX {
           * Sisi yang diutamakan. Pindah sendiri kalau ruangnya kurang.
           * @default 'top'
          */
-        "side"?: Side;
+        "side"?: 'top' | 'bottom';
         /**
           * Isi tooltip. Cukup beberapa kata.
           * @default ''
@@ -819,6 +1375,14 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "type": 'button' | 'submit' | 'reset';
     }
+    interface TacCheckboxAttributes {
+        "label": string;
+        "checked": boolean;
+        "indeterminate": boolean;
+        "name": string;
+        "value": string;
+        "disabled": boolean;
+    }
     interface TacDialogAttributes {
         "heading": string;
         "open": boolean;
@@ -831,10 +1395,24 @@ declare namespace LocalJSX {
         "name": string;
         "label": string;
     }
+    interface TacInputAttributes {
+        "label": string;
+        "value": string;
+        "type": 'text' | 'email' | 'password' | 'search';
+        "placeholder": string;
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "format": 'none' | 'rupiah';
+        "name": string;
+        "disabled": boolean;
+        "clearable": boolean;
+        "autocomplete": string;
+    }
     interface TacMenuAttributes {
         "label": string;
-        "side": Side;
-        "align": Align;
+        "side": 'top' | 'bottom';
+        "align": 'start' | 'center' | 'end';
     }
     interface TacMenuItemAttributes {
         "icon": string;
@@ -852,9 +1430,36 @@ declare namespace LocalJSX {
         "time": string;
         "unread": boolean;
     }
+    interface TacSegmentedAttributes {
+        "label": string;
+        "options": string | (string | Option)[];
+        "value": string;
+        "name": string;
+        "disabled": boolean;
+    }
     interface TacSkeletonAttributes {
         "loading": boolean;
         "lines": number;
+    }
+    interface TacSliderAttributes {
+        "label": string;
+        "min": number;
+        "max": number;
+        "step": number;
+        "value": number;
+        "unit": string;
+        "name": string;
+        "disabled": boolean;
+    }
+    interface TacStepperAttributes {
+        "label": string;
+        "value": number;
+        "min": number;
+        "max": number;
+        "step": number;
+        "unit": string;
+        "name": string;
+        "disabled": boolean;
     }
     interface TacTableAttributes {
         "caption": string;
@@ -872,7 +1477,7 @@ declare namespace LocalJSX {
     }
     interface TacTooltipAttributes {
         "text": string;
-        "side": Side;
+        "side": 'top' | 'bottom';
         "delay": number;
     }
 
@@ -882,14 +1487,19 @@ declare namespace LocalJSX {
         "site-stage": SiteStage;
         "site-tools": SiteTools;
         "tac-button": Omit<TacButton, keyof TacButtonAttributes> & { [K in keyof TacButton & keyof TacButtonAttributes]?: TacButton[K] } & { [K in keyof TacButton & keyof TacButtonAttributes as `attr:${K}`]?: TacButtonAttributes[K] } & { [K in keyof TacButton & keyof TacButtonAttributes as `prop:${K}`]?: TacButton[K] };
+        "tac-checkbox": Omit<TacCheckbox, keyof TacCheckboxAttributes> & { [K in keyof TacCheckbox & keyof TacCheckboxAttributes]?: TacCheckbox[K] } & { [K in keyof TacCheckbox & keyof TacCheckboxAttributes as `attr:${K}`]?: TacCheckboxAttributes[K] } & { [K in keyof TacCheckbox & keyof TacCheckboxAttributes as `prop:${K}`]?: TacCheckbox[K] };
         "tac-dialog": Omit<TacDialog, keyof TacDialogAttributes> & { [K in keyof TacDialog & keyof TacDialogAttributes]?: TacDialog[K] } & { [K in keyof TacDialog & keyof TacDialogAttributes as `attr:${K}`]?: TacDialogAttributes[K] } & { [K in keyof TacDialog & keyof TacDialogAttributes as `prop:${K}`]?: TacDialog[K] };
         "tac-grid": Omit<TacGrid, keyof TacGridAttributes> & { [K in keyof TacGrid & keyof TacGridAttributes]?: TacGrid[K] } & { [K in keyof TacGrid & keyof TacGridAttributes as `attr:${K}`]?: TacGridAttributes[K] } & { [K in keyof TacGrid & keyof TacGridAttributes as `prop:${K}`]?: TacGrid[K] };
         "tac-icon": Omit<TacIcon, keyof TacIconAttributes> & { [K in keyof TacIcon & keyof TacIconAttributes]?: TacIcon[K] } & { [K in keyof TacIcon & keyof TacIconAttributes as `attr:${K}`]?: TacIconAttributes[K] } & { [K in keyof TacIcon & keyof TacIconAttributes as `prop:${K}`]?: TacIcon[K] } & OneOf<"name", TacIcon["name"], TacIconAttributes["name"]>;
+        "tac-input": Omit<TacInput, keyof TacInputAttributes> & { [K in keyof TacInput & keyof TacInputAttributes]?: TacInput[K] } & { [K in keyof TacInput & keyof TacInputAttributes as `attr:${K}`]?: TacInputAttributes[K] } & { [K in keyof TacInput & keyof TacInputAttributes as `prop:${K}`]?: TacInput[K] };
         "tac-menu": Omit<TacMenu, keyof TacMenuAttributes> & { [K in keyof TacMenu & keyof TacMenuAttributes]?: TacMenu[K] } & { [K in keyof TacMenu & keyof TacMenuAttributes as `attr:${K}`]?: TacMenuAttributes[K] } & { [K in keyof TacMenu & keyof TacMenuAttributes as `prop:${K}`]?: TacMenu[K] };
         "tac-menu-item": Omit<TacMenuItem, keyof TacMenuItemAttributes> & { [K in keyof TacMenuItem & keyof TacMenuItemAttributes]?: TacMenuItem[K] } & { [K in keyof TacMenuItem & keyof TacMenuItemAttributes as `attr:${K}`]?: TacMenuItemAttributes[K] } & { [K in keyof TacMenuItem & keyof TacMenuItemAttributes as `prop:${K}`]?: TacMenuItem[K] };
         "tac-mubazir": Omit<TacMubazir, keyof TacMubazirAttributes> & { [K in keyof TacMubazir & keyof TacMubazirAttributes]?: TacMubazir[K] } & { [K in keyof TacMubazir & keyof TacMubazirAttributes as `attr:${K}`]?: TacMubazirAttributes[K] } & { [K in keyof TacMubazir & keyof TacMubazirAttributes as `prop:${K}`]?: TacMubazir[K] };
         "tac-notification": Omit<TacNotification, keyof TacNotificationAttributes> & { [K in keyof TacNotification & keyof TacNotificationAttributes]?: TacNotification[K] } & { [K in keyof TacNotification & keyof TacNotificationAttributes as `attr:${K}`]?: TacNotificationAttributes[K] } & { [K in keyof TacNotification & keyof TacNotificationAttributes as `prop:${K}`]?: TacNotification[K] };
+        "tac-segmented": Omit<TacSegmented, keyof TacSegmentedAttributes> & { [K in keyof TacSegmented & keyof TacSegmentedAttributes]?: TacSegmented[K] } & { [K in keyof TacSegmented & keyof TacSegmentedAttributes as `attr:${K}`]?: TacSegmentedAttributes[K] } & { [K in keyof TacSegmented & keyof TacSegmentedAttributes as `prop:${K}`]?: TacSegmented[K] };
         "tac-skeleton": Omit<TacSkeleton, keyof TacSkeletonAttributes> & { [K in keyof TacSkeleton & keyof TacSkeletonAttributes]?: TacSkeleton[K] } & { [K in keyof TacSkeleton & keyof TacSkeletonAttributes as `attr:${K}`]?: TacSkeletonAttributes[K] } & { [K in keyof TacSkeleton & keyof TacSkeletonAttributes as `prop:${K}`]?: TacSkeleton[K] };
+        "tac-slider": Omit<TacSlider, keyof TacSliderAttributes> & { [K in keyof TacSlider & keyof TacSliderAttributes]?: TacSlider[K] } & { [K in keyof TacSlider & keyof TacSliderAttributes as `attr:${K}`]?: TacSliderAttributes[K] } & { [K in keyof TacSlider & keyof TacSliderAttributes as `prop:${K}`]?: TacSlider[K] };
+        "tac-stepper": Omit<TacStepper, keyof TacStepperAttributes> & { [K in keyof TacStepper & keyof TacStepperAttributes]?: TacStepper[K] } & { [K in keyof TacStepper & keyof TacStepperAttributes as `attr:${K}`]?: TacStepperAttributes[K] } & { [K in keyof TacStepper & keyof TacStepperAttributes as `prop:${K}`]?: TacStepper[K] };
         "tac-table": Omit<TacTable, keyof TacTableAttributes> & { [K in keyof TacTable & keyof TacTableAttributes]?: TacTable[K] } & { [K in keyof TacTable & keyof TacTableAttributes as `attr:${K}`]?: TacTableAttributes[K] } & { [K in keyof TacTable & keyof TacTableAttributes as `prop:${K}`]?: TacTable[K] };
         "tac-toaster": Omit<TacToaster, keyof TacToasterAttributes> & { [K in keyof TacToaster & keyof TacToasterAttributes]?: TacToaster[K] } & { [K in keyof TacToaster & keyof TacToasterAttributes as `attr:${K}`]?: TacToasterAttributes[K] } & { [K in keyof TacToaster & keyof TacToasterAttributes as `prop:${K}`]?: TacToaster[K] };
         "tac-toggle": Omit<TacToggle, keyof TacToggleAttributes> & { [K in keyof TacToggle & keyof TacToggleAttributes]?: TacToggle[K] } & { [K in keyof TacToggle & keyof TacToggleAttributes as `attr:${K}`]?: TacToggleAttributes[K] } & { [K in keyof TacToggle & keyof TacToggleAttributes as `prop:${K}`]?: TacToggle[K] };
@@ -911,14 +1521,19 @@ declare module "@stencil/core" {
              */
             "site-tools": LocalJSX.IntrinsicElements["site-tools"] & JSXBase.HTMLAttributes<HTMLSiteToolsElement>;
             "tac-button": LocalJSX.IntrinsicElements["tac-button"] & JSXBase.HTMLAttributes<HTMLTacButtonElement>;
+            "tac-checkbox": LocalJSX.IntrinsicElements["tac-checkbox"] & JSXBase.HTMLAttributes<HTMLTacCheckboxElement>;
             "tac-dialog": LocalJSX.IntrinsicElements["tac-dialog"] & JSXBase.HTMLAttributes<HTMLTacDialogElement>;
             "tac-grid": LocalJSX.IntrinsicElements["tac-grid"] & JSXBase.HTMLAttributes<HTMLTacGridElement>;
             "tac-icon": LocalJSX.IntrinsicElements["tac-icon"] & JSXBase.HTMLAttributes<HTMLTacIconElement>;
+            "tac-input": LocalJSX.IntrinsicElements["tac-input"] & JSXBase.HTMLAttributes<HTMLTacInputElement>;
             "tac-menu": LocalJSX.IntrinsicElements["tac-menu"] & JSXBase.HTMLAttributes<HTMLTacMenuElement>;
             "tac-menu-item": LocalJSX.IntrinsicElements["tac-menu-item"] & JSXBase.HTMLAttributes<HTMLTacMenuItemElement>;
             "tac-mubazir": LocalJSX.IntrinsicElements["tac-mubazir"] & JSXBase.HTMLAttributes<HTMLTacMubazirElement>;
             "tac-notification": LocalJSX.IntrinsicElements["tac-notification"] & JSXBase.HTMLAttributes<HTMLTacNotificationElement>;
+            "tac-segmented": LocalJSX.IntrinsicElements["tac-segmented"] & JSXBase.HTMLAttributes<HTMLTacSegmentedElement>;
             "tac-skeleton": LocalJSX.IntrinsicElements["tac-skeleton"] & JSXBase.HTMLAttributes<HTMLTacSkeletonElement>;
+            "tac-slider": LocalJSX.IntrinsicElements["tac-slider"] & JSXBase.HTMLAttributes<HTMLTacSliderElement>;
+            "tac-stepper": LocalJSX.IntrinsicElements["tac-stepper"] & JSXBase.HTMLAttributes<HTMLTacStepperElement>;
             "tac-table": LocalJSX.IntrinsicElements["tac-table"] & JSXBase.HTMLAttributes<HTMLTacTableElement>;
             "tac-toaster": LocalJSX.IntrinsicElements["tac-toaster"] & JSXBase.HTMLAttributes<HTMLTacToasterElement>;
             "tac-toggle": LocalJSX.IntrinsicElements["tac-toggle"] & JSXBase.HTMLAttributes<HTMLTacToggleElement>;

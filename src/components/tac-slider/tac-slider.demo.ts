@@ -10,8 +10,8 @@ export const demo: Demo = {
 <tac-slider label="Lama lampu hijau pejalan kaki" min="10" max="40" step="5" value="20" unit="detik"></tac-slider>`,
   notes: [
     {
-      title: 'Balon yang ketinggalan sedikit',
-      text: 'Balon angkanya miring berlawanan arah geser, sesuai kecepatan jari, lalu tegak lagi saat berhenti. Di ujung track dia tetap di dalam komponen.',
+      title: 'Angkanya miring sesuai kecepatan',
+      text: 'Makin cepat digeser, makin miring. Begitu jari berhenti, dia tegak lagi. Di ujung track pun tidak pernah keluar dari komponen.',
     },
     {
       title: 'Detent kalau pilihannya sedikit',

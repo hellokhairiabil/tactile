@@ -1,5 +1,5 @@
 import { Component, Element, h, Host, Prop, State } from '@stencil/core';
-import type { Api, Demo } from './demo';
+import type { Api, ApiProp, Demo } from './demo';
 import { initialOf, type Knob, knobFor, parseValue, sampleOf, type Value } from './knobs';
 
 const ORIGIN = 'https://tactile.hello-khairiabil.workers.dev';
@@ -14,6 +14,12 @@ const loadApis = (): Promise<Record<string, Api>> =>
     if (!response.ok) throw new Error(`api.json: ${response.status}`);
     return response.json();
   }));
+
+/** Unions the way they were written, everything else as TypeScript names it. */
+const typeOf = ({ type, values }: ApiProp) => {
+  const literals = values.filter(v => v.value !== undefined);
+  return literals.length > 1 && literals.length === values.length ? literals.map(v => `'${v.value}'`).join(' | ') : type;
+};
 
 @Component({ tag: 'site-detail', shadow: false })
 export class SiteDetail {
@@ -75,47 +81,26 @@ export class SiteDetail {
   };
 
   private renderKnob(knob: Knob) {
-    const { name, docs } = knob.prop;
+    const { name } = knob.prop;
     const value = this.values[name];
-    if (knob.kind === 'choice') {
-      return (
-        <fieldset class="knob">
-          <legend title={docs}>{name}</legend>
-          <div class="choices">
-            {knob.options.map(option => (
-              <label>
-                <input type="radio" name={name} checked={value === option} onChange={() => this.set(name, option)} />
-                <span>{option}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      );
+    const onTacChange = (event: CustomEvent<Value>) => this.set(name, event.detail);
+    switch (knob.kind) {
+      case 'choice':
+        return <tac-segmented label={name} options={knob.options} value={String(value)} onTacChange={onTacChange} />;
+      case 'switch':
+        return <tac-toggle label={name} checked={value === true} onTacChange={onTacChange} />;
+      case 'range':
+        return (
+          <tac-slider label={name} min={knob.min} max={knob.max} step={knob.step} unit={knob.prop.unit ?? ''} value={Number(value)} onTacChange={onTacChange} />
+        );
+      case 'text':
+        return <tac-input label={name} value={String(value)} onTacChange={onTacChange} />;
     }
-    const id = `knob-${name}`;
-    return (
-      <div class={`knob knob-${knob.kind}`}>
-        <label htmlFor={id} title={docs}>
-          {name}
-        </label>
-        {knob.kind === 'switch' && (
-          <input id={id} type="checkbox" checked={value === true} onChange={e => this.set(name, (e.target as HTMLInputElement).checked)} />
-        )}
-        {knob.kind === 'range' && [
-          <input
-            id={id}
-            type="range"
-            min={knob.min}
-            max={knob.max}
-            step={knob.step}
-            value={value as number}
-            onInput={e => this.set(name, Number((e.target as HTMLInputElement).value))}
-          />,
-          <output htmlFor={id}>{`${value}${knob.prop.unit ?? ''}`}</output>,
-        ]}
-        {knob.kind === 'text' && <input id={id} type="text" value={String(value)} onInput={e => this.set(name, (e.target as HTMLInputElement).value)} />}
-      </div>
-    );
+  }
+
+  /** Comments in the code mark names with backticks. */
+  private renderDocs(docs: string) {
+    return docs.split('`').map((part, i) => (i % 2 ? <code>{part}</code> : part));
   }
 
   private renderList(title: string, rows: { name: string; type: string; docs: string; default?: string }[]) {
@@ -129,7 +114,7 @@ export class SiteDetail {
               <code>{row.name}</code>
             </dt>
             <dd>
-              {row.docs}
+              {this.renderDocs(row.docs)}
               <code class="type">{row.type}</code>
               {row.default && row.default !== "''" && <span class="default">Bawaan: {row.default.replaceAll("'", '')}</span>}
             </dd>
@@ -150,7 +135,7 @@ export class SiteDetail {
         <div class={{ bench: true, roomy: !!demo.width, stacked: demo.width === 'full' }}>
           <site-stage demo={demo} />
           {knobs.length > 0 && (
-            <form class="knobs" aria-label="Pengaturan" onSubmit={e => e.preventDefault()}>
+            <form class="knobs" aria-label="Pengaturan" onSubmit={e => e.preventDefault()} translate="no">
               {knobs.map(knob => this.renderKnob(knob))}
             </form>
           )}
@@ -186,7 +171,7 @@ export class SiteDetail {
         {api && (
           <section>
             <h2>API</h2>
-            {this.renderList('Props', api.props.map(p => ({ name: p.attr ?? p.name, type: p.type, docs: p.docs, default: p.default })))}
+            {this.renderList('Props', api.props.map(p => ({ name: p.attr ?? p.name, type: typeOf(p), docs: p.docs, default: p.default })))}
             {this.renderList('Events', api.events.map(e => ({ name: e.name, type: `CustomEvent<${e.detail}>`, docs: e.docs })))}
             {this.renderList('Methods', api.methods.map(m => ({ name: m.name, type: m.signature, docs: m.docs })))}
             {this.renderList('Slots', api.slots.map(s => ({ name: s.name || 'default', type: 'slot', docs: s.docs })))}

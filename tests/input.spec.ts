@@ -40,7 +40,8 @@ test('keeps the caret in place while formatting rupiah', async ({ page }) => {
 test('submit points at the first wrong field, and password can be shown', async ({ page }) => {
   await page.getByRole('button', { name: 'Pasang iklan' }).click();
   await expect(page.getByRole('textbox', { name: 'Email kamu' })).toBeFocused();
-  const password = page.getByLabel('Password iklan', { exact: true });
+  await page.locator('site-stage tac-input').last().evaluate(el => Object.assign(el, { type: 'password', label: 'Password percobaan' }));
+  const password = page.getByLabel('Password percobaan', { exact: true });
   await password.pressSequentially('rahasia');
   await password.press('ArrowLeft');
   await page.getByRole('button', { name: 'Tampilkan password' }).click();
