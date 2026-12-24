@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1
+- Halaman komponen terbuka seketika. Sejak 0.4.0, pindah halaman bisa beku sekitar 4 detik karena animasinya menahan render.
+- Halaman utama tetap hidup di belakang, jadi waktu kembali nggak ada yang ke-reset.
+- Tap waktu halaman masih loading nggak hilang lagi.
+
 ## 0.7.0
 Form.
 - Slider: thumb yang pas di bawah jari, detent kalau pilihannya sedikit.
