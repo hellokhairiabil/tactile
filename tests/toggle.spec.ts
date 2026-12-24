@@ -36,13 +36,13 @@ test('quick on and off flips at once, with no saving noise', async ({ page }) =>
 
 test('saving works unless the visitor asks for a failure', async ({ page }) => {
   await expect(pretendFailure(page)).not.toBeChecked();
-  await pretendFailure(page).check();
+  await pretendFailure(page).click({ force: true });
   await email(page).click();
   await expect(email(page)).toHaveAttribute('aria-checked', 'true');
   await expect(status(page, 0)).toContainText('Gagal menyimpan');
   await expect(email(page)).toHaveAttribute('aria-checked', 'false');
 
-  await pretendFailure(page).uncheck();
+  await pretendFailure(page).click({ force: true });
   await email(page).click();
   await expect(status(page, 0)).toHaveText('');
   await expect(email(page)).toHaveAttribute('aria-busy', 'false', { timeout: 4000 });

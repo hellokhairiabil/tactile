@@ -4,10 +4,9 @@ export const demo: Demo = {
   tag: 'tac-dock',
   name: 'Dock',
   group: 'Icon',
-  fill: true,
   width: 'wide',
   summary: 'Icon membesar mengikuti pointer, atau mengikuti jari di HP.',
-  html: `<style data-demo>.stage.fill > tac-dock { width: calc(100% + 2rem); margin-inline: -1rem; }</style>
+  html: `<style data-demo>.stage > tac-dock { width: calc(100% + 1.75rem); margin-inline: -0.875rem; }</style>
 <tac-dock label="Menu utama">
   <tac-icon-button icon="house" label="Beranda" pressed></tac-icon-button>
   <tac-icon-button icon="map-pin" label="Peta"></tac-icon-button>

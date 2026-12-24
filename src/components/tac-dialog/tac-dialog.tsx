@@ -202,7 +202,7 @@ export class TacDialog {
           <div class="body" id="body">
             <slot />
           </div>
-          <div class="actions">
+          <div class="actions" hidden={!this.el.querySelector(':scope > [slot=actions]')}>
             <slot name="actions" />
           </div>
         </div>

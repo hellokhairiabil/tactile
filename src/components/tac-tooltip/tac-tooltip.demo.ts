@@ -4,8 +4,9 @@ export const demo: Demo = {
   tag: 'tac-tooltip',
   name: 'Tooltip',
   group: 'Overlay',
+  width: 'small',
   summary: 'Yang pertama muncul setelah jeda, yang berikutnya langsung.',
-  html: `<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem">
+  html: `<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem">
   <tac-tooltip text="Simpan buat dibaca nanti">
     <tac-button variant="secondary" size="sm">Simpan</tac-button>
   </tac-tooltip>

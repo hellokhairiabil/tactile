@@ -155,7 +155,7 @@ export class SiteDetail {
         <h1 tabindex="-1">{demo.name}</h1>
         <p class="lead">{demo.summary}</p>
 
-        <div class={{ bench: true, roomy: !!demo.width, stacked: demo.width === 'full' }}>
+        <div class={{ bench: true, roomy: demo.width === 'wide' }}>
           <site-stage demo={demo} data-slug={slugOf(demo)} />
           {knobs.length > 0 && (
             <form class="knobs" aria-label="Pengaturan" onSubmit={e => e.preventDefault()} translate="no">

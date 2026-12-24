@@ -11,7 +11,7 @@ const RESISTANCE = 0.25; // past the first and last tab
 const PEEK = 36; // px of the neighbour that stays in view
 const still = (stiffness: number) => 2 * Math.sqrt(stiffness); // damping without any bounce
 const [FRONT, BACK] = [700, 240]; // the front edge of the mark is quicker than the back
-const [ENTER, LEAVE] = [300, 1600]; // the old panel is gone early, so two texts never sit on top of each other
+const [ENTER, LEAVE] = [300, 5000]; // the old panel is gone early, so two texts never sit on top of each other
 
 const spring = (value: number, target: number, stiffness: number, velocity = 0) => {
   const made = new Spring(value, target, stiffness, still(stiffness));

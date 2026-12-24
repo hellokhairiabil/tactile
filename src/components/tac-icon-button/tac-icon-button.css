@@ -87,7 +87,7 @@ button[aria-pressed='true'] .face::before {
 }
 
 button:active:enabled .face {
-  scale: 0.9;
+  scale: 0.92;
   transition-duration: calc(50ms * var(--tac-speed));
   transition-timing-function: ease-out;
 }

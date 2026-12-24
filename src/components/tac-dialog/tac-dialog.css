@@ -12,16 +12,15 @@ dialog {
   max-width: none;
   height: 100%;
   max-height: none;
+  align-items: center; /* not on [open], or it jumps to a corner before it leaves */
+  justify-content: center;
   margin: 0;
   padding: 1rem;
   border: 0;
   background: none;
   color: var(--tac-ink);
-  overflow: hidden;
-  align-items: center; /* here and not under [open], or it changes shape the moment it starts leaving */
-  justify-content: center;
+  overflow: clip; /* hidden could still scroll to the focused button, which undid the way in of the sheet */
   z-index: 9999; /* Safari takes a closing dialog out of the top layer at once */
-  overscroll-behavior: contain;
   transition:
     display var(--leave),
     overlay var(--leave);
@@ -74,7 +73,7 @@ dialog[open] .scrim {
 dialog[open] .panel {
   opacity: 1;
   scale: 1;
-  transition-duration: var(--enter);
+  transition-duration: calc(var(--tac-fast) * 0.8), var(--enter); /* solid early, or the page shines through while it grows */
 }
 
 @starting-style {
@@ -134,12 +133,21 @@ h2 {
   padding: 1.25rem;
 }
 
+/* Without buttons there is no empty strip below, the content runs on to the edge. */
+.actions[hidden] {
+  display: none;
+}
+
+.body:has(+ .actions[hidden]) {
+  padding-bottom: 1.25rem;
+}
+
 @media (max-width: 40em) {
   dialog {
     --leave: var(--tac-slow);
     --enter: calc(var(--tac-slow) * 1.4);
-    padding: 2.5rem 0 0;
     align-items: flex-end;
+    padding: 2.5rem 0 0;
   }
 
   .panel {
@@ -158,6 +166,7 @@ h2 {
 
   dialog[open] .panel {
     translate: 0 0;
+    transition-duration: var(--enter);
   }
 
   @starting-style {

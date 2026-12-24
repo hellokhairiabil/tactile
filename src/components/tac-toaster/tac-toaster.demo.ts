@@ -6,6 +6,7 @@ export const demo: Demo = {
   tag: 'tac-toaster',
   name: 'Toast',
   group: 'Overlay',
+  width: 'small',
   summary: 'Menumpuk rapi, swipe untuk menutup.',
   html: `<tac-button>Tampilkan toast</tac-button>
 <tac-toaster></tac-toaster>`,

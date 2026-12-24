@@ -45,6 +45,6 @@ test('tapping a header goes ascending, descending, then back, and the keyboard i
 test('the header stays at the top of the page while the rows scroll under it', async ({ page }) => {
   await page.goto('/table');
   const table = page.locator('site-stage tac-table');
-  await table.locator('tbody th').nth(6).evaluate(el => el.scrollIntoView({ block: 'start' }));
+  await table.locator('tbody th').nth(3).evaluate(el => el.scrollIntoView({ block: 'start' }));
   await expect.poll(() => table.locator('thead').evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(0);
 });

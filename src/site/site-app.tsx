@@ -4,8 +4,10 @@ import { type Demo, groups, slugOf } from './demo';
 import { demos } from './registry';
 
 const REPO = 'https://github.com/hellokhairiabil/tactile';
-/** The component that gave its group a name goes first. */
-const itemsOf = (group: string) => demos.filter(d => d.group === group).sort((a, b) => Number(b.name === group) - Number(a.name === group));
+/** Neighbours are about as tall as each other, so no slab in a row stays half empty. New ones join at the end. */
+const ORDER = 'Button, Toggle, Icon Button, Icon, Dock, Carousel, Accordion, Tabs, Fold, Toast, Dialog, Menu, Tooltip, Grid, Skeleton, Notification, Table, Input, Segmented, Checkbox, Slider, Stepper, Mubazir'.split(', ');
+const placeOf = ({ name }: Demo) => ORDER.indexOf(name) + 1 || ORDER.length + 1;
+const itemsOf = (group: string) => demos.filter(d => d.group === group).sort((a, b) => placeOf(a) - placeOf(b));
 const byGroup = groups.map(group => ({ group, items: itemsOf(group) })).filter(({ items }) => items.length);
 const ordered = byGroup.flatMap(({ items }) => items);
 const slugFromUrl = () => location.pathname.replaceAll('/', '');
@@ -144,7 +146,7 @@ export class SiteApp {
   /** The stage of the opened component grows out of its place on the home page, and back. */
   private nameStage(view: HTMLElement, slug?: string) {
     view.querySelectorAll<HTMLElement>('[data-slug]').forEach(el => {
-      el.style.viewTransitionName = el.dataset.slug === slug ? 'stage' : '';
+      el.style.viewTransitionName = el.dataset.slug === slug ? (el.classList.contains('fill') ? 'stage-fill' : 'stage') : '';
     });
   }
 

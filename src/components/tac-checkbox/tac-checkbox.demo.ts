@@ -13,7 +13,8 @@ export const demo: Demo = {
     <tac-checkbox label="Sandal jepit" name="bawaan" value="sandal"></tac-checkbox>
     <tac-checkbox label="Kresek buat sepatu basah" name="bawaan" value="kresek"></tac-checkbox>
   </div>
-</div>`,
+</div>
+<style data-demo>.stage > [role=group]:has(> tac-checkbox) { margin-top: -0.625rem }</style>`,
   setup(stage) {
     const group = stage.querySelector('[role=group]')!;
     const [all, ...items] = Array.from(group.querySelectorAll('tac-checkbox'));

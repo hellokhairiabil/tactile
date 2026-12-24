@@ -41,7 +41,12 @@ export class SiteTools {
 
   private toggleDark = () => {
     this.dark = !this.dark;
+    // Everything changes in the same frame. Colours with a transition of their own would trail behind the rest.
+    const speed = root.style.getPropertyValue('--tac-speed');
+    root.style.setProperty('--tac-speed', '0');
     root.dataset.theme = this.dark ? 'dark' : 'light';
+    root.getBoundingClientRect();
+    root.style.setProperty('--tac-speed', speed);
     document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]').forEach(meta => {
       meta.content = getComputedStyle(root).getPropertyValue('--tac-layer-1');
     });
