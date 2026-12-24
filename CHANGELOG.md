@@ -3,6 +3,8 @@
 ## 0.9.4
 - Semua 23 komponen sekarang punya bagian Anatomi dan Aksesibilitas, ditambah Variasi, State, dan Ukuran kalau memang ada bedanya.
 - Dialog, Menu, Tooltip, dan Toast tampil terbuka di gambarnya, jadi bagian-bagiannya bisa dilihat tanpa dibuka dulu.
+- Halaman komponen punya menu bagian yang menempel di atas, jadi bisa langsung lompat ke State atau API.
+- Di desktop, komponennya sekarang di tengah panggung, sejajar sama pengaturannya.
 - Halaman yang dibuka tepat saat rilis nggak kosong lagi. Halamannya memuat ulang sendiri sampai file barunya siap.
 - Tab yang sudah terbuka sebelum rilis juga tetap jalan. Kalau butuh file yang sudah diganti, halamannya memuat ulang sendiri.
 - Scrollbar di sidebar nggak mencolok lagi.

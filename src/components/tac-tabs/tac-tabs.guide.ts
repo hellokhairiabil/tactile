@@ -1,5 +1,5 @@
 import type { Guide } from '../../site/guide';
-import { force, inner, rendered } from '../../site/looks';
+import { appears, force, inner } from '../../site/looks';
 
 const TABS = `<tac-tabs style="width: 13rem" label="Waktu">
   <tac-tab heading="Pagi"><p>Udaranya masih sejuk.</p></tac-tab>
@@ -10,7 +10,7 @@ const TABS = `<tac-tabs style="width: 13rem" label="Waktu">
 export const guide: Guide = {
   sample: TABS.replace('13rem', '17rem'),
   short: TABS,
-  setup: rendered, // the tabs come from its children, one render later
+  setup: el => appears(el, '.tab:nth-child(3)'),
   anatomy: [
     { name: 'Tab', text: 'Tempat untuk teks tebalnya disiapkan dari awal, jadi tidak pernah bergeser.', find: el => inner(el, '.tab:nth-child(3) span'), side: 'top' },
     { name: 'Indikator', text: 'Melar ke arah tab yang dipilih.', find: el => inner(el, '.tab'), side: 'top' },

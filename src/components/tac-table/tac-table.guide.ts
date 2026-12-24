@@ -1,5 +1,5 @@
 import type { Guide } from '../../site/guide';
-import { inner, rendered } from '../../site/looks';
+import { appears, inner } from '../../site/looks';
 
 export const guide: Guide = {
   // On a phone the picture gets as narrow as a real table there, with its columns stacked.
@@ -18,7 +18,7 @@ export const guide: Guide = {
       ],
       sort: 'harga',
     });
-    await rendered();
+    await appears(el, 'tbody td');
   },
   anatomy: [
     { name: 'Judul tabel', text: 'Dibaca duluan oleh screen reader.', find: el => inner(el, 'caption'), side: 'top', at: 0.1 },

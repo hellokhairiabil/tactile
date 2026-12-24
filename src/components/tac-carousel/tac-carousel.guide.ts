@@ -1,5 +1,5 @@
 import type { Guide } from '../../site/guide';
-import { inner } from '../../site/looks';
+import { appears, inner } from '../../site/looks';
 
 /** The bit of the second slide that shows. */
 const peek = (el: HTMLElement) => ({
@@ -15,6 +15,7 @@ export const guide: Guide = {
   <div><img src="/assets/scenes/pohon.svg" alt="" /></div>
   <div><img src="/assets/scenes/kereta.svg" alt="" /></div>
 </tac-carousel>`,
+  setup: el => appears(el, '.handle'),
   anatomy: [
     { name: 'Slide', text: 'Isinya bebas: gambar, teks, atau gabungannya.', find: el => el.children[0], side: 'top' },
     { name: 'Slide berikutnya', text: 'Sengaja terlihat sedikit, tanda masih ada lanjutannya.', find: peek, side: 'top' },

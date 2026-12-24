@@ -33,6 +33,11 @@ export namespace Components {
         "demo": Demo;
     }
     /**
+     * Jumps to a part of a long page, and shows which part you are in.
+     */
+    interface SiteToc {
+    }
+    /**
      * Always at hand: ways to put every component on the page to the test.
      */
     interface SiteTools {
@@ -746,6 +751,15 @@ declare global {
         prototype: HTMLSiteStageElement;
         new (): HTMLSiteStageElement;
     };
+    /**
+     * Jumps to a part of a long page, and shows which part you are in.
+     */
+    interface HTMLSiteTocElement extends Components.SiteToc, HTMLStencilElement {
+    }
+    var HTMLSiteTocElement: {
+        prototype: HTMLSiteTocElement;
+        new (): HTMLSiteTocElement;
+    };
     interface HTMLSiteToolsElementEventMap {
         "openIndex": void;
     }
@@ -1103,6 +1117,7 @@ declare global {
         "site-detail": HTMLSiteDetailElement;
         "site-guide": HTMLSiteGuideElement;
         "site-stage": HTMLSiteStageElement;
+        "site-toc": HTMLSiteTocElement;
         "site-tools": HTMLSiteToolsElement;
         "tac-accordion": HTMLTacAccordionElement;
         "tac-accordion-item": HTMLTacAccordionItemElement;
@@ -1154,6 +1169,11 @@ declare namespace LocalJSX {
      */
     interface SiteStage {
         "demo": Demo;
+    }
+    /**
+     * Jumps to a part of a long page, and shows which part you are in.
+     */
+    interface SiteToc {
     }
     /**
      * Always at hand: ways to put every component on the page to the test.
@@ -2006,6 +2026,7 @@ declare namespace LocalJSX {
         "site-detail": SiteDetail;
         "site-guide": Omit<SiteGuide, keyof SiteGuideAttributes> & { [K in keyof SiteGuide & keyof SiteGuideAttributes]?: SiteGuide[K] } & { [K in keyof SiteGuide & keyof SiteGuideAttributes as `attr:${K}`]?: SiteGuideAttributes[K] } & { [K in keyof SiteGuide & keyof SiteGuideAttributes as `prop:${K}`]?: SiteGuide[K] } & OneOf<"tag", SiteGuide["tag"], SiteGuideAttributes["tag"]>;
         "site-stage": SiteStage;
+        "site-toc": SiteToc;
         "site-tools": SiteTools;
         "tac-accordion": Omit<TacAccordion, keyof TacAccordionAttributes> & { [K in keyof TacAccordion & keyof TacAccordionAttributes]?: TacAccordion[K] } & { [K in keyof TacAccordion & keyof TacAccordionAttributes as `attr:${K}`]?: TacAccordionAttributes[K] } & { [K in keyof TacAccordion & keyof TacAccordionAttributes as `prop:${K}`]?: TacAccordion[K] };
         "tac-accordion-item": Omit<TacAccordionItem, keyof TacAccordionItemAttributes> & { [K in keyof TacAccordionItem & keyof TacAccordionItemAttributes]?: TacAccordionItem[K] } & { [K in keyof TacAccordionItem & keyof TacAccordionItemAttributes as `attr:${K}`]?: TacAccordionItemAttributes[K] } & { [K in keyof TacAccordionItem & keyof TacAccordionItemAttributes as `prop:${K}`]?: TacAccordionItem[K] };
@@ -2049,6 +2070,10 @@ declare module "@stencil/core" {
              * Shows one demo, live. The markup is managed by hand so the demo can change it freely.
              */
             "site-stage": LocalJSX.IntrinsicElements["site-stage"] & JSXBase.HTMLAttributes<HTMLSiteStageElement>;
+            /**
+             * Jumps to a part of a long page, and shows which part you are in.
+             */
+            "site-toc": LocalJSX.IntrinsicElements["site-toc"] & JSXBase.HTMLAttributes<HTMLSiteTocElement>;
             /**
              * Always at hand: ways to put every component on the page to the test.
              */

@@ -1,9 +1,10 @@
 import type { Guide } from '../../site/guide';
-import { force, inner, rendered, restyle } from '../../site/looks';
+import { appears, force, inner, restyle } from '../../site/looks';
 
 const toast = async (el: HTMLElement, message: string) => {
+  const shown = el.shadowRoot!.querySelectorAll('li').length;
   await (el as HTMLTacToasterElement).show(message);
-  await rendered();
+  await appears(el, `li:nth-child(${shown + 1})`);
 };
 
 const stack = async (el: HTMLElement) => {

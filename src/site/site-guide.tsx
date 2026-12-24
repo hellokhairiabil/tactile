@@ -50,6 +50,7 @@ export class SiteGuide {
       Array.from(this.shown, async ([sample, looks]) => {
         const el = sample.firstElementChild as HTMLElement;
         await this.guide!.setup?.(el);
+        if (!el.isConnected) return; // the page was left again
         for (const look of looks) await look.show?.(el);
       }),
     );

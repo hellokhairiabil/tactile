@@ -42,8 +42,10 @@ export function force(el: HTMLElement, state: keyof typeof passing, part: Elemen
   restyle(el, el.shadowRoot!.adoptedStyleSheets.map(({ cssRules }) => repeat(cssRules)).join(''));
 }
 
-/** For a component that has to render again before it can be shown. */
-export const rendered = (): Promise<void> => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+/** Some components render again once they know what is in them, in Safari a little later than elsewhere. */
+export async function appears(el: HTMLElement, selector: string): Promise<void> {
+  while (el.isConnected && !inner(el, selector)) await new Promise(requestAnimationFrame);
+}
 
 /** Makes the area that catches a finger visible. */
 export const xray = (el: HTMLElement): void => el.style.setProperty('--tac-xray', '#d6006e');

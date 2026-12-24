@@ -342,11 +342,20 @@ site-detail p {
 }
 
 @media (min-width: 60rem) {
+  .place {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* As high as the controls next to it, so the component is in the middle, but never higher than the window. */
   .bench .stage {
     min-height: 24rem;
+    max-height: 100vh;
   }
 
   .bench .stage.fill {
+    align-self: start;
+    max-height: none;
     margin-block: 2rem;
   }
 }

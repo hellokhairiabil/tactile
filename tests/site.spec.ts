@@ -170,6 +170,22 @@ test.describe('on a wide screen', () => {
   });
 });
 
+test('the menu of a long page jumps to a part and follows along', async ({ page }) => {
+  await page.goto('/button');
+  const menu = page.getByRole('navigation', { name: 'Di halaman ini' });
+  const link = (name: string) => menu.getByRole('link', { name });
+  await link('State').click();
+  const title = page.getByRole('heading', { level: 2, name: 'State' });
+  await expect(title).toBeFocused();
+  await expect(link('State')).toHaveAttribute('aria-current', 'true');
+  await expect.poll(async () => (await title.boundingBox())!.y).toBeLessThan(120);
+  expect((await title.boundingBox())!.y).toBeGreaterThan((await menu.boundingBox())!.height);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect(link('API')).toHaveAttribute('aria-current', 'true');
+  await expect(link('API')).toBeInViewport({ ratio: 1 }); // the names don't fit on a phone, so they scroll along
+  await expect(page).toHaveURL('/button');
+});
+
 test.describe('during a release', () => {
   // The way the real server answers for a file it doesn't have.
   const release = async (page: Page) => {

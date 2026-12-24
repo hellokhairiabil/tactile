@@ -1,0 +1,56 @@
+/* Stays at the top while you read. Names that don't fit are reached by scrolling sideways. */
+site-toc {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: block;
+  margin-inline: calc(-1 * var(--gutter));
+  border-bottom: var(--joint) solid var(--tac-ground);
+  background: var(--tac-layer-1);
+}
+
+site-toc nav {
+  position: relative;
+  display: flex;
+  gap: 0 1.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-inline: var(--gutter);
+}
+
+site-toc a {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: max(2.75rem, 44px);
+  color: var(--tac-ink-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+site-toc a:focus-visible {
+  outline-offset: -3px;
+}
+
+site-toc a[aria-current] {
+  color: var(--tac-ink);
+  box-shadow: inset 0 -4px var(--tac-yellow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  site-toc a:hover {
+    color: var(--tac-ink);
+  }
+}
+
+/* What you jump or tab to never ends up behind the menu. */
+:root:has(site-toc) {
+  scroll-padding-top: 3.5rem;
+}
+
+site-detail h2 {
+  scroll-margin-top: 1rem;
+}

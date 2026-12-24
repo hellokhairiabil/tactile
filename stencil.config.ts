@@ -7,9 +7,12 @@ const versionOf = (file: string) => JSON.parse(readFileSync(file, 'utf8')).versi
 
 // One file per component folder. Left alone, Stencil joins every component the playground uses with the playground itself,
 // and a page that only wants a tac-button would download all of it.
-const bundles = readdirSync('src/components').map(folder => ({
-  components: globSync(`src/components/${folder}/*.tsx`).map(file => basename(file, '.tsx')),
-}));
+const bundles = [
+  ...readdirSync('src/components').map(folder => ({
+    components: globSync(`src/components/${folder}/*.tsx`).map(file => basename(file, '.tsx')),
+  })),
+  { components: ['site-guide'] }, // all its texts, which the home page doesn't need
+];
 
 const orderIn = (prop: JsonDocsProp, { value }: JsonDocsValue) => prop.complexType?.original.indexOf(`'${value}'`) ?? 0;
 

@@ -166,6 +166,8 @@ export class SiteDetail {
           )}
         </div>
 
+        <site-toc />
+
         <section>
           <h2>Kenapa dibuat begini</h2>
           <div class="notes">
