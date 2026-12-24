@@ -9,6 +9,14 @@ async function embed(page: Page, html: string) {
   await page.waitForFunction(() => Array.from(document.querySelectorAll('*')).every(el => !el.localName.startsWith('tac-') || el.classList.contains('hydrated')));
 }
 
+test('a page with one button does not download the playground', async ({ page }) => {
+  const scripts: Promise<number>[] = [];
+  page.on('response', response => response.url().endsWith('.js') && scripts.push(response.body().then(body => body.length)));
+  await embed(page, '<tac-button>Simpan</tac-button>');
+  const total = (await Promise.all(scripts)).reduce((sum, size) => sum + size, 0);
+  expect(total).toBeLessThan(45_000);
+});
+
 test('hidden hides any component', async ({ page }) => {
   await embed(page, demos.map(({ tag }) => `<${tag} hidden></${tag}>`).join(''));
   const visible = await page.locator('[hidden]').evaluateAll(all => all.filter(el => getComputedStyle(el).display !== 'none').map(el => el.localName));

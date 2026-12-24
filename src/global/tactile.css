@@ -32,7 +32,6 @@
   --tac-inverse: #1b1e1f;
   --tac-on-inverse: #ffffff;
   --tac-danger: #b3261e;
-  --tac-success: #17693f;
   --tac-shadow: 0 1px 2px rgb(27 30 31 / 0.12), 0 12px 32px rgb(27 30 31 / 0.16);
 
   --tac-font: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -74,7 +73,6 @@
     --tac-handle: #f0f2ef;
     --tac-inverse: #3f4648;
     --tac-danger: #ff8f80;
-    --tac-success: #6fd79b;
     --tac-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 32px rgb(0 0 0 / 0.5);
   }
 }
@@ -97,7 +95,6 @@
   --tac-handle: #f0f2ef;
   --tac-inverse: #3f4648;
   --tac-danger: #ff8f80;
-  --tac-success: #6fd79b;
   --tac-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 32px rgb(0 0 0 / 0.5);
 }
 

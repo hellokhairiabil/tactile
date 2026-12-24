@@ -1,3 +1,6 @@
+/**
+ * @prop --tac-toaster-bottom: Jarak toast dari tepi bawah layar, biasanya 16px. Naikkan kalau halamanmu punya bottom bar.
+ */
 :host {
   --toast-height: 3rem; /* two lines of text at any font size */
   /* It is a popover, so undo the browser's popover box. */

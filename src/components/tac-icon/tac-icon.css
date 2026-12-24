@@ -1,3 +1,6 @@
+/**
+ * @prop --tac-icon-fill: Warna isi untuk heart, bookmark, star, dan bell, misalnya saat menyala.
+ */
 :host {
   --fill: none;
   display: inline-grid;
