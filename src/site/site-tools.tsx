@@ -38,6 +38,9 @@ export class SiteTools {
   private toggleDark = () => {
     this.dark = !this.dark;
     root.dataset.theme = this.dark ? 'dark' : 'light';
+    document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]').forEach(meta => {
+      meta.content = getComputedStyle(root).getPropertyValue('--tac-layer-1');
+    });
     remember('theme', root.dataset.theme);
   };
 

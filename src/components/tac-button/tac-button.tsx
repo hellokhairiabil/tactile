@@ -14,7 +14,7 @@ export class TacButton {
   /** Ukuran yang terlihat. Area tap-nya tetap minimal 44px. */
   @Prop({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
 
-  /** Prosesnya masih jalan. Lebar tombol tidak berubah dan tap berikutnya diabaikan. */
+  /** Prosesnya masih jalan. Tombol tetap tertekan dan tap berikutnya diabaikan. */
   @Prop({ reflect: true }) busy = false;
 
   /** Tombol tidak bisa dipakai. */
@@ -67,14 +67,7 @@ export class TacButton {
         onBlur={e => this.release(e.currentTarget as HTMLElement)}
       >
         <span class="face">
-          <span class="label">
-            <slot />
-          </span>
-          <span class="busy" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
+          <slot />
         </span>
       </button>
     );

@@ -40,6 +40,12 @@ export class SiteApp {
     this.go(slugFromUrl(), 0, true);
   }
 
+  private skip = (event: MouseEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    document.querySelector('main')!.focus();
+  };
+
   private get demo(): Demo | undefined {
     return demos.find(demo => slugOf(demo) === this.slug);
   }
@@ -117,6 +123,9 @@ export class SiteApp {
   render() {
     return (
       <Host>
+        <a class="skip" href="#isi" onClick={this.skip}>
+          Langsung ke isi
+        </a>
         <header>
           <a class="brand" href="/">
             <i aria-hidden="true" />
@@ -125,7 +134,7 @@ export class SiteApp {
           <span>{Env.version}</span>
           <a href={REPO}>GitHub</a>
         </header>
-        <main tabindex="-1">
+        <main id="isi" tabindex="-1">
           {this.demo ? this.renderDetail(this.demo) : this.renderHome()}
           <footer>
             Dibuat oleh Abil dengan Stencil {Env.stencil}. <a href={REPO}>Lihat source code</a>

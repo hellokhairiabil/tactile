@@ -41,11 +41,14 @@ button {
 /* Only the face goes down. The button itself stays put, so its edge can't slip from under the pointer. */
 .face {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   min-height: 2.875rem;
   padding: 0.5rem 1.125rem;
   border-radius: inherit;
+  overflow: clip;
   background: var(--face);
   color: var(--text);
   box-shadow: 0 var(--tac-depth) 0 var(--edge);
@@ -73,7 +76,7 @@ button {
   padding: 0.75rem 1.5rem;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   button:hover:enabled .face {
     background: color-mix(in srgb, var(--face), var(--tac-layer-3) 22%);
   }
@@ -102,63 +105,52 @@ button:disabled .face {
   translate: 0 var(--tac-depth);
 }
 
-/* Label and spinner share one cell, so the width never jumps. */
-.label,
-.busy {
-  grid-area: 1 / 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition:
-    opacity var(--tac-fast) ease-out,
-    scale var(--tac-mid) var(--tac-out);
+/* While it works, the key stays down and keeps its label. A small bar shows it isn't stuck. */
+:host([busy]) button {
+  cursor: progress;
 }
 
-.busy,
-:host([busy]) .label {
-  opacity: 0;
-  scale: 0.8;
+:host([busy]) .face {
+  translate: 0 var(--tac-depth);
+  box-shadow: 0 0 0 var(--edge);
 }
 
-:host([busy]) .busy {
-  opacity: 1;
-  scale: 1;
-}
-
-.busy i {
-  width: 0.375em;
-  height: 0.375em;
-  border-radius: 50%;
+.face::after {
+  content: '';
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 40%;
+  height: 3px;
+  border-radius: 2px;
   background: currentColor;
+  opacity: 0;
+  transition: opacity var(--tac-mid) ease-out;
 }
 
-:host([busy]) .busy i {
-  animation: wait calc(900ms * var(--tac-speed)) var(--tac-in-out) infinite alternate;
+:host([busy]) .face::after {
+  opacity: 0.7;
+  animation: run calc(1000ms * var(--tac-speed)) var(--tac-in-out) infinite alternate;
 }
 
-.busy i:nth-child(2) {
-  animation-delay: calc(150ms * var(--tac-speed)) !important;
-}
-
-.busy i:nth-child(3) {
-  animation-delay: calc(300ms * var(--tac-speed)) !important;
-}
-
-@keyframes wait {
-  from {
-    opacity: 0.25;
+@keyframes run {
+  to {
+    translate: 150% 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .face,
-  .label,
-  .busy {
-    transition-property: background-color, opacity;
+  .face {
+    transition-property: background-color;
   }
 
-  .busy,
-  :host([busy]) .label {
-    scale: 1;
+  :host([busy]) .face::after {
+    width: 100%;
+    animation-name: breathe;
+  }
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.2;
   }
 }

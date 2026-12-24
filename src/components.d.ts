@@ -26,7 +26,7 @@ export namespace Components {
     }
     interface TacButton {
         /**
-          * Prosesnya masih jalan. Lebar tombol tidak berubah dan tap berikutnya diabaikan.
+          * Prosesnya masih jalan. Tombol tetap tertekan dan tap berikutnya diabaikan.
           * @default false
          */
         "busy": boolean;
@@ -227,7 +227,7 @@ declare namespace LocalJSX {
     }
     interface TacButton {
         /**
-          * Prosesnya masih jalan. Lebar tombol tidak berubah dan tap berikutnya diabaikan.
+          * Prosesnya masih jalan. Tombol tetap tertekan dan tap berikutnya diabaikan.
           * @default false
          */
         "busy"?: boolean;

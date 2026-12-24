@@ -26,6 +26,8 @@ test('controls change the component and the code sample together', async ({ page
   await page.getByRole('radio', { name: 'danger' }).check();
   await expect(page.locator('site-stage tac-button')).toHaveAttribute('variant', 'danger');
   await expect(page.getByLabel('Contoh kode')).toContainText('<tac-button variant="danger">Simpan</tac-button>');
+  await page.reload(); // the address remembers it, so it can be shared
+  await expect(page.locator('site-stage tac-button')).toHaveAttribute('variant', 'danger');
 });
 
 test('the test tools reach every component', async ({ page }) => {

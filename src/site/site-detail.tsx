@@ -8,6 +8,9 @@ const INSTALL = `<link rel="stylesheet" href="${ORIGIN}/build/tactile.css" />
 
 type Target = HTMLElement & Record<string, Value> & { componentOnReady?(): Promise<unknown> };
 
+const parse = (text: string, like: Value): Value =>
+  typeof like === 'number' ? Number(text) || 0 : typeof like === 'boolean' ? text === 'true' : text;
+
 @Component({ tag: 'site-detail', shadow: false })
 export class SiteDetail {
   @Element() el!: HTMLElement;
@@ -30,6 +33,9 @@ export class SiteDetail {
     this.initial = Object.fromEntries(api.props.flatMap(p => (knobFor(p) ? [[p.name, this.target?.[p.name] ?? '']] : [])));
     this.values = { ...this.initial };
     this.api = api;
+    for (const [name, text] of new URLSearchParams(location.search)) {
+      if (name in this.initial) this.set(name, parse(text, this.initial[name]));
+    }
   }
 
   disconnectedCallback() {
@@ -39,6 +45,10 @@ export class SiteDetail {
   private set(name: string, value: Value) {
     this.values = { ...this.values, [name]: value };
     if (this.target) (this.target as Record<string, Value>)[name] = value;
+    // The address follows along, so a link shows someone else exactly this.
+    const changed = Object.entries(this.values).filter(([key, v]) => v !== this.initial[key]);
+    const query = new URLSearchParams(changed.map(([key, v]) => [key, String(v)])).toString();
+    history.replaceState(history.state, '', query ? `?${query}` : location.pathname);
   }
 
   private get sample() {
@@ -152,7 +162,7 @@ export class SiteDetail {
         <section>
           <h2>Kode</h2>
           <p>Tempel di file HTML mana pun. Atributnya ikut berubah sesuai pengaturan di atas.</p>
-          <pre tabindex="0" aria-label="Contoh kode">
+          <pre tabindex="0" aria-label="Contoh kode" translate="no">
             <code>
               <span class="install">{INSTALL}</span>
               {`\n\n${this.sample}`}

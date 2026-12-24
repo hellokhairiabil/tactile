@@ -285,10 +285,11 @@ for (const kind of ['closing it', 'adding another'] as const) {
       const before = li.getBoundingClientRect().left;
       if (kind === 'closing it') li.querySelector('button')!.click();
       else document.querySelector<HTMLElement>('site-stage tac-button')!.click();
-      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
       return li.getBoundingClientRect().left - before;
     }, kind);
-    expect(Math.abs(moved)).toBeLessThan(10);
+    // Closing starts moving right away, but one frame must not carry it off the screen.
+    expect(Math.abs(moved)).toBeLessThan(kind === 'closing it' ? 80 : 10);
   });
 }
 

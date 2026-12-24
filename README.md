@@ -1,34 +1,46 @@
 # tactile
 
-Eksperimen micro-interaction: toast (swipe, stack) dan toggle (drag, simpan optimistis), dengan slow motion.
+Design system kecil dari web component, dibuat dengan [Stencil](https://stenciljs.com). Situsnya playground: semua komponen aktif dan bisa langsung dimainkan.
 
 **Demo:** https://tactile.hello-khairiabil.workers.dev
 
-## Keputusan desain
+Namanya dari *tactile paving*, ubin kuning bertekstur di trotoar. Garis artinya jalan terus, titik artinya berhenti dulu. Jalur itu juga yang menuntun halaman demonya.
 
-### Toast
-- **Swipe ditutup kalau sudah 40% lebar, atau disentil cepat.** Niat user kelihatan dari jarak atau kecepatan, jadi dua-duanya dihitung.
-- **Timer berhenti saat disentuh, di-hover, difokus lewat keyboard, atau tab disembunyikan.** Pesan nggak boleh hilang saat lagi dibaca.
-- **Petunjuk swipe muncul setelah 3 detik dibiarkan**, dan berhenti begitu user pernah swipe. Yang sudah tahu nggak diganggu.
-- **Geseran ditulis langsung ke CSS variable**, tanpa re-render tiap jari bergerak.
+## Prinsip
 
-### Toggle
-- **Pindah dulu, simpan belakangan.** Cocok untuk preferensi. Untuk aksi berisiko (misalnya blokir kartu), tunggu jawaban server.
-- **Satu request dalam satu waktu**, supaya request lama yang lambat nggak menimpa pilihan terbaru.
-- **Nggak ada indikator menyimpan.** Sempat ada, tapi cuma bikin berisik. Konsekuensinya, di jaringan lambat user nggak tahu masih disimpan.
+1. **Yang kuning bisa disentuh.** Kuning nggak pernah dipakai buat hiasan, jadi orang tahu mana yang bisa ditekan atau digeser.
+2. **Semua animasi bisa dipotong.** Dibalik di tengah jalan, dia lanjut dari posisi terakhir. Nggak ada tap yang diabaikan karena animasi belum selesai.
+3. **Tetap jalan tanpa mouse, tanpa animasi, dan dengan teks besar.** Keyboard, reduced motion, dan teks 200% dites untuk semua komponen.
 
-### Aksesibilitas
-Bisa dipakai dengan keyboard, mengikuti setting reduced motion dan ukuran font browser, dan dicek otomatis dengan axe.
+Panel di bawah halaman demo dipakai untuk membuktikannya: slow motion 5×, area tap yang biasanya nggak kelihatan, ukuran teks, dan mode gelap.
+
+## Pakai di halaman kamu
+
+```html
+<link rel="stylesheet" href="https://tactile.hello-khairiabil.workers.dev/build/tactile.css" />
+<script type="module" src="https://tactile.hello-khairiabil.workers.dev/build/tactile.esm.js"></script>
+
+<tac-button>Simpan</tac-button>
+```
+
+Cocok buat coba-coba. Isinya selalu ikut versi terbaru, jadi jangan dipakai di production. Warna dan ukuran bisa diganti lewat CSS variable di [`tactile.css`](src/global/tactile.css).
+
+## Cara kerjanya
+
+- **Satu sumber.** Pengaturan, contoh kode, dan daftar API di playground dibaca dari tipe dan komentar di kode komponennya, jadi nggak bisa beda.
+- **Nambah komponen** cukup bikin folder `src/components/tac-nama` berisi komponen dan `tac-nama.demo.ts`. Halaman dan tesnya muncul sendiri.
+- **Satu tes untuk semua komponen** ([`every-component.spec.ts`](tests/every-component.spec.ts)): tanpa error, lolos axe di mode terang dan gelap, area tap minimal 44px, muat di layar 360px dengan teks 200%, dan nggak ada yang bergerak saat reduced motion. Tes per komponen cuma mengecek yang khas.
 
 ## Yang berubah setelah dicoba orang
+
 - Toggle yang selalu gagal dikira bug. Sekarang gagal cuma terjadi kalau dicentang "Pura-pura server gagal".
+- Ada yang nggak sadar toast bisa di-swipe. Sekarang toast bergeser sedikit setelah dibiarkan 3 detik, sampai orangnya pernah swipe.
 
 ## Belum dicek
+
 Screen reader asli dan Safari di iPhone.
 
 ## Menjalankan
-
-Dua web component (Stencil) dan satu halaman demo.
 
 ```bash
 npm install
@@ -39,3 +51,7 @@ npm test       # unit test + test browser (Chromium)
 Test browser butuh Chromium: `npx playwright install chromium`, atau set `CHROMIUM_PATH`.
 
 Coba di HP (satu Wi-Fi): `npm run dev -- --address 0.0.0.0`, lalu buka `http://<IP laptop>:3333`.
+
+## Lisensi pihak lain
+
+Icon dari [Lucide](https://lucide.dev) (ISC). Font [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) (OFL). Prinsip interaksinya banyak belajar dari [Emil Kowalski](https://github.com/emilkowalski/skills), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), dan [Jakub Krehel](https://github.com/jakubkrehel/make-interfaces-feel-better).

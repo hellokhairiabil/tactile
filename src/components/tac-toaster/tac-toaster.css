@@ -87,7 +87,8 @@ li[data-leaving] {
   pointer-events: none;
   opacity: 0;
   translate: calc(var(--exit, 1) * 110%) 0;
-  transition-timing-function: ease-in;
+  transition-duration: var(--tac-mid);
+  transition-timing-function: var(--tac-out);
 }
 
 li:focus-visible,

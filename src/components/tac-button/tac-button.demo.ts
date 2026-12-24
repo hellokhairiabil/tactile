@@ -27,8 +27,8 @@ export const demo: Demo = {
       text: 'Tap cepat bisa selesai sebelum animasinya mulai. Posisi tertekan ditahan minimal 90ms.',
     },
     {
-      title: 'Lebarnya tidak berubah saat menunggu',
-      text: 'Teks dan indikator menempati ruang yang sama, jadi elemen di sekitarnya tidak bergeser.',
+      title: 'Selama menunggu, tombolnya tetap tertekan',
+      text: 'Teksnya tidak diganti spinner, jadi kamu tetap tahu apa yang sedang diproses. Begitu selesai, tombolnya naik lagi.',
     },
   ],
 };
