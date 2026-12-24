@@ -28,27 +28,25 @@ test('every field is sent, reset without an event, and switched off by its field
     page,
     `<form><fieldset>
       <tac-input label="Nama" name="nama" value="Sari"></tac-input>
-      <tac-mubazir label="Catatan" name="catatan" value="agar supaya"></tac-mubazir>
       <tac-toggle label="Kabari" name="kabari" checked></tac-toggle>
       <tac-checkbox label="Bungkus" name="bungkus" checked></tac-checkbox>
       <tac-slider label="Pedas" name="pedas" value="30"></tac-slider>
       <tac-stepper label="Porsi" name="porsi" value="2"></tac-stepper>
       <tac-segmented label="Jadwal" name="jadwal" options="Siang, Malam" value="Siang"></tac-segmented>
       <tac-button type="submit">Pesan</tac-button>
-      <tac-icon-button icon="trash" label="Batal"></tac-icon-button>
     </fieldset></form>`,
   );
   const sent = () => page.locator('form').evaluate((form: HTMLFormElement) => Object.fromEntries(new FormData(form)));
-  const start = { nama: 'Sari', catatan: 'agar supaya', kabari: 'on', bungkus: 'on', pedas: '30', porsi: '2', jadwal: 'Siang' };
+  const start = { nama: 'Sari', kabari: 'on', bungkus: 'on', pedas: '30', porsi: '2', jadwal: 'Siang' };
   expect(await sent()).toEqual(start);
 
-  await page.locator('fieldset > *').evaluateAll(([nama, catatan, kabari, bungkus, pedas, porsi, jadwal]) => {
-    [nama, catatan].forEach(el => Object.assign(el, { value: 'Budi' }));
+  await page.locator('fieldset > *').evaluateAll(([nama, kabari, bungkus, pedas, porsi, jadwal]) => {
+    Object.assign(nama, { value: 'Budi' });
     [kabari, bungkus].forEach(el => Object.assign(el, { checked: false }));
     [pedas, porsi].forEach(el => Object.assign(el, { value: 5 }));
     Object.assign(jadwal, { value: 'Malam' });
   });
-  await expect.poll(sent).toEqual({ nama: 'Budi', catatan: 'Budi', pedas: '5', porsi: '5', jadwal: 'Malam' });
+  await expect.poll(sent).toEqual({ nama: 'Budi', pedas: '5', porsi: '5', jadwal: 'Malam' });
 
   const heard = await page.locator('form').evaluate(async (form: HTMLFormElement) => {
     const from: string[] = [];
@@ -62,7 +60,7 @@ test('every field is sent, reset without an event, and switched off by its field
 
   const usable = () =>
     page.locator('fieldset > *').evaluateAll(all => all.filter(el => el.shadowRoot!.querySelector(':is(input, textarea, button):enabled')).map(el => el.localName));
-  expect(await usable()).toHaveLength(9);
+  expect(await usable()).toHaveLength(7);
   await page.locator('fieldset').evaluate((el: HTMLFieldSetElement) => (el.disabled = true));
   await expect.poll(usable).toEqual([]);
 });

@@ -1,7 +1,7 @@
-import { Component, Event, type EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
+import { Component, Event, type EventEmitter, h, Host, Method, Prop } from '@stencil/core';
 import { tick } from '../../utils/motion';
 
-@Component({ tag: 'tac-icon-button', styleUrl: 'tac-icon-button.css', shadow: { delegatesFocus: true }, formAssociated: true })
+@Component({ tag: 'tac-icon-button', styleUrl: 'tac-icon-button.css', shadow: { delegatesFocus: true } })
 export class TacIconButton {
   /** Nama icon, sama seperti `name` di `tac-icon`. */
   @Prop() icon!: string;
@@ -24,13 +24,7 @@ export class TacIconButton {
   /** Dikirim saat orang menyalakan atau mematikan tombolnya. */
   @Event() tacChange!: EventEmitter<boolean>;
 
-  @State() private blocked = false; // by a <fieldset disabled> around it
-
   private drawing?: HTMLTacIconElement;
-
-  formDisabledCallback(disabled: boolean) {
-    this.blocked = disabled;
-  }
 
   /** Mengayunkan icon-nya, misalnya saat ada notifikasi baru. */
   @Method()
@@ -40,7 +34,7 @@ export class TacIconButton {
 
   // On the host, so calling click() on the component works too.
   private onClick(event: MouseEvent) {
-    if (this.disabled || this.blocked) return event.stopImmediatePropagation();
+    if (this.disabled) return event.stopImmediatePropagation();
     if (typeof this.pressed !== 'boolean') return;
     tick();
     this.pressed = !this.pressed;
@@ -53,7 +47,7 @@ export class TacIconButton {
         <button
           type="button"
           class="hit"
-          disabled={this.disabled || this.blocked}
+          disabled={this.disabled}
           aria-label={this.label}
           aria-pressed={typeof this.pressed === 'boolean' ? `${this.pressed}` : undefined}
         >

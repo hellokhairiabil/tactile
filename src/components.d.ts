@@ -366,11 +366,6 @@ export namespace Components {
     }
     interface TacMubazir {
         /**
-          * Kotak teks tidak bisa dipakai.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
           * Judul kotak teks.
           * @default 'Tulisan'
          */
@@ -380,10 +375,6 @@ export namespace Components {
           * @default true
          */
         "marked": boolean;
-        /**
-          * Nama field saat dikirim lewat form.
-         */
-        "name"?: string;
         /**
           * Isi kotak teks.
           * @default ''
@@ -1375,10 +1366,6 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
           * Nama icon, sama seperti `name` di `tac-icon`.
          */
         "icon": string;
@@ -1391,10 +1378,6 @@ declare namespace LocalJSX {
           * @default 'swap'
          */
         "motion"?: 'swap' | 'morph' | 'draw' | 'none';
-        /**
-          * The name of the element, used when submitting an HTML form.
-         */
-        "name"?: string;
         /**
           * Dikirim saat orang menyalakan atau mematikan tombolnya.
          */
@@ -1520,15 +1503,6 @@ declare namespace LocalJSX {
     }
     interface TacMubazir {
         /**
-          * Kotak teks tidak bisa dipakai.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
           * Judul kotak teks.
           * @default 'Tulisan'
          */
@@ -1538,10 +1512,6 @@ declare namespace LocalJSX {
           * @default true
          */
         "marked"?: boolean;
-        /**
-          * Nama field saat dikirim lewat form.
-         */
-        "name"?: string;
         /**
           * Dikirim setiap user mengubah isinya.
          */
@@ -1936,8 +1906,6 @@ declare namespace LocalJSX {
         "label": string;
         "value": string;
         "marked": boolean;
-        "name": string;
-        "disabled": boolean;
     }
     interface TacNotificationAttributes {
         "heading": string;
