@@ -51,13 +51,17 @@ for (const demo of demos) {
           }
         };
         visit(stage);
+        const contains = (el: Node, inner?: Node) => {
+          for (let node: Node | null | undefined = inner; node; node = node.parentNode ?? (node as ShadowRoot).host) if (node === el) return true;
+          return false;
+        };
         // Would a finger at this point land on the control? Checked level by level, from the page into each shadow root.
         const lands = (el: Element, x: number, y: number) => {
           for (let node: Element | undefined = el; node; ) {
             const root = node.getRootNode() as Document | ShadowRoot;
             const host: Element | undefined = root instanceof ShadowRoot ? root.host : undefined;
             const top = root.elementsFromPoint(x, y).find(hit => hit !== host); // the host stands for its slotted text
-            if (!top || !node.contains(top)) return false;
+            if (!contains(node, top)) return false; // looks through shadow roots, because Safari answers with the element inside
             node = host;
           }
           return true;
@@ -78,8 +82,7 @@ for (const demo of demos) {
       expect(missed).toEqual([]);
 
       await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
-      await page.waitForTimeout(150);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
     });
 
     test('moves nothing with reduced motion', async ({ page }) => {

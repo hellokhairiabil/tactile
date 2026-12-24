@@ -80,5 +80,6 @@ i:last-child:not(:first-child) {
 @media (prefers-reduced-motion: reduce) {
   .shown i::after {
     content: none;
+    animation: none; /* Safari keeps running it on a pseudo-element that is not there */
   }
 }
