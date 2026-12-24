@@ -98,35 +98,37 @@ export class SiteApp {
     const next = this.viewOf(slug)!;
     await settled(next);
     if (turn !== this.turn) return; // someone was faster with another link
+    if (slug === this.slug) {
+      this.waiting = undefined; // back before anything had changed
+      return;
+    }
 
     const shared = this.slug || slug; // the component both pages show
     const old = this.viewOf(this.slug)!;
+    let late = 0;
+    // All at once: between the page and `slug` saying different things, a quick back would get lost.
     const swap = () => {
+      clearTimeout(late);
       this.nameStage(old);
       if (turn !== this.turn) return; // went back in the frame before this one
       this.nameStage(next, shared);
       old.hidden = true;
       next.hidden = false;
       next.classList.remove('waiting');
-      scrollTo(0, scroll);
-      if (moveFocus) this.el.querySelector('main')!.focus({ preventScroll: true });
-    };
-    const finish = () => {
-      if (turn !== this.turn) return;
       this.slug = slug;
       this.waiting = undefined;
       this.updateTitle();
+      scrollTo(0, scroll);
+      if (moveFocus) this.el.querySelector('main')!.focus({ preventScroll: true });
     };
-    if (!grow || slug === this.slug || !document.startViewTransition || prefersLessMotion()) {
-      if (slug !== this.slug) swap();
-      this.nameStage(next);
-      return finish();
+    if (!grow || !document.startViewTransition || prefersLessMotion()) {
+      swap();
+      return this.nameStage(next);
     }
     this.nameStage(old, shared);
     const transition = document.startViewTransition(swap);
-    const late = setTimeout(() => transition.skipTransition(), PATIENCE_MS); // skipping still swaps
+    late = window.setTimeout(() => transition.skipTransition(), PATIENCE_MS); // skipping still swaps
     transition.ready.catch(() => {}); // skipped, also when the next tap comes first
-    void transition.updateCallbackDone.finally(() => clearTimeout(late)).then(finish);
     void transition.finished.finally(() => this.nameStage(next));
   }
 

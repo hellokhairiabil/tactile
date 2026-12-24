@@ -46,6 +46,6 @@ test('arrow keys select at once, and long labels stack', async ({ page }) => {
   const before = (await edges(host)).left;
   await page.keyboard.press('ArrowRight');
   await expect(host.getByRole('radio', { name: 'Bulan' })).toBeChecked();
-  expect((await edges(host)).left).toBeGreaterThan(before + 40);
+  await expect.poll(async () => (await edges(host)).left).toBeGreaterThan(before + 40);
   await expect(page.locator('site-stage tac-segmented .track').nth(1)).toHaveClass(/stacked/);
 });
