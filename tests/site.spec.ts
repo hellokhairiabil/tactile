@@ -95,3 +95,18 @@ test('the index opens any component from anywhere', async ({ page }) => {
   await expect(index).toBeHidden();
   await expect(page.getByRole('heading', { level: 1, name: 'Toggle' })).toBeVisible();
 });
+
+test('a tap while the page is still loading is not lost', async ({ page }) => {
+  // Taps the first component the moment its link exists, before anything on the page is ready.
+  await page.addInitScript(() => {
+    const tap = new MutationObserver(() => {
+      const link = document.querySelector<HTMLElement>('.about a');
+      if (!link) return;
+      tap.disconnect();
+      link.click();
+    });
+    tap.observe(document, { childList: true, subtree: true });
+  });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Button' })).toBeVisible();
+});

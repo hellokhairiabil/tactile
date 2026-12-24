@@ -29,7 +29,7 @@ export class SiteApp {
   @State() homeSeen = false; // once opened, home stays around, so going back is instant and nothing resets
 
   private turn = 0;
-  private rendered?: () => void;
+  private onRender: (() => void)[] = [];
   private index!: HTMLTacDialogElement;
 
   componentWillLoad() {
@@ -43,8 +43,7 @@ export class SiteApp {
   }
 
   componentDidRender() {
-    this.rendered?.();
-    this.rendered = undefined;
+    this.onRender.splice(0).forEach(resolve => resolve());
   }
 
   @Listen('popstate', { target: 'window' })
@@ -81,7 +80,7 @@ export class SiteApp {
   }
 
   private viewOf(slug: string) {
-    return this.el.querySelector<HTMLElement>(`[data-view="${slug}"]`)!;
+    return this.el.querySelector<HTMLElement>(`[data-view="${slug}"]`);
   }
 
   /**
@@ -92,17 +91,19 @@ export class SiteApp {
     const turn = ++this.turn;
     this.waiting = slug;
     this.homeSeen ||= !slug;
-    await new Promise<void>(resolve => (this.rendered = resolve));
-    const next = this.viewOf(slug);
+    // Loops, because a tap during loading can hear the end of an earlier render first.
+    while (!this.viewOf(slug)) await new Promise<void>(resolve => this.onRender.push(resolve));
+    const next = this.viewOf(slug)!;
     await settled(next);
     if (turn !== this.turn) return; // someone was faster with another link
 
     const shared = this.slug || slug; // the component both pages show
-    const old = this.viewOf(this.slug);
+    const old = this.viewOf(this.slug)!;
     const swap = () => {
       this.nameStage(old);
       this.nameStage(next, shared);
       old.hidden = true;
+      next.hidden = false;
       next.classList.remove('waiting');
       scrollTo(0, scroll);
       if (moveFocus) this.el.querySelector('main')!.focus({ preventScroll: true });
