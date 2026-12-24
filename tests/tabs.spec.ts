@@ -43,6 +43,7 @@ test('keyboard moves focus and selection at once, and hidden panels stay out of 
   await expect(panel(page, 'Pagi')).toHaveJSProperty('inert', true);
   await expect(panel(page, 'Pagi')).toBeHidden();
   await page.keyboard.press('End');
+  await expect(panel(page, 'Malam')).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(panel(page, 'Malam')).toBeFocused();
 });

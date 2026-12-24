@@ -54,13 +54,14 @@
   scale: 0.95;
   transform-origin: 50% 100%;
   transition:
-    opacity var(--tac-fast) ease-out,
-    scale var(--tac-fast) ease-out;
+    opacity calc(var(--tac-fast) * 0.7) ease-out,
+    scale calc(var(--tac-fast) * 0.7) ease-out;
 }
 
 .tip[data-shown] {
   opacity: 1;
   scale: 1;
+  transition-duration: var(--tac-fast);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -77,7 +77,7 @@ button {
   cursor: pointer;
   touch-action: manipulation;
   transition:
-    scale var(--tac-fast) ease-out,
+    scale var(--tac-mid) var(--tac-spring),
     opacity var(--tac-fast) ease-out,
     background-color var(--tac-fast) ease-out;
 
@@ -92,7 +92,9 @@ button:focus-visible {
 }
 
 button:active {
-  scale: 0.95;
+  scale: 0.92;
+  transition-duration: calc(50ms * var(--tac-speed));
+  transition-timing-function: ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {

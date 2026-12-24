@@ -41,7 +41,7 @@
   opacity: 1;
   scale: 1;
   pointer-events: auto;
-  transition-duration: calc(var(--tac-fast) * 1.5);
+  transition-duration: calc(var(--tac-fast) * 0.5), calc(var(--tac-fast) * 1.5); /* solid early, or the page shines through while it grows */
 }
 
 .menu[data-instant] {

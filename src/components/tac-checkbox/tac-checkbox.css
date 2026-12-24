@@ -49,7 +49,7 @@ input {
   transition:
     background-color var(--tac-fast) ease-out,
     border-color var(--tac-fast) ease-out,
-    scale var(--tac-fast) ease-out;
+    scale var(--tac-mid) var(--tac-spring);
 }
 
 .box.on {
@@ -59,6 +59,8 @@ input {
 
 label:active .box {
   scale: 0.92;
+  transition-duration: calc(50ms * var(--tac-speed));
+  transition-timing-function: ease-out;
 }
 
 input:focus-visible + .box {
