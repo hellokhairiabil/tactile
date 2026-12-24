@@ -6,3 +6,4 @@ test-results
 playwright-report
 # generated before every build
 src/site/registry.ts
+src/site/guides.ts

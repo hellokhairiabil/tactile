@@ -178,7 +178,7 @@ export class SiteDetail {
           </div>
         </section>
 
-        {demo.guide && <site-guide guide={demo.guide} />}
+        <site-guide tag={demo.tag} />
 
         <section>
           <h2>Kode</h2>

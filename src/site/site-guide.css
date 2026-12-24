@@ -1,4 +1,4 @@
-site-guide {
+site-guide:not([hidden]) {
   display: block;
 }
 
@@ -107,6 +107,13 @@ site-guide th[scope='row'] {
   text-align: left;
 }
 
+/* Without a picture next to it. */
+@container (width > 30rem) {
+  site-guide dt {
+    flex-basis: 9rem;
+  }
+}
+
 @container (width < 14rem) {
   site-guide tr {
     display: flex;
@@ -140,7 +147,7 @@ site-guide .figure {
   justify-content: space-evenly;
   gap: 1.5rem 1rem;
   min-width: 0;
-  min-height: 16rem;
+  min-height: 10rem;
   padding: 1.5rem 1rem;
   border-radius: var(--tac-radius-l);
   background: var(--tac-layer-2);
@@ -168,6 +175,10 @@ site-guide figcaption span {
   font-variant-numeric: tabular-nums;
 }
 
+site-guide .sample {
+  text-align: start;
+}
+
 site-guide .anatomy {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -186,42 +197,52 @@ site-guide .pin {
   translate: -50% 0;
 }
 
-site-guide .pin.below {
+site-guide .pin:is(.left, .right) {
+  flex-direction: row;
+  translate: 0 -50%;
+}
+
+site-guide .pin.bottom {
   flex-direction: column-reverse;
+}
+
+site-guide .pin.right {
+  flex-direction: row-reverse;
 }
 
 site-guide .pin::after {
   content: '';
   flex: 1;
-  width: 1.5px;
+  min-width: 1.5px;
+  min-height: 1.5px;
   background: var(--tac-ink);
 }
 
-/* One row per state, with every variant in the same order. */
-site-guide .states {
+/* One row per state, with every value in the same order. */
+site-guide .matrix {
   flex-direction: column;
   flex-wrap: nowrap;
   align-items: stretch;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
-site-guide .states > div {
+site-guide .matrix > div {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 1rem;
 }
 
-site-guide .states b {
+site-guide .matrix b {
   flex: 1 0 5.5rem;
   font-size: 0.875rem;
 }
 
-site-guide .states > div > div {
+site-guide .matrix > div > div {
   flex: 6 1 17rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(3.75rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column, 3.75rem)), 1fr));
   justify-items: center;
   gap: 0.5rem;
 }

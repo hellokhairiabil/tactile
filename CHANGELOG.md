@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.4
+- Halaman Toggle, Icon Button, Icon, Dock, Input, Segmented, Checkbox, Slider, Stepper, dan Mubazir sekarang punya bagian Anatomi, State, dan Aksesibilitas, sama seperti Button.
+- Halaman yang dibuka tepat saat rilis nggak kosong lagi. Halamannya memuat ulang sendiri sampai file barunya siap.
+- Tab yang sudah terbuka sebelum rilis juga tetap jalan. Kalau butuh file yang sudah diganti, halamannya memuat ulang sekali.
+- Scrollbar di sidebar nggak mencolok lagi.
+
 ## 0.9.3
 - Menu di desktop sekarang seperti sidebar dokumentasi pada umumnya, dan judul grupnya jelas beda dari isinya.
 - Grup Kontrol dan Icon digabung jadi Dasar, supaya nggak ada grup yang namanya sama dengan isinya.

@@ -5,10 +5,10 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { Demo, Guide } from "./site/demo";
+import { Demo } from "./site/demo";
 import { Option } from "./components/tac-segmented/segmented-logic";
 import { Column, Row } from "./components/tac-table/table-logic";
-export { Demo, Guide } from "./site/demo";
+export { Demo } from "./site/demo";
 export { Option } from "./components/tac-segmented/segmented-logic";
 export { Column, Row } from "./components/tac-table/table-logic";
 export namespace Components {
@@ -21,7 +21,10 @@ export namespace Components {
      * How a component is built, what it can look like and how it works without a mouse.
      */
     interface SiteGuide {
-        "guide": Guide;
+        /**
+          * The component it is about.
+         */
+        "tag": string;
     }
     /**
      * Shows one demo, live. The markup is managed by hand so the demo can change it freely.
@@ -1141,7 +1144,10 @@ declare namespace LocalJSX {
      * How a component is built, what it can look like and how it works without a mouse.
      */
     interface SiteGuide {
-        "guide": Guide;
+        /**
+          * The component it is about.
+         */
+        "tag": string;
     }
     /**
      * Shows one demo, live. The markup is managed by hand so the demo can change it freely.
@@ -1841,6 +1847,9 @@ declare namespace LocalJSX {
         "text"?: string;
     }
 
+    interface SiteGuideAttributes {
+        "tag": string;
+    }
     interface TacAccordionAttributes {
         "multiple": boolean;
     }
@@ -1995,7 +2004,7 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "site-app": SiteApp;
         "site-detail": SiteDetail;
-        "site-guide": SiteGuide;
+        "site-guide": Omit<SiteGuide, keyof SiteGuideAttributes> & { [K in keyof SiteGuide & keyof SiteGuideAttributes]?: SiteGuide[K] } & { [K in keyof SiteGuide & keyof SiteGuideAttributes as `attr:${K}`]?: SiteGuideAttributes[K] } & { [K in keyof SiteGuide & keyof SiteGuideAttributes as `prop:${K}`]?: SiteGuide[K] } & OneOf<"tag", SiteGuide["tag"], SiteGuideAttributes["tag"]>;
         "site-stage": SiteStage;
         "site-tools": SiteTools;
         "tac-accordion": Omit<TacAccordion, keyof TacAccordionAttributes> & { [K in keyof TacAccordion & keyof TacAccordionAttributes]?: TacAccordion[K] } & { [K in keyof TacAccordion & keyof TacAccordionAttributes as `attr:${K}`]?: TacAccordionAttributes[K] } & { [K in keyof TacAccordion & keyof TacAccordionAttributes as `prop:${K}`]?: TacAccordion[K] };

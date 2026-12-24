@@ -1,5 +1,6 @@
 import { Component, Element, h, Host, Prop, State } from '@stencil/core';
-import type { Guide, Look } from './demo';
+import type { Guide, Look } from './guide';
+import { guides } from './guides';
 import { contrastOf } from './looks';
 
 /** From a number in the margin of the picture to the part it points at, in px. */
@@ -10,30 +11,47 @@ interface Pin {
 }
 
 const PIN_ROOM = 2.75; // rem between the component and its numbers
-const LARGER = 1.6; // the component in the picture of its parts, if there is room for it
+const LARGER = 2.5; // the component in the picture of its parts, if there is room for it
+const TALL = 144; // px, as high as that makes it
 const MARGIN = 16; // px
+const SETTLE_MS = 80;
 
-const inTag = (html: string, attrs = '') => html.replace(/^<([\w-]+)/, `<$1 ${attrs}`);
+const inTag = (html: string, attrs: string) => html.replace(/^<([\w-]+)/, `<$1 ${attrs}`);
 const comma = (value: number) => value.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+const isAcross = (side: string) => side === 'left' || side === 'right';
 
 /** How a component is built, what it can look like and how it works without a mouse. */
 @Component({ tag: 'site-guide', styleUrl: 'site-guide.css', shadow: false })
 export class SiteGuide {
   @Element() el!: HTMLElement;
-  @Prop() guide!: Guide;
+  /** The component it is about. */
+  @Prop() tag!: string;
 
   @State() pins: Pin[] = [];
   @State() sizes: number[][] = [];
   @State() contrasts: number[] = [];
 
+  private guide?: Guide;
+  private readonly shown = new Map<HTMLElement, Look[]>(); // what each picture is of
   private readonly resizes = new ResizeObserver(() => this.measure());
   private readonly looks = new MutationObserver(() => requestAnimationFrame(() => this.measure())); // another theme or text size
 
+  componentWillLoad() {
+    this.guide = guides[this.tag];
+  }
+
   async componentDidLoad() {
-    const { variants, states, access } = this.guide;
+    if (!this.guide) return;
     await Promise.all(Array.from(this.el.querySelectorAll<HTMLElement & { componentOnReady?(): Promise<unknown> }>('.sample *'), el => el.componentOnReady?.()));
-    this.samples('.states').forEach((el, i) => states[Math.floor(i / variants.length)].show?.(el));
-    this.samples('.access').forEach((el, i) => access[i].show?.(el));
+    // Whatever moves jumps to where it ends up, so it can be measured.
+    this.el.style.setProperty('--tac-speed', '0.001');
+    this.shown.forEach((looks, sample) => {
+      const el = sample.firstElementChild as HTMLElement;
+      this.guide!.setup?.(el);
+      looks.forEach(look => look.show?.(el));
+    });
+    await new Promise(resolve => setTimeout(resolve, SETTLE_MS));
+    this.el.style.removeProperty('--tac-speed');
     this.resizes.observe(this.el);
     this.looks.observe(document.documentElement, { attributes: true });
     this.measure();
@@ -49,32 +67,46 @@ export class SiteGuide {
   }
 
   private measure() {
-    const { anatomy, measures, textOf } = this.guide;
+    const { anatomy, measures = [], textOf } = this.guide!;
     const [whole] = this.samples('.anatomy');
-    if (!whole?.offsetWidth) return; // not on screen
-    this.fit(whole, LARGER);
-    this.samples('figure').forEach(el => this.fit(el));
-    const figure = whole.closest('.figure')!.getBoundingClientRect();
-    const all = whole.getBoundingClientRect();
+    if (!whole.offsetWidth) return; // not on screen
     const room = PIN_ROOM * parseFloat(getComputedStyle(document.documentElement).fontSize);
-    this.pins = anatomy.map(({ find, side, at = 0.5 }) => {
-      const part = find(whole).getBoundingClientRect();
-      const top = side === 'top';
-      const y = top ? all.top - figure.top - room : part.bottom - figure.top;
-      return { x: part.left - figure.left + part.width * at, y, length: top ? room - 2 : all.bottom - part.bottom + room };
+    const { offsetWidth: width, offsetHeight: height } = whole;
+    const most = Math.max(1, Math.min(LARGER, TALL / height, (0.75 * whole.closest('.figure')!.clientWidth) / width));
+    const scale = this.fit(whole, most, anatomy.some(({ side }) => isAcross(side)) ? room : 0);
+    whole.parentElement!.style.marginBlock = `calc(4rem + ${(height * (scale - 1)) / 2}px)`;
+
+    this.samples('figure').forEach(el => this.fit(el));
+    const row = this.samples('.matrix');
+    this.el.style.setProperty('--column', `${Math.max(...row.map(el => el.offsetWidth))}px`);
+    row.forEach(el => this.fit(el));
+
+    const figure = whole.closest('.figure')!.getBoundingClientRect();
+    const parts = anatomy.map(({ find }) => find(whole).getBoundingClientRect());
+    // The numbers stand clear of everything, also of parts that stick out.
+    const outer = (side: 'top' | 'bottom' | 'left' | 'right') => {
+      const edges = [whole.getBoundingClientRect(), ...parts].map(box => box[side]);
+      return side === 'top' || side === 'left' ? Math.min(...edges) : Math.max(...edges);
+    };
+    this.pins = anatomy.map(({ side, at = 0.5 }, i) => {
+      const part = parts[i];
+      const x = side === 'left' ? outer('left') - room : side === 'right' ? part.right : part.left + part.width * at;
+      const y = side === 'top' ? outer('top') - room : side === 'bottom' ? part.bottom : part.top + part.height * at;
+      return { x: x - figure.left, y: y - figure.top, length: room + Math.abs(part[side] - outer(side)) };
     });
     this.sizes = this.samples('.sizes').map(el => measures.map(({ of }) => of(el)));
-    this.contrasts = this.samples('.variants').map(el => contrastOf(textOf(el)));
+    if (textOf) this.contrasts = (this.guide!.variants ? this.samples('.variants') : [whole]).map(el => contrastOf(textOf(el)));
   }
 
-  /** Very large text can make a component wider than its picture. */
-  private fit(el: HTMLElement, scale = 1) {
-    const room = el.closest('.figure')!.clientWidth - 2 * MARGIN;
-    el.parentElement!.style.scale = `${Math.min(scale, room / el.offsetWidth)}`;
+  /** Never wider than its picture, which very large text would make it. */
+  private fit(el: HTMLElement, most = 1, beside = 0) {
+    const scale = Math.min(most, (el.closest('.figure')!.clientWidth - 2 * (MARGIN + beside)) / el.offsetWidth);
+    el.parentElement!.style.scale = `${scale}`;
+    return scale;
   }
 
-  private renderSample(html: string, { attrs }: { attrs?: string } = {}) {
-    return <div class="sample" innerHTML={inTag(html, attrs)} />;
+  private renderSample(html: string, ...looks: Look[]) {
+    return <div class="sample" innerHTML={inTag(html, looks.map(({ attrs = '' }) => attrs).join(' '))} ref={el => el && this.shown.set(el, looks)} />;
   }
 
   /** Pictures of the component, not things to use: the one to play with is at the top of the page. */
@@ -87,6 +119,16 @@ export class SiteGuide {
           {more(i) && <span>{more(i)}</span>}
         </figcaption>
       </figure>
+    ));
+  }
+
+  /** One row per state, with every value in the same order. */
+  private renderMatrix(html: string, states: Look[], values: Look[]) {
+    return states.map(state => (
+      <div>
+        <b lang="en">{state.name}</b>
+        <div>{values.map(value => this.renderSample(html, value, state))}</div>
+      </div>
     ));
   }
 
@@ -103,14 +145,50 @@ export class SiteGuide {
     );
   }
 
+  private renderSizes(sizes: Look[], measures: { name: string }[]) {
+    return (
+      // The roles are spelled out because the narrow layout changes display, which drops them.
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <td role="cell" />
+            {sizes.map(({ name }) => (
+              <th role="columnheader" scope="col" lang="en">
+                {name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {measures.map(({ name }, row) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">
+                {name}
+              </th>
+              {sizes.map((_, i) => (
+                <td role="cell">{this.sizes[i]?.[row]}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  }
+
   render() {
-    const { sample, short, anatomy, variants, states, sizes, measures, access } = this.guide;
+    if (!this.guide) return <Host hidden />;
+    const { sample, short = sample, anatomy, variants = [], chooseBy, states = [], values = variants, sizes = [], measures = [], access, textOf } = this.guide;
+    const contrast: Look = {
+      name: 'Kontras teks',
+      text: variants.length ? 'Minimal 4,5 banding 1 di semua variasi. Angkanya ada di bagian Variasi.' : `${comma(this.contrasts[0] ?? 0)} banding 1 di tema ini. Minimalnya 4,5.`,
+    };
+    const visible = access.filter(({ attrs, show }) => attrs || show);
     return (
       <Host>
         <section>
           <div class="words">
             <h2>Anatomi</h2>
-            <p>Apa saja bagiannya, dan mana yang bergerak.</p>
+            <p>Bagian-bagiannya, dan apa tugasnya.</p>
             <ol>
               {anatomy.map(({ name, text }) => (
                 <li>
@@ -122,87 +200,66 @@ export class SiteGuide {
           <div class="figure anatomy" inert>
             {this.renderSample(sample)}
             {this.pins.map(({ x, y, length }, i) => (
-              <span class={{ pin: true, below: anatomy[i].side === 'bottom' }} style={{ left: `${x}px`, top: `${y}px`, height: `${length}px` }}>
+              <span class={`pin ${anatomy[i].side}`} style={{ left: `${x}px`, top: `${y}px`, [isAcross(anatomy[i].side) ? 'width' : 'height']: `${length}px` }}>
                 <i>{i + 1}</i>
               </span>
             ))}
           </div>
         </section>
 
-        <section>
-          <div class="words">
-            <h2>Variasi</h2>
-            <p>Pilih dari seberapa penting aksinya.</p>
-            {this.renderList(variants)}
-          </div>
-          <div class="figure variants" inert>
-            {this.renderSamples(sample, variants, i => this.contrasts[i] && `Kontras ${comma(this.contrasts[i])}`)}
-          </div>
-        </section>
+        {variants.length > 0 && (
+          <section>
+            <div class="words">
+              <h2>Variasi</h2>
+              <p>{chooseBy}</p>
+              {this.renderList(variants)}
+            </div>
+            <div class="figure variants" inert>
+              {this.renderSamples(sample, variants, i => this.contrasts[i] && `Kontras ${comma(this.contrasts[i])}`)}
+            </div>
+          </section>
+        )}
 
-        <section>
-          <div class="words">
-            <h2>State</h2>
-            <p>
-              Dari kiri: <span lang="en">{variants.map(({ name }) => name).join(', ')}</span>. Gambarnya memakai CSS komponennya sendiri, jadi selalu sama dengan
-              aslinya.
-            </p>
-            {this.renderList(states)}
-          </div>
-          <div class="figure states" inert>
-            {states.map(state => (
-              <div>
-                <b lang="en">{state.name}</b>
-                <div>{variants.map(variant => this.renderSample(short, { attrs: `${variant.attrs ?? ''} ${state.attrs ?? ''}` }))}</div>
-              </div>
-            ))}
-          </div>
-        </section>
+        {states.length > 0 && (
+          <section>
+            <div class="words">
+              <h2>State</h2>
+              <p>
+                {values.length > 0 && ['Dari kiri: ', <span lang="en">{values.map(({ name }) => name).join(', ')}</span>, '. ']}
+                Gambarnya memakai CSS komponennya sendiri, jadi selalu sama dengan aslinya.
+              </p>
+              {this.renderList(states)}
+            </div>
+            <div class={{ figure: true, states: true, matrix: values.length > 0 }} inert>
+              {values.length > 0 ? this.renderMatrix(short, states, values) : this.renderSamples(short, states)}
+            </div>
+          </section>
+        )}
 
-        <section>
-          <div class="words">
-            <h2>Ukuran</h2>
-            <p>Dalam px, diukur langsung dari tombol di gambar. Perbesar teksnya, dan angkanya ikut berubah.</p>
-            {/* The roles are spelled out because the narrow layout changes display, which drops them. */}
-            <table role="table">
-              <thead role="rowgroup">
-                <tr role="row">
-                  <td role="cell" />
-                  {sizes.map(({ name }) => (
-                    <th role="columnheader" scope="col" lang="en">
-                      {name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody role="rowgroup">
-                {measures.map(({ name }, row) => (
-                  <tr role="row">
-                    <th role="rowheader" scope="row">
-                      {name}
-                    </th>
-                    {sizes.map((_, i) => (
-                      <td role="cell">{this.sizes[i]?.[row]}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div class="figure sizes" inert>
-            {this.renderSamples(sample, sizes)}
-          </div>
-        </section>
+        {sizes.length > 0 && (
+          <section>
+            <div class="words">
+              <h2>Ukuran</h2>
+              <p>Dalam px, diukur langsung dari komponen di gambar. Perbesar teksnya, dan angkanya ikut berubah.</p>
+              {this.renderSizes(sizes, measures)}
+            </div>
+            <div class="figure sizes" inert>
+              {this.renderSamples(sample, sizes)}
+            </div>
+          </section>
+        )}
 
         <section>
           <div class="words">
             <h2>Aksesibilitas</h2>
             <p>Supaya tetap bisa dipakai tanpa mouse, tanpa melihat layar, atau dengan jari yang besar.</p>
-            {this.renderList([...access, { name: 'Kontras teks', text: 'Minimal 4,5 banding 1 di semua variasi. Angkanya ada di bagian Variasi.' }])}
+            {this.renderList(textOf ? [...access, contrast] : access)}
           </div>
-          <div class="figure access" inert>
-            {this.renderSamples(short, access)}
-          </div>
+          {visible.length > 0 && (
+            <div class="figure access" inert>
+              {this.renderSamples(short, visible)}
+            </div>
+          )}
         </section>
       </Host>
     );

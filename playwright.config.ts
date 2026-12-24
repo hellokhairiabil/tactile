@@ -13,7 +13,7 @@ export default defineConfig({
     // Set CHROMIUM_PATH to use an already installed browser.
     { name: 'chromium', use: { launchOptions: { executablePath: process.env.CHROMIUM_PATH } } },
     // The engine behind every browser on an iPhone. Not the real thing, but close enough to catch most surprises.
-    { name: 'webkit', use: { ...devices['iPhone 15'], viewport }, testMatch: /(every-component|site)\.spec\.ts/ },
+    { name: 'webkit', use: { ...devices['iPhone 15'], viewport }, testMatch: /(every-component|guide|site)\.spec\.ts/ },
   ],
   webServer: { command: 'node tests/serve.mjs', url: `http://127.0.0.1:${port}`, reuseExistingServer: true },
 });

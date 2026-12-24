@@ -1,13 +1,34 @@
-/** Every element matches this, with the weight of the pseudo-class it stands in for. */
-const ALWAYS = ':not(.never)';
-const FOCUSABLE = ':is(a, button, input, select, textarea, [tabindex])';
+const passing = { hover: ['hover'], active: ['active'], focus: ['focus-visible', 'focus-within'] };
+
+/** Something inside the component, also when more than one element could match. */
+export const inner = <T extends HTMLElement = HTMLElement>(el: Element, selector: string): T => el.shadowRoot!.querySelector<T>(selector)!;
+
+/** The words of an element, without the icon next to them. */
+export function wordsOf(el: Element): Range {
+  const range = document.createRange();
+  range.selectNode(Array.from(el.childNodes).find(node => node.nodeType === Node.TEXT_NODE && node.textContent!.trim())!);
+  return range;
+}
+
+export const px = (value: string): number => Math.round(parseFloat(value));
+
+/** Adds rules on top of the component's own, for a picture of what normally opens over the page or only shows for a moment. */
+export function restyle(el: HTMLElement, css: string): void {
+  const root = el.shadowRoot!;
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+}
 
 /**
- * Shows one component as if it were hovered or focused. It repeats the component's own rules for that state without the
- * condition, so the picture can never differ from the real thing.
+ * Shows a component as if someone pointed at, pressed or focused a part of it. It repeats the component's own rules for
+ * that state, with an attribute instead of the condition, so the picture can never differ from the real thing.
  */
-export function force(el: HTMLElement, state: 'hover' | 'focus-visible'): void {
-  const root = el.shadowRoot!;
+export function force(el: HTMLElement, state: keyof typeof passing, part: Element = inner(el, 'button, input, textarea, [tabindex="0"]')): void {
+  const names = passing[state];
+  part.setAttribute(`data-as-${names[0]}`, '');
+  // Pointing at a part is also pointing at everything around it. The focus ring is only for the part itself.
+  for (let at = part; at !== el; ) (at = at.parentElement ?? el).setAttribute(`data-as-${names.at(-1)}`, '');
   const repeat = (rules: CSSRuleList): string =>
     Array.from(rules, rule => {
       if (rule instanceof CSSMediaRule) {
@@ -15,13 +36,14 @@ export function force(el: HTMLElement, state: 'hover' | 'focus-visible'): void {
         return rule.conditionText.includes('hover') ? inside : `@media ${rule.conditionText} { ${inside} }`;
       }
       if (rule instanceof CSSLayerBlockRule) return `@layer ${rule.name} { ${repeat(rule.cssRules)} }`;
-      if (!(rule instanceof CSSStyleRule) || !rule.selectorText.includes(`:${state}`)) return '';
-      return rule.cssText.replaceAll(`:${state}`, state === 'hover' ? ALWAYS : FOCUSABLE);
+      if (!(rule instanceof CSSStyleRule) || !names.some(name => rule.selectorText.includes(`:${name}`))) return '';
+      return names.reduce((css, name) => css.replaceAll(`:${name}`, `[data-as-${name}]`), rule.cssText);
     }).join('');
-  const sheet = new CSSStyleSheet();
-  sheet.replaceSync(root.adoptedStyleSheets.map(({ cssRules }) => repeat(cssRules)).join(''));
-  root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+  restyle(el, el.shadowRoot!.adoptedStyleSheets.map(({ cssRules }) => repeat(cssRules)).join(''));
 }
+
+/** Makes the area that catches a finger visible. */
+export const xray = (el: HTMLElement): void => el.style.setProperty('--tac-xray', '#d6006e');
 
 const channels = (color: string) => (color.match(/[\d.]+/g) ?? []).map(Number);
 

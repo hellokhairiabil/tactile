@@ -13,31 +13,11 @@ export interface Demo {
   setup?(stage: HTMLElement): void | (() => void);
   /** Two to four reasons behind the behaviour, one idea each. */
   notes: { title: string; text: string }[];
-  guide?: Guide;
   /** Let it fill the width of the stage, the way a form field would. */
   fill?: true;
   /** How much room it needs on the home page. */
   width?: 'small' | 'wide';
 }
-
-/** The reference part of a page: pictures of the real component, with everything measured from it. */
-export interface Guide {
-  /** Markup of the component at its most complete, and in short for where many of them stand together. */
-  sample: string;
-  short: string;
-  anatomy: Look<{ find(el: HTMLElement): Element | Range; side: 'top' | 'bottom'; /** How far along the part it points, from 0 to 1. */ at?: number }>[];
-  variants: Look[];
-  states: Look[];
-  sizes: Look[];
-  /** In px. */
-  measures: { name: string; of(el: HTMLElement): number }[];
-  access: Look[];
-  /** The element whose text has to be readable on its own background. */
-  textOf(el: HTMLElement): Element;
-}
-
-/** One way to show the component: attributes for its markup, and what those can't do. */
-export type Look<More = object> = { name: string; text: string; attrs?: string; show?(el: HTMLElement): void } & More;
 
 export const slugOf = ({ name }: Demo): string => name.toLowerCase().replaceAll(' ', '-');
 

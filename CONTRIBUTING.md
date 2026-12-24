@@ -19,7 +19,7 @@ npm test       # unit test + tes browser
 
 Bikin folder `src/components/tac-nama/` berisi `tac-nama.tsx`, `tac-nama.css`, dan `tac-nama.demo.ts`. Halaman, pengaturan, daftar API, dan tes umumnya muncul sendiri. Contoh yang paling gampang ditiru: `tac-button` dan `tac-toggle`.
 
-Bagian Anatomi, Variasi, State, Ukuran, dan Aksesibilitas muncul kalau demonya punya `guide`. Contohnya di `tac-button.demo.ts`.
+Bagian Anatomi, Variasi, State, Ukuran, dan Aksesibilitas muncul kalau ada file `tac-nama.guide.ts`. Contohnya `tac-button.guide.ts`.
 
 Tes tambahan cukup untuk yang khas di komponen itu.
 
