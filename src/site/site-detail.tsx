@@ -129,7 +129,7 @@ export class SiteDetail {
     const knobs = (api?.props ?? []).flatMap(p => knobFor(p) ?? []);
     return (
       <Host>
-        <h1>{demo.name}</h1>
+        <h1 tabindex="-1">{demo.name}</h1>
         <p class="lead">{demo.summary}</p>
 
         <div class={{ bench: true, roomy: !!demo.width, stacked: demo.width === 'full' }}>

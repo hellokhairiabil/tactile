@@ -16,9 +16,11 @@ test('opening a component and going back returns to the same place', async ({ pa
   await expect(page).toHaveURL('/toggle');
   await expect(page.getByRole('heading', { level: 1, name: 'Toggle' })).toBeVisible();
   await expect(page).toHaveTitle('Toggle | tactile');
+  await expect(page.getByRole('heading', { level: 1, name: 'Toggle' })).toBeFocused();
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Yang kuning');
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(before, -1);
+  await expect(link).toBeFocused();
 });
 
 test('a page opens at once, both ways, even with slow motion on', async ({ page }) => {
