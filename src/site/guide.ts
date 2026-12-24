@@ -5,7 +5,7 @@ export interface Guide {
   /** The same in short, for where many of them stand together. */
   short?: string;
   /** What markup can't do, for every picture. */
-  setup?(el: HTMLElement): void;
+  setup?(el: HTMLElement): void | Promise<void>;
   anatomy: Part[];
   /** Looks to choose between, and what to choose by. */
   variants?: Look[];
@@ -27,13 +27,14 @@ export interface Look {
   name: string;
   text?: string;
   attrs?: string;
-  show?(el: HTMLElement): void;
+  show?(el: HTMLElement): void | Promise<void>;
 }
 
 export interface Part {
   name: string;
   text: string;
-  find(el: HTMLElement): Element | Range;
+  /** An element, some words in it, or anything else with a place. */
+  find(el: HTMLElement): Pick<Element, 'getBoundingClientRect'>;
   /** Where its number stands. */
   side: 'top' | 'bottom' | 'left' | 'right';
   /** How far along the part the line ends, from 0 to 1. */

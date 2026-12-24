@@ -1,4 +1,4 @@
-const passing = { hover: ['hover'], active: ['active'], focus: ['focus-visible', 'focus-within'] };
+const passing = { hover: ['hover'], active: ['active'], focus: ['focus', 'focus-visible', 'focus-within'] };
 
 /** Something inside the component, also when more than one element could match. */
 export const inner = <T extends HTMLElement = HTMLElement>(el: Element, selector: string): T => el.shadowRoot!.querySelector<T>(selector)!;
@@ -25,10 +25,10 @@ export function restyle(el: HTMLElement, css: string): void {
  * that state, with an attribute instead of the condition, so the picture can never differ from the real thing.
  */
 export function force(el: HTMLElement, state: keyof typeof passing, part: Element = inner(el, 'button, input, textarea, [tabindex="0"]')): void {
-  const names = passing[state];
-  part.setAttribute(`data-as-${names[0]}`, '');
+  const names = passing[state].map(name => ({ name, as: new RegExp(`:${name}(?![-\\w])`, 'g') }));
+  names.forEach(({ name }) => part.setAttribute(`data-as-${name}`, ''));
   // Pointing at a part is also pointing at everything around it. The focus ring is only for the part itself.
-  for (let at = part; at !== el; ) (at = at.parentElement ?? el).setAttribute(`data-as-${names.at(-1)}`, '');
+  for (let at = part; at !== el; ) (at = at.parentElement ?? el).setAttribute(`data-as-${names.at(-1)!.name}`, '');
   const repeat = (rules: CSSRuleList): string =>
     Array.from(rules, rule => {
       if (rule instanceof CSSMediaRule) {
@@ -36,11 +36,14 @@ export function force(el: HTMLElement, state: keyof typeof passing, part: Elemen
         return rule.conditionText.includes('hover') ? inside : `@media ${rule.conditionText} { ${inside} }`;
       }
       if (rule instanceof CSSLayerBlockRule) return `@layer ${rule.name} { ${repeat(rule.cssRules)} }`;
-      if (!(rule instanceof CSSStyleRule) || !names.some(name => rule.selectorText.includes(`:${name}`))) return '';
-      return names.reduce((css, name) => css.replaceAll(`:${name}`, `[data-as-${name}]`), rule.cssText);
+      if (!(rule instanceof CSSStyleRule) || !names.some(({ as }) => rule.selectorText.search(as) >= 0)) return '';
+      return names.reduce((css, { name, as }) => css.replace(as, `[data-as-${name}]`), rule.cssText);
     }).join('');
   restyle(el, el.shadowRoot!.adoptedStyleSheets.map(({ cssRules }) => repeat(cssRules)).join(''));
 }
+
+/** For a component that has to render again before it can be shown. */
+export const rendered = (): Promise<void> => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 
 /** Makes the area that catches a finger visible. */
 export const xray = (el: HTMLElement): void => el.style.setProperty('--tac-xray', '#d6006e');

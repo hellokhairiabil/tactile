@@ -19,7 +19,9 @@ const point = (el: HTMLElement) => {
 export const guide: Guide = {
   sample: DOCK.replace('<tac-dock', '<tac-dock data-pointed'),
   short: DOCK,
-  setup: el => 'pointed' in el.dataset && point(el),
+  setup: el => {
+    if ('pointed' in el.dataset) point(el);
+  },
   anatomy: [
     { name: 'Nama', text: 'Muncul di atas item yang ditunjuk, karena icon saja bisa salah tebak.', find: el => inner(el, '.tip'), side: 'top' },
     { name: 'Bar', text: 'Melebar sedikit supaya semua item tetap di dalam.', find: el => inner(el, '.face'), side: 'bottom', at: 0.94 },

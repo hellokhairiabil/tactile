@@ -30,8 +30,8 @@ for (const demo of demos.filter(({ tag }) => guides[tag])) {
       return all.map(picture =>
         parts(picture)
           .map(part => {
-            const style = getComputedStyle(part);
-            return [...shown.map(name => style.getPropertyValue(name)), part.childElementCount ? '' : part.textContent, (part as HTMLInputElement).value].join();
+            const styles = ['', '::before', '::after'].flatMap(pseudo => shown.map(name => getComputedStyle(part, pseudo).getPropertyValue(name)));
+            return [...styles, part.childElementCount ? '' : part.textContent, (part as HTMLInputElement).value].join();
           })
           .join('\n'),
       );

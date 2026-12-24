@@ -1,5 +1,5 @@
 import { Component, Element, h, Host, Prop, State } from '@stencil/core';
-import type { Guide, Look } from './guide';
+import type { Guide, Look, Part } from './guide';
 import { guides } from './guides';
 import { contrastOf } from './looks';
 
@@ -18,7 +18,8 @@ const SETTLE_MS = 80;
 
 const inTag = (html: string, attrs: string) => html.replace(/^<([\w-]+)/, `<$1 ${attrs}`);
 const comma = (value: number) => value.toLocaleString('id-ID', { maximumFractionDigits: 1 });
-const isAcross = (side: string) => side === 'left' || side === 'right';
+type Side = Part['side'];
+const isAcross = (side: Side) => side === 'left' || side === 'right';
 
 /** How a component is built, what it can look like and how it works without a mouse. */
 @Component({ tag: 'site-guide', styleUrl: 'site-guide.css', shadow: false })
@@ -45,11 +46,13 @@ export class SiteGuide {
     await Promise.all(Array.from(this.el.querySelectorAll<HTMLElement & { componentOnReady?(): Promise<unknown> }>('.sample *'), el => el.componentOnReady?.()));
     // Whatever moves jumps to where it ends up, so it can be measured.
     this.el.style.setProperty('--tac-speed', '0.001');
-    this.shown.forEach((looks, sample) => {
-      const el = sample.firstElementChild as HTMLElement;
-      this.guide!.setup?.(el);
-      looks.forEach(look => look.show?.(el));
-    });
+    await Promise.all(
+      Array.from(this.shown, async ([sample, looks]) => {
+        const el = sample.firstElementChild as HTMLElement;
+        await this.guide!.setup?.(el);
+        for (const look of looks) await look.show?.(el);
+      }),
+    );
     await new Promise(resolve => setTimeout(resolve, SETTLE_MS));
     this.el.style.removeProperty('--tac-speed');
     this.resizes.observe(this.el);
@@ -71,9 +74,13 @@ export class SiteGuide {
     const [whole] = this.samples('.anatomy');
     if (!whole.offsetWidth) return; // not on screen
     const room = PIN_ROOM * parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const { offsetWidth: width, offsetHeight: height } = whole;
+    // Parts can stick out, like a tooltip does from its button.
+    const boxes = () => [whole, ...anatomy.map(({ find }) => find(whole))].map(part => part.getBoundingClientRect());
+    const edge = (side: Side, all = boxes()) => Math[side === 'top' || side === 'left' ? 'min' : 'max'](...all.map(box => box[side]));
+    whole.parentElement!.style.scale = '1';
+    const [width, height] = [edge('right') - edge('left'), edge('bottom') - edge('top')];
     const most = Math.max(1, Math.min(LARGER, TALL / height, (0.75 * whole.closest('.figure')!.clientWidth) / width));
-    const scale = this.fit(whole, most, anatomy.some(({ side }) => isAcross(side)) ? room : 0);
+    const scale = this.fit(whole, most, anatomy.some(({ side }) => isAcross(side)) ? room : 0, width);
     whole.parentElement!.style.marginBlock = `calc(4rem + ${(height * (scale - 1)) / 2}px)`;
 
     this.samples('figure').forEach(el => this.fit(el));
@@ -82,25 +89,20 @@ export class SiteGuide {
     row.forEach(el => this.fit(el));
 
     const figure = whole.closest('.figure')!.getBoundingClientRect();
-    const parts = anatomy.map(({ find }) => find(whole).getBoundingClientRect());
-    // The numbers stand clear of everything, also of parts that stick out.
-    const outer = (side: 'top' | 'bottom' | 'left' | 'right') => {
-      const edges = [whole.getBoundingClientRect(), ...parts].map(box => box[side]);
-      return side === 'top' || side === 'left' ? Math.min(...edges) : Math.max(...edges);
-    };
+    const all = boxes();
     this.pins = anatomy.map(({ side, at = 0.5 }, i) => {
-      const part = parts[i];
-      const x = side === 'left' ? outer('left') - room : side === 'right' ? part.right : part.left + part.width * at;
-      const y = side === 'top' ? outer('top') - room : side === 'bottom' ? part.bottom : part.top + part.height * at;
-      return { x: x - figure.left, y: y - figure.top, length: room + Math.abs(part[side] - outer(side)) };
+      const part = all[i + 1];
+      const x = side === 'left' ? edge('left', all) - room : side === 'right' ? part.right : part.left + part.width * at;
+      const y = side === 'top' ? edge('top', all) - room : side === 'bottom' ? part.bottom : part.top + part.height * at;
+      return { x: x - figure.left, y: y - figure.top, length: room + Math.abs(part[side] - edge(side, all)) };
     });
     this.sizes = this.samples('.sizes').map(el => measures.map(({ of }) => of(el)));
     if (textOf) this.contrasts = (this.guide!.variants ? this.samples('.variants') : [whole]).map(el => contrastOf(textOf(el)));
   }
 
   /** Never wider than its picture, which very large text would make it. */
-  private fit(el: HTMLElement, most = 1, beside = 0) {
-    const scale = Math.min(most, (el.closest('.figure')!.clientWidth - 2 * (MARGIN + beside)) / el.offsetWidth);
+  private fit(el: HTMLElement, most = 1, beside = 0, width = el.offsetWidth) {
+    const scale = Math.min(most, (el.closest('.figure')!.clientWidth - 2 * (MARGIN + beside)) / width);
     el.parentElement!.style.scale = `${scale}`;
     return scale;
   }
