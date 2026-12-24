@@ -7,7 +7,7 @@ export const demo: Demo = {
   fill: true,
   summary: 'Tekan, geser ke pilihan, lepas. Atau tap seperti biasa.',
   html: `<div style="overflow: hidden; opacity: 0.99; padding: 1rem; border-radius: var(--tac-radius-l); background: var(--tac-layer-2)">
-  <p style="margin: 0 0 0.75rem; overflow-wrap: anywhere">Kuitansi kos Desember.pdf</p>
+  <p style="margin: 0 0 0.75rem; overflow-wrap: anywhere">Kuitansi kos Juni.pdf</p>
   <tac-menu label="Aksi file">
     <tac-button slot="trigger" variant="secondary">Aksi</tac-button>
     <tac-menu-item icon="pencil" value="Ubah nama">Ubah nama…</tac-menu-item>
@@ -31,7 +31,7 @@ export const demo: Demo = {
     },
     {
       title: 'Arahnya menyesuaikan ruang',
-      text: 'Kalau ruang di bawah kurang, menu terbuka ke atas dan tetap membesar dari tombolnya. Coba scroll sampai tombolnya dekat tepi bawah layar, lalu buka lagi.',
+      text: 'Kalau ruang di bawah kurang, menu terbuka ke atas dan tetap membesar dari tombolnya. Jadi pilihannya tidak tertutup tepi layar.',
     },
     {
       title: 'Tidak perlu menunggu animasi',

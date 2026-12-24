@@ -3,7 +3,7 @@ import type { Demo } from '../../site/demo';
 const districts = [
   ['Menteng', 'Pusat'],
   ['Tebet', 'Selatan'],
-  ['Rawamangun', 'Timur'],
+  ['Klender', 'Timur'],
   ['Cikini', 'Pusat'],
   ['Sunter', 'Utara'],
   ['Palmerah', 'Barat'],
@@ -75,7 +75,7 @@ export const demo: Demo = {
   group: 'Data',
   fill: true,
   width: 'wide',
-  summary: 'Jumlah kolomnya menyesuaikan lebar, dan item-nya bergeser ke posisi baru.',
+  summary: 'Jumlah kolomnya menyesuaikan lebar, dan item bergeser ke posisi baru.',
   html: `<tac-grid min="7" gap="8">
 ${districts.map(([name, city]) => `  <div class="district"><b>${name}</b><small>Jakarta ${city}</small></div>`).join('\n')}
 </tac-grid>
