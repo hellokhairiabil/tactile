@@ -1,7 +1,7 @@
 # Changelog
 
-## 1.0.0
-Semua 23 komponen dicek ulang sebelum API-nya dianggap tetap.
+## 0.9.1
+Semua 23 komponen dicek ulang. API-nya masih bisa berubah sampai 1.0.0. Sempat keluar sebagai 1.0.0, lalu nomornya diturunkan.
 - iPhone: Slider bisa digeser dari titik mana pun, teks nggak ikut terseleksi waktu tombol ditahan, tombol kelihatan tertekan, dan halaman nggak ketutup notch.
 - Keyboard dan screen reader: fokus balik ke link terakhir waktu kembali, perubahan penting dibacakan, dan semua status kelihatan di mode high contrast.
 - Tampilan: baris di halaman utama rata dan penuh, gerakan yang sejenis terasa sama, dan dialog nggak loncat lagi waktu ditutup.
