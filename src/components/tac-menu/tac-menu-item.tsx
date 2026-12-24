@@ -11,7 +11,7 @@ export class TacMenuItem {
   /** Dikirim lewat `tacSelect`. Kalau kosong, teksnya yang dikirim. */
   @Prop() value?: string;
 
-  /** Aksi yang merusak, misalnya menghapus. */
+  /** Untuk aksi berisiko, misalnya menghapus. */
   @Prop({ reflect: true }) danger = false;
 
   /** Terlihat tapi tidak bisa dipilih. */

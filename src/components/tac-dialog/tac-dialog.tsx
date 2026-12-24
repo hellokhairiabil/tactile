@@ -38,7 +38,7 @@ export class TacDialog {
   /** Dialog sedang terbuka. */
   @Prop({ mutable: true, reflect: true }) open = false;
 
-  /** Dikirim setiap dialog tertutup. */
+  /** Dikirim setiap dialog ditutup, dengan cara apa pun. */
   @Event() tacClose!: EventEmitter<void>;
 
   private dialog!: HTMLDialogElement;

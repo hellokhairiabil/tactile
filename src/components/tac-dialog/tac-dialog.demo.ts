@@ -4,10 +4,10 @@ export const demo: Demo = {
   tag: 'tac-dialog',
   name: 'Dialog',
   group: 'Overlay',
-  summary: 'Dialog di layar lebar, bottom sheet yang bisa ditarik di HP.',
+  summary: 'Di layar lebar jadi dialog, di HP jadi bottom sheet yang bisa digeser.',
   html: `<tac-button variant="secondary">Hapus catatan</tac-button>
 <tac-dialog heading="Hapus catatan ini?">
-  <p>Catatan “Belanja mingguan di pasar” hilang dari semua perangkatmu.</p>
+  <p>Catatan “Belanja mingguan di pasar” akan hilang dari semua perangkatmu.</p>
   <tac-button slot="actions" variant="secondary">Batal</tac-button>
   <tac-button slot="actions" variant="danger">Hapus</tac-button>
 </tac-dialog>
@@ -28,16 +28,16 @@ export const demo: Demo = {
   },
   notes: [
     {
-      title: 'Di HP jadi bottom sheet',
-      text: 'Tarik bagian judulnya ke bawah. Swipe pendek yang cepat cukup untuk menutup, dan ditarik ke atas terasa tertahan.',
+      title: 'Geser ke bawah untuk menutup',
+      text: 'Di HP, geser bagian judulnya ke bawah. Swipe pendek yang cepat sudah cukup, tidak perlu digeser sampai bawah.',
     },
     {
-      title: 'Latar ikut jarimu',
-      text: 'Gelapnya latar dihitung dari posisi sheet yang sama, jadi keduanya tidak pernah jalan sendiri-sendiri.',
+      title: 'Latar mengikuti sheet',
+      text: 'Makin jauh sheet digeser, makin terang latarnya. Dua-duanya dihitung dari posisi jari, jadi selalu bergerak bersamaan.',
     },
     {
-      title: 'Bisa dibatalkan di tengah jalan',
-      text: 'Tutup saat dialog masih muncul, geraknya berbalik dari posisi itu. Halaman di belakang langsung bisa dipakai lagi.',
+      title: 'Halaman langsung bisa dipakai',
+      text: 'Begitu dialog ditutup, halaman di belakangnya langsung bisa di-tap, tanpa menunggu animasinya. Kalau ditutup saat masih muncul, gerakannya berbalik dari posisi terakhir.',
     },
   ],
 };

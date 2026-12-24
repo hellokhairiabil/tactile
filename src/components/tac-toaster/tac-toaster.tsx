@@ -35,7 +35,7 @@ export class TacToaster {
   @Element() el!: HTMLElement;
 
   /**
-   * Berapa lama toast tampil kalau tidak disentuh, dalam ms.
+   * Berapa lama toast tampil kalau tidak disentuh, dalam ms. Selama petunjuk swipe masih muncul, waktunya ditambah `hint-after`.
    * @min 1000
    * @max 10000
    * @step 500
@@ -43,7 +43,7 @@ export class TacToaster {
   @Prop() duration = 4000;
 
   /**
-   * Jeda sebelum toast bergeser sedikit sebagai petunjuk swipe, dalam ms. Isi 0 untuk mematikannya.
+   * Jeda sebelum toast bergeser sedikit sebagai petunjuk swipe, dalam ms. Tidak muncul lagi setelah user pernah swipe. Isi 0 untuk mematikannya.
    * @min 0
    * @max 6000
    * @step 500

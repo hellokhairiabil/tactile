@@ -17,8 +17,8 @@ export const demo: Demo = {
     toaster.addEventListener('tacEmpty', () => button.focus());
   },
   notes: [
-    { title: 'Layar tetap lega', text: 'Toast terbaru ada di depan. Tap atau hover untuk melihat semuanya.' },
-    { title: 'Swipe pendek juga bisa', text: 'Tidak perlu digeser jauh. Swipe pendek yang cepat sudah cukup untuk menutup toast.' },
-    { title: 'Tidak hilang saat dibaca', text: 'Timer berhenti selama stack terbuka, toast sedang ditahan, atau kamu pindah tab.' },
+    { title: 'Layar tetap lega', text: 'Paling banyak tiga toast yang tampil, dan yang terbaru ada di depan. Tap atau hover untuk melihat semuanya.' },
+    { title: 'Swipe pendek sudah cukup', text: 'Toast bisa digeser ke kiri atau ke kanan. Tidak perlu jauh, asal cepat.' },
+    { title: 'Tidak hilang saat dibaca', text: 'Timer-nya berhenti selama tumpukannya terbuka, toast-nya ditahan, atau kamu pindah ke tab lain.' },
   ],
 };

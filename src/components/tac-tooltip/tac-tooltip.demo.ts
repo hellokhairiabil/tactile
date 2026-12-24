@@ -4,7 +4,7 @@ export const demo: Demo = {
   tag: 'tac-tooltip',
   name: 'Tooltip',
   group: 'Overlay',
-  summary: 'Menunggu sebentar di awal, lalu tetangganya langsung muncul.',
+  summary: 'Yang pertama muncul setelah jeda, yang berikutnya langsung.',
   html: `<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem">
   <tac-tooltip text="Simpan buat dibaca nanti">
     <tac-button variant="secondary" size="sm">Simpan</tac-button>
@@ -19,15 +19,15 @@ export const demo: Demo = {
   notes: [
     {
       title: 'Tooltip kedua langsung muncul',
-      text: 'Yang pertama menunggu supaya tidak muncul cuma karena pointer lewat. Setelah itu, pindah ke tombol sebelah tidak perlu menunggu lagi.',
+      text: 'Yang pertama diberi jeda, supaya tidak muncul cuma karena pointer lewat. Setelah itu, tombol sebelah tidak perlu menunggu lagi.',
     },
     {
       title: 'Di HP, tahan tombolnya',
-      text: 'Long press menampilkan tooltip tanpa menjalankan tombolnya. Tap biasa tetap jadi tap.',
+      text: 'Kalau ditahan, tooltip muncul tanpa menjalankan tombolnya. Kalau di-tap, tombolnya jalan seperti biasa.',
     },
     {
-      title: 'Tidak bisa terpotong card',
-      text: 'Tooltip dirender di top layer lewat Popover API, jadi overflow hidden dan z-index di sekitarnya tidak berpengaruh.',
+      title: 'Tidak terpotong card',
+      text: 'Tooltip tampil di top layer lewat Popover API, jadi tidak terpengaruh overflow hidden atau z-index di sekitarnya.',
     },
   ],
 };
