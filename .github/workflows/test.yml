@@ -17,6 +17,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - if: failure()
+        run: cat test-results/*/error-context.md # what was on the page
       - run: npx tsc --noEmit -p .
   webkit:
     runs-on: ubuntu-latest
@@ -30,3 +32,5 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps webkit
       - run: npm run test:webkit
+      - if: failure()
+        run: cat test-results/*/error-context.md
