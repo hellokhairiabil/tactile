@@ -12,16 +12,16 @@ export class TacIconButton {
   /** Cara icon bergerak saat `icon` berubah, sama seperti di `tac-icon`. */
   @Prop() motion: 'swap' | 'morph' | 'draw' | 'none' = 'swap';
 
-  /** Isi kalau tombolnya bisa menyala dan mati, misalnya Suka. Untuk tombol biasa, kosongkan. */
+  /** Sedang menyala atau tidak, untuk tombol seperti Suka. Kosongkan untuk tombol biasa. */
   @Prop({ mutable: true, reflect: true }) pressed?: boolean;
 
-  /** Ukuran yang terlihat. Area tap-nya tetap 44px. */
+  /** Ukuran yang terlihat. Area tap-nya tetap minimal 44px. */
   @Prop({ reflect: true }) size: 'sm' | 'md' = 'md';
 
   /** Tombol tidak bisa dipakai. */
   @Prop({ reflect: true }) disabled = false;
 
-  /** Dikirim saat orang menyalakan atau mematikan tombolnya. */
+  /** Dikirim saat user menyalakan atau mematikan tombolnya. Isinya `true` kalau menyala. */
   @Event() tacChange!: EventEmitter<boolean>;
 
   private drawing?: HTMLTacIconElement;

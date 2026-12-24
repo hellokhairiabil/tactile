@@ -23,13 +23,13 @@ export const demo: Demo = {
   group: 'Icon',
   fill: true,
   width: 'wide',
-  summary: 'Empat cara bergerak, dipilih dari apa yang berubah.',
+  summary: 'Empat cara bergerak, tergantung apa yang berubah.',
   html: `<style data-demo>${style}</style>
 <div class="icon-ways" data-demo>
 ${way('<tac-icon name="play" motion="morph" label="Putar"></tac-icon>', 'Morph', 'Tombol sama, status baru')}
-${way('<tac-icon name="copy" motion="swap" label="Salin link"></tac-icon>', 'Swap', 'Artinya sudah berganti')}
+${way('<tac-icon name="copy" motion="swap" label="Salin link"></tac-icon>', 'Swap', 'Artinya berubah')}
 ${way('<tac-icon name="download" motion="draw" label="Unduh"></tac-icon>', 'Draw', 'Ada yang baru selesai')}
-${way('<tac-icon name="bell" label="Notifikasi"></tac-icon>', 'Swing', 'Minta dilihat sebentar')}
+${way('<tac-icon name="bell" label="Notifikasi"></tac-icon>', 'Swing', 'Ada yang perlu dilihat')}
 </div><!-- data-demo -->`,
   setup(stage) {
     const [media, copy, download, bell] = Array.from(stage.querySelectorAll('tac-icon'));
@@ -58,20 +58,20 @@ ${way('<tac-icon name="bell" label="Notifikasi"></tac-icon>', 'Swing', 'Minta di
   },
   notes: [
     {
-      title: 'Pilih dari apa yang berubah',
-      text: 'Kalau tombolnya tetap dan cuma statusnya yang ganti, bentuk lama berubah jadi bentuk baru. Kalau artinya sudah lain, icon-nya ditukar. Kalau ada yang selesai, icon baru digambar.',
+      title: 'Gerakannya punya arti',
+      text: 'Morph kalau cuma statusnya yang berganti, swap kalau artinya sudah lain, draw kalau ada yang selesai. Swing untuk icon yang perlu dilihat, misalnya lonceng notifikasi.',
     },
     {
-      title: 'Tap lagi di tengah jalan',
-      text: 'Icon lama belum dibuang selama pergantian. Kalau kamu berubah pikiran, gerakannya berbalik dari posisi saat itu, bukan mengulang dari awal.',
+      title: 'Bisa dibalik kapan saja',
+      text: 'Icon lama disimpan sampai pergantiannya selesai. Kalau di-tap lagi sebelum itu, gerakannya berbalik dari posisi terakhir.',
     },
     {
-      title: 'Morph sungguhan, termasuk di Safari',
-      text: 'Safari belum bisa menganimasikan path lewat CSS. Jadi setiap garis disimpan sebagai titik, sudut, dan panjang, lalu spring menghitung angkanya di setiap frame.',
+      title: 'Morph juga jalan di Safari',
+      text: 'Safari belum bisa menganimasikan path lewat CSS. Jadi bentuk setiap garis dihitung ulang di setiap frame, dari titik, sudut, dan panjangnya.',
     },
     {
-      title: 'Digambar seperti dengan pena',
-      text: 'Garisnya muncul satu per satu dengan kecepatan yang sama, mulai dari kiri. Tanda centang jadi digambar searah tulisan tangan.',
+      title: 'Digambar seperti pakai pena',
+      text: 'Garisnya muncul satu per satu, mulai dari kiri. Jadi tanda centang digambar searah orang menulisnya.',
     },
   ],
 };

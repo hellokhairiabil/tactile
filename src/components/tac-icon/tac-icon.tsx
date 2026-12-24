@@ -36,12 +36,12 @@ const readsBackwards = (shape: SVGGeometryElement) => {
 export class TacIcon {
   @Element() el!: HTMLElement;
 
-  /** Nama icon dari Lucide, misalnya `copy`. */
+  /** Nama icon, misalnya `copy`. Diambil dari Lucide, tapi baru sebagian yang tersedia. */
   @Prop({ reflect: true }) name!: string;
 
   /**
-   * Cara icon bergerak saat `name` berubah. `morph` berlaku untuk play, pause, menu, x, plus, minus, check,
-   * chevron-down, chevron-up, dan arrow-right. Selain itu dipakai `swap`.
+   * Cara icon bergerak saat `name` berubah. `morph` berlaku antara play, pause, menu, x, plus, minus, check,
+   * chevron-down, chevron-up, dan arrow-right. Selain itu otomatis pakai `swap`.
    */
   @Prop() motion: 'swap' | 'morph' | 'draw' | 'none' = 'swap';
 
@@ -114,7 +114,7 @@ export class TacIcon {
     this.show(returning ?? { id, name, enters }, this.layers);
   }
 
-  /** Mengayunkan icon dari atas seperti lonceng, lalu berhenti sendiri. Dipanggil lagi saat masih berayun, ayunannya bertambah. */
+  /** Mengayunkan icon dari atas seperti lonceng, lalu berhenti sendiri. Kalau dipanggil lagi selagi berayun, ayunannya makin kencang. */
   @Method()
   async swing(): Promise<void> {
     if (prefersLessMotion()) return;
