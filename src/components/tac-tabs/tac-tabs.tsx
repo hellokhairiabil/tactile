@@ -5,11 +5,13 @@ import { frameLoop, Spring } from '../../utils/spring';
 import { type Edges, scrollToShow, stretched, swipeTarget } from './tabs-logic';
 
 const SWIPE_SLOP = 8; // px
-const REACH = 96; // px a panel travels between resting beside the current one and taking its place
+const REACH = 96; // px a finger moves a panel to bring in the next one
+const NUDGE = 1 / 3; // how far beside its place a panel starts after a tap, as a share of that
 const RESISTANCE = 0.25; // past the first and last tab
 const PEEK = 36; // px of the neighbour that stays in view
 const still = (stiffness: number) => 2 * Math.sqrt(stiffness); // damping without any bounce
-const [FRONT, BACK, CALM] = [520, 190, 300]; // the front edge of the mark is quicker than the back
+const [FRONT, BACK] = [700, 240]; // the front edge of the mark is quicker than the back
+const [ENTER, LEAVE] = [300, 1600]; // the old panel is gone early, so two texts never sit on top of each other
 
 const spring = (value: number, target: number, stiffness: number, velocity = 0) => {
   const made = new Spring(value, target, stiffness, still(stiffness));
@@ -17,7 +19,7 @@ const spring = (value: number, target: number, stiffness: number, velocity = 0) 
   return made;
 };
 
-/** Where a panel is: `x` runs from -1 (resting on the left) over 0 (in place) to 1 (resting on the right). */
+/** Where a panel is: `x` is 0 in place, -1 is a full swipe to the left of it and 1 to the right. */
 interface Panel {
   el: HTMLElement;
   x: Spring;
@@ -34,7 +36,11 @@ export class TacTabs {
   /** Nama kumpulan tab-nya, dibacakan oleh screen reader. */
   @Prop() label = '';
 
-  /** Tab yang sedang terbuka, mulai dari 0. */
+  /**
+   * Tab yang sedang terbuka, mulai dari 0.
+   * @min 0
+   * @max 3
+   */
   @Prop({ mutable: true, reflect: true }) selected = 0;
 
   /** Dikirim saat tab lain dipilih lewat tap, swipe, atau keyboard. Isinya urutan tab itu, mulai dari 0. */
@@ -49,6 +55,7 @@ export class TacTabs {
   private pressed?: PointerEvent;
   private swiping = false;
   private instant = true;
+  private previous = 0;
   private left = new Spring(0);
   private right = new Spring(0);
   private height = new Spring(0);
@@ -79,7 +86,8 @@ export class TacTabs {
   }
 
   @Watch('selected')
-  onSelected() {
+  onSelected(_?: number, previous = 0) {
+    this.previous = previous;
     this.panels.forEach(({ el }, i) => {
       el.inert = i !== this.current;
       el.tabIndex = i === this.current ? 0 : -1;
@@ -128,15 +136,15 @@ export class TacTabs {
     const toRight = edges.left > this.left.value;
     this.left = spring(this.left.value, edges.left, toRight ? BACK : FRONT, this.left.velocity);
     this.right = spring(this.right.value, edges.right, toRight ? FRONT : BACK, this.right.velocity);
-    this.height = spring(this.height.value, this.panels[this.current].el.offsetHeight, CALM, this.height.velocity);
+    this.height = spring(this.height.value, this.panels[this.current].el.offsetHeight, ENTER, this.height.velocity);
     const reach = scrollToShow(edges, { scroll: this.list.scrollLeft, width: this.list.clientWidth }, PEEK);
-    this.scroll = spring(this.list.scrollLeft, Math.min(reach, this.list.scrollWidth - this.list.clientWidth), CALM);
+    this.scroll = spring(this.list.scrollLeft, Math.min(reach, this.list.scrollWidth - this.list.clientWidth), ENTER);
     this.panels.forEach((panel, i) => {
       const side = Math.sign(i - this.current);
-      // One that nobody can see changes sides unseen, instead of crossing the stage.
-      const from = panel.shown.value < 0.01 ? side || Math.sign(panel.x.value) || 1 : panel.x.value;
-      panel.x = spring(from, side, CALM, panel.x.velocity);
-      panel.shown = spring(panel.shown.value, Number(side === 0), side === 0 ? CALM : FRONT);
+      if (panel.shown.value < 0.01) panel.x.jump((side || Math.sign(i - this.previous)) * NUDGE); // nobody sees it move
+      const rest = side * Math.max(NUDGE, Math.abs(panel.x.value));
+      panel.x = spring(panel.x.value, rest, ENTER, panel.x.velocity);
+      panel.shown = spring(panel.shown.value, Number(side === 0), side === 0 ? ENTER : LEAVE);
     });
     if (instant || prefersLessMotion()) this.springs.forEach(each => each.jump(each.target));
     if (instant) this.show();
@@ -217,8 +225,8 @@ export class TacTabs {
   private follow(from: number, to: number, progress: number) {
     const share = Math.abs(progress);
     this.panels.forEach(({ x, shown }, i) => {
-      if (i === from) [x.jump(-progress), shown.jump(to === from ? 1 : 1 - share)];
-      else if (i === to) [x.jump(Math.sign(progress) - progress), shown.jump(share)];
+      if (i === from) [x.jump(-progress), shown.jump(to === from ? 1 : 1 - Math.min(1, share * 1.4))];
+      else if (i === to) [x.jump(Math.sign(progress) - progress), shown.jump(Math.max(0, share * 1.4 - 0.4))];
       else shown.jump(0);
     });
     if (to !== from) {
@@ -243,6 +251,7 @@ export class TacTabs {
             class="tab"
             aria-selected={i === current ? 'true' : 'false'}
             tabindex={i === current ? 0 : -1}
+            ref={el => el && Object.assign(el, { ariaControlsElements: [this.panels[i].el] })}
             onClick={e => this.select(i, e.detail === 0)}
           >
             <span data-text={heading}>{heading}</span>

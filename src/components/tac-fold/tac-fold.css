@@ -82,6 +82,11 @@
 
 :host([folded]) .photos {
   cursor: pointer;
+  transition: scale var(--tac-fast) var(--tac-out);
+}
+
+:host([folded]) .photos:active {
+  scale: 0.98;
 }
 
 /* Position and handle move together: to the right means open. */
@@ -94,4 +99,14 @@
 
 .handle {
   translate: calc((var(--track) - 100%) * (1 - var(--fold))) -50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([folded]) .photos {
+    transition: none;
+  }
+
+  :host([folded]) .photos:active {
+    scale: 1;
+  }
 }

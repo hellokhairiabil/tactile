@@ -19,7 +19,8 @@ export const demo: Demo = {
   <tac-accordion-item heading="Naik bus atau kereta, siapa duluan?">
     <p>Yang turun duluan. Tunggu di samping pintu, bukan di depannya, lalu masuk setelah penumpang keluar.</p>
   </tac-accordion-item>
-</tac-accordion>`,
+</tac-accordion>
+<style data-demo>tac-accordion { margin-bottom: auto }</style>`,
   setup(stage) {
     // On its own page the questions come right after the h1.
     stage.querySelectorAll('tac-accordion-item').forEach(item => (item.level = 2));

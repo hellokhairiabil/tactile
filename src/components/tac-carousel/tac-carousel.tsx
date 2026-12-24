@@ -232,7 +232,7 @@ export class TacCarousel {
           tabindex="0"
           aria-roledescription="carousel"
           aria-label={this.label}
-          style={{ '--gap': `${gap}px`, '--rest': `${peek > 0 ? peek + gap : 0}px` }}
+          style={{ '--gap': `${gap}px`, '--rest': `${peek > 0 && slides.length > 1 ? peek + gap : 0}px` }}
           ref={el => (this.view = el!)}
           onScroll={() => this.sync()}
           onPointerDown={e => this.onSlidePress(e)}
