@@ -44,6 +44,11 @@ describe('sampleOf', () => {
     expect(sampleOf('<tac-x></tac-x>', 'tac-x', [change('loop', false, true)])).toBe('<tac-x loop="false"></tac-x>');
   });
 
+  test('switching off something the demo has on takes it out, unless off is a state of its own', () => {
+    expect(sampleOf('<tac-x required></tac-x>', 'tac-x', [change('required', false, true)])).toBe('<tac-x></tac-x>');
+    expect(sampleOf('<tac-x pressed></tac-x>', 'tac-x', [{ ...change('pressed', false, true), optional: true }])).toBe('<tac-x pressed="false"></tac-x>');
+  });
+
   test('leaves out what only serves the stage', () => {
     expect(sampleOf('<tac-x></tac-x>\n<label data-demo>Gagal</label>', 'tac-x', [])).toBe('<tac-x></tac-x>');
   });

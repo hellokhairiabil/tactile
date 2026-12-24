@@ -41,16 +41,18 @@ const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('"', '
 /**
  * The demo markup with the visitor's changes written into the first `tag`.
  * Lines with a `data-demo` element only serve the stage, so they are left out.
+ * A boolean goes off by leaving it out, unless off means something else than not filled in, or the code has it on.
  */
-export function sampleOf(html: string, tag: string, changes: { attr: string; value: Value; initial: Value }[]): string {
+export function sampleOf(html: string, tag: string, changes: { attr: string; value: Value; initial: Value; optional?: boolean }[]): string {
   const lines = html.split('\n').filter(line => !line.includes('data-demo'));
   return lines.join('\n').replace(new RegExp(`<${tag}((?:\\s[^>]*)?)>`), (_, attrs: string) => {
-    for (const { attr, value, initial } of changes) {
+    for (const { attr, value, initial, optional } of changes) {
       if (value === initial) continue;
+      const written = attrs;
       attrs = attrs.replace(new RegExp(`\\s${attr}(="[^"]*")?(?=\\s|$)`), '');
       if (value === true) attrs += ` ${attr}`;
       else if (value !== false) attrs += ` ${attr}="${escape(String(value))}"`;
-      else if (initial === true) attrs += ` ${attr}="false"`;
+      else if (optional || written === attrs) attrs += ` ${attr}="false"`;
     }
     return `<${tag}${attrs}>`;
   });

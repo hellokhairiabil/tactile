@@ -9,8 +9,6 @@ export interface Demo {
   summary: string;
   /** Goes on the stage as is, and into the code sample. No ids: several demos share one page. */
   html: string;
-  /** Pictures that `html` mentions by file name, and what the stage shows instead. */
-  files?: Record<string, string>;
   /** Wires up what markup can't. Return a function to undo timers and outside listeners. */
   setup?(stage: HTMLElement): void | (() => void);
   /** Two to four reasons behind the behaviour, one idea each. */

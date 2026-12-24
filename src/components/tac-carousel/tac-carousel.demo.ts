@@ -1,11 +1,11 @@
 import type { Demo } from '../../site/demo';
-import { files, type Scene, scenes } from './scenes';
+import { type Scene, scenes } from './scenes';
 
 const IN_SAMPLE = 2; // the code sample needs no more to make its point
 
-const slide = ({ file, time, caption, alt }: Scene) => [
+const slide = ({ src, time, caption, alt }: Scene) => [
   '<div>',
-  `  <img src="${file}" alt="${alt}" />`,
+  `  <img src="${src}" alt="${alt}" />`,
   `  <p><b>${time}</b> ${caption}</p>`,
   '</div>',
 ];
@@ -25,7 +25,6 @@ ${scenes
   .join('\n')}
 </tac-carousel>
 <style data-demo>tac-carousel img { display: block; width: 100%; aspect-ratio: 4 / 3 } tac-carousel p { margin: 0; padding: 0.75rem 1rem 0.875rem; line-height: 1.4 } tac-carousel b { margin-right: 0.375rem; font-variant-numeric: tabular-nums }</style>`,
-  files,
   notes: [
     {
       title: 'Sengaja terpotong',

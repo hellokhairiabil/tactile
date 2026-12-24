@@ -10,9 +10,7 @@ export class SiteStage {
   private undo?: (() => void) | void;
 
   componentDidLoad() {
-    const { html, files = {} } = this.demo;
-    // Before it becomes real markup, because a browser may ask for a picture the moment it sees one.
-    this.el.innerHTML = Object.entries(files).reduce((markup, [file, url]) => markup.replaceAll(`src="${file}"`, `src="${url}"`), html);
+    this.el.innerHTML = this.demo.html;
     this.undo = this.demo.setup?.(this.el);
   }
 

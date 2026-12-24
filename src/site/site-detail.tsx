@@ -72,14 +72,19 @@ export class SiteDetail {
   }
 
   private get sample() {
-    const changes = (this.api?.props ?? []).flatMap(({ name, attr }) =>
-      attr && name in this.values ? [{ attr, value: this.values[name], initial: this.initial[name] }] : [],
+    const changes = (this.api?.props ?? []).flatMap(({ name, attr, type }) =>
+      attr && name in this.values ? [{ attr, value: this.values[name], initial: this.initial[name], optional: type.includes('undefined') }] : [],
     );
-    return sampleOf(this.demo.html, this.demo.tag, changes);
+    return sampleOf(this.demo.html, this.demo.tag, changes).replaceAll('src="/', `src="${ORIGIN}/`);
   }
 
   private copy = async () => {
-    await navigator.clipboard.writeText(`${INSTALL}\n\n${this.sample}\n`);
+    try {
+      await navigator.clipboard.writeText(`${INSTALL}\n\n${this.sample}\n`);
+    } catch {
+      getSelection()!.selectAllChildren(this.el.querySelector('pre code')!); // not allowed here, so leave the last step to them
+      return;
+    }
     this.copied = true;
     clearTimeout(this.copyTimer);
     this.copyTimer = window.setTimeout(() => (this.copied = false), 1600);
