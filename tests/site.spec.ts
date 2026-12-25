@@ -168,18 +168,43 @@ test.describe('on a wide screen', () => {
     await page.evaluate(() => (document.documentElement.style.fontSize = '200%')); // the component keeps its room
     await expect.poll(async () => (await page.locator('.view:not([hidden]) .bench site-stage').boundingBox())!.width).toBeGreaterThan(700);
   });
+
+  test('the menu of a long page marks the part you jumped to, however short or late it is', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 }); // so high that several titles fit in the upper part
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/icon');
+    const links = page.getByRole('navigation', { name: 'Di halaman ini' }).getByRole('link');
+    await expect(links.last()).toHaveText('API');
+    for (const link of await links.all()) {
+      await link.click();
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))); // it has scrolled
+      await expect(link).toHaveAttribute('aria-current', 'true');
+    }
+  });
 });
 
 test('the menu of a long page jumps to a part and follows along', async ({ page }) => {
+  let load = () => {};
+  const tapped = new Promise<void>(resolve => (load = resolve));
+  await page.route('**/api.json', route => tapped.then(() => route.continue()));
   await page.goto('/button');
   const menu = page.getByRole('navigation', { name: 'Di halaman ini' });
   const link = (name: string) => menu.getByRole('link', { name });
-  await link('State').click();
   const title = page.getByRole('heading', { level: 2, name: 'State' });
+  const isInPlace = async () => {
+    await expect.poll(async () => (await title.boundingBox())!.y).toBeLessThan(120);
+    expect((await title.boundingBox())!.y).toBeGreaterThan((await menu.boundingBox())!.height);
+    await expect(link('State')).toHaveAttribute('aria-current', 'true');
+  };
+  await link('State').click();
+  load(); // the controls push the title down while the page is on its way there
   await expect(title).toBeFocused();
-  await expect(link('State')).toHaveAttribute('aria-current', 'true');
-  await expect.poll(async () => (await title.boundingBox())!.y).toBeLessThan(120);
-  expect((await title.boundingBox())!.y).toBeGreaterThan((await menu.boundingBox())!.height);
+  await expect(page.locator('.knobs tac-toggle').last()).toBeVisible();
+  await isInPlace();
+  await page.evaluate(() => (document.querySelector<HTMLElement>('.bench')!.style.marginBottom = '400px')); // and something else once it is there
+  await isInPlace();
+
+  await title.click(); // the visitor takes over
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   await expect(link('API')).toHaveAttribute('aria-current', 'true');
   await expect(link('API')).toBeInViewport({ ratio: 1 }); // the names don't fit on a phone, so they scroll along
