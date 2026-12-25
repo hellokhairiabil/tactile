@@ -34,8 +34,9 @@ export class SiteGuide {
 
   private guide?: Guide;
   private readonly shown = new Map<HTMLElement, Look[]>(); // what each picture is of
-  private readonly resizes = new ResizeObserver(() => this.measure());
-  private readonly looks = new MutationObserver(() => requestAnimationFrame(() => this.measure())); // another theme or text size
+  private readonly again = () => requestAnimationFrame(() => this.measure()); // not at once: measuring can change the size it was told about
+  private readonly resizes = new ResizeObserver(this.again);
+  private readonly looks = new MutationObserver(this.again); // another theme or text size
 
   componentWillLoad() {
     this.guide = guides[this.tag];

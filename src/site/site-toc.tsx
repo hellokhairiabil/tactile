@@ -20,7 +20,6 @@ export class SiteToc {
 
   componentDidLoad() {
     this.arrivals.observe(this.el.parentElement!, { childList: true, subtree: true });
-    this.growth.observe(this.el.parentElement!);
     this.collect();
   }
 
@@ -34,6 +33,7 @@ export class SiteToc {
   @Listen('keydown', { target: 'window' })
   moveOn() {
     this.goal = undefined;
+    this.growth.disconnect();
   }
 
   private get gliding() {
@@ -45,6 +45,7 @@ export class SiteToc {
     if (titles.length === this.titles.length) return;
     titles.forEach(title => (title.id = title.textContent!.toLowerCase().replaceAll(' ', '-')));
     this.titles = titles;
+    this.locate();
   }
 
   /** The part that was jumped to, or else the first one with its title in the upper part of the screen. */
@@ -57,7 +58,7 @@ export class SiteToc {
       this.here = goal;
       return;
     }
-    this.goal = undefined; // out of sight
+    this.moveOn(); // it is out of sight
     const next = tops.findIndex(top => top >= this.el.offsetHeight); // the ones before it are behind the menu
     const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2; // the last parts can be too short to get there
     this.here = atEnd || next < 0 ? tops.length - 1 : tops[next] < innerHeight * PASSED ? next : next - 1;
@@ -79,6 +80,7 @@ export class SiteToc {
     event.preventDefault();
     event.stopPropagation(); // not a change of page
     this.goal = title;
+    this.growth.observe(this.el.parentElement!); // only now, because components that settle inside it make it complain
     this.arrival = event.detail && !prefersLessMotion() ? performance.now() + GLIDE_MS : 0; // the keyboard is instant
     this.land();
     title.tabIndex = -1;
